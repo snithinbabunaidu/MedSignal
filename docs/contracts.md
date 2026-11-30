@@ -203,6 +203,13 @@ object Rejects { def write(rejects: Dataset[Reject]): Unit }      // appends to 
 object Checksum { def sha256(path: String): String }
 object RunContext { def start(spark: SparkSession, cadence: Cadence, asOfQuarter: Option[String] = None): RunContext }
 object StageRunner { def run(stage: Stage, ctx: RunContext): StageResult }   // runs one stage, times it, records metrics
+
+// functional core (decision 33)
+final case class StageError(stage: String, message: String)
+final case class Step[A](run: RunContext => Either[StageError, A])            // map, flatMap, attempt; cats.Monad instance
+object Step { def pure[A](a: A): Step[A]; def fail[A](e: StageError): Step[A]; def of(stage: Stage): Step[StageResult] }
+object StageResult { implicit val monoid: cats.kernel.CommutativeMonoid[StageResult] }
+class MonoidAggregator[A: Encoder](implicit m: cats.kernel.Monoid[A]) extends Aggregator[A, A, A]
 ```
 
 6. **Metrics are recorded by the runner, not by the stage.** A stage returns `StageResult`; `StageRunner` (and through it the C1 orchestrator) calls `RunMetrics.record`. Stages never call `RunMetrics.record` themselves.
@@ -248,4 +255,4 @@ There is no monthly cadence; RxNorm (`raw.rxnorm`) runs under Quarterly and Full
 30. **`TrialAdverseEvent.rxcui`** is the formulary ingredient whose name appears in the trial arm title; empty for placebo and comparator arms.
 31. **Old-format label codes** (34071-1, 42232-9) keep their original code in `loinc`; L1 treats them as warnings and precautions.
 32. **`DrugIdentity.ensureResolved`** takes `Dataset[NameCandidate]` (raw name plus optional `prod_ai`), as defined in S2's brief; this replaces the `Dataset[String]` form in decision 10.
-33. **Functional style.** `docs/functional-design.md` describes the functional patterns (monoids for counts, `Either` and `Validated` for rows, the `Stage` monad, law tests). Pipeline code keeps logic in pure functions over case classes and uses Spark only to move data. The extra-milestone tasks X1 to X7 listed there are added after phase 7 and change no outputs.
+33. **Functional style.** `docs/functional-design.md` describes the functional patterns (monoids for counts, `Either` and `Validated` for rows, the `Step` monad, law tests). Pipeline code keeps logic in pure functions over case classes and uses Spark only to move data. The patterns are built inside the base tasks, each in a "Functional design" section of its brief: F7 (`Step`, `StageResult` monoid, `MonoidAggregator`), C1 (the run as a composition of steps), I2 (all reasons for a rejected line), G2 (`TwoByTwo` group), L5 (`Evidence` semilattice), C5 (`TableCheck`), C2 (delta update of counts) and V1 (as-of counts as a prefix). They change no outputs. `pipeline` uses cats 2.8.0, the version Spark ships. Law specs may use `AnyFunSuite with FunSuiteDiscipline`.

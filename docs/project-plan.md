@@ -40,7 +40,7 @@ The plan is ordered by dependency, not by date. A phase starts when the phase be
 | 5 | E6 Serving and application | Five pages working; triage survives a rebuild |
 | 6 | E7 Evaluation and advanced analysis | Backtest scored; class, interaction and model results reported |
 | 7 | E8 Delivery | Architecture note, optimization log, acceptance report, rehearsed demo |
-| 8 | Extra milestone: functional core ([functional-design.md](functional-design.md)) | Monoid-based counts, validated rejects and the stage monad in place; law tests pass; outputs unchanged |
+| All | Functional core ([functional-design.md](functional-design.md)), built inside phases 0 to 6 rather than as a phase of its own | Monoid-based counts, validated rejects and the step monad in place; law tests pass; outputs unchanged |
 
 Phase 3 is where the two engineers work fully in parallel: signals (Nithin) and label extraction (Zenish) meet at the `Signal.labeledStatus` join.
 
