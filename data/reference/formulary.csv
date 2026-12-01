@@ -1,0 +1,78 @@
+rxcui,ingredient,drugClass,reason
+1368001,alogliptin,DPP-4 inhibitor,FDA class warning 2015 severe joint pain
+1100699,linagliptin,DPP-4 inhibitor,FDA class warning 2015 severe joint pain
+857974,saxagliptin,DPP-4 inhibitor,FDA class warning 2015 severe joint pain
+593411,sitagliptin,DPP-4 inhibitor,FDA class warning 2015 severe joint pain
+2551,ciprofloxacin,Fluoroquinolone,FDA class warning 2018 aortic aneurysm and dissection
+1927663,delafloxacin,Fluoroquinolone,FDA class warning 2018 aortic aneurysm and dissection
+138099,gemifloxacin,Fluoroquinolone,FDA class warning 2018 aortic aneurysm and dissection
+82122,levofloxacin,Fluoroquinolone,FDA class warning 2018 aortic aneurysm and dissection
+139462,moxifloxacin,Fluoroquinolone,FDA class warning 2018 aortic aneurysm and dissection
+7623,ofloxacin,Fluoroquinolone,FDA class warning 2018 aortic aneurysm and dissection
+25480,gabapentin,Gabapentinoid,FDA warning 2019 serious breathing problems
+187832,pregabalin,Gabapentinoid,FDA warning 2019 serious breathing problems
+161,acetaminophen,Hospital common,Analgesic
+327361,adalimumab,Hospital common,Biologic with high report volume
+519,allopurinol,Hospital common,Gout drug
+596,alprazolam,Hospital common,Benzodiazepine
+703,amiodarone,Hospital common,Cardiovascular
+17767,amlodipine,Hospital common,Cardiovascular
+723,amoxicillin,Hospital common,Antibiotic
+733,ampicillin,Hospital common,Antibiotic
+1364430,apixaban,Hospital common,Anticoagulant or antiplatelet
+89013,aripiprazole,Hospital common,Antipsychotic
+1191,aspirin,Hospital common,Anticoagulant or antiplatelet
+83367,atorvastatin,Hospital common,Cardiovascular
+18631,azithromycin,Hospital common,Antibiotic
+42347,bupropion,Hospital common,Antidepressant
+2002,carbamazepine,Hospital common,Anticonvulsant
+20352,carvedilol,Hospital common,Cardiovascular
+2180,cefazolin,Hospital common,Antibiotic
+20481,cefepime,Hospital common,Antibiotic
+2193,ceftriaxone,Hospital common,Antibiotic
+2231,cephalexin,Hospital common,Antibiotic
+2556,citalopram,Hospital common,Antidepressant
+2582,clindamycin,Hospital common,Antibiotic
+2598,clonazepam,Hospital common,Benzodiazepine
+32968,clopidogrel,Hospital common,Anticoagulant or antiplatelet
+1037042,dabigatran etexilate,Hospital common,Anticoagulant or antiplatelet
+3264,dexamethasone,Hospital common,Corticosteroid
+3322,diazepam,Hospital common,Benzodiazepine
+3407,digoxin,Hospital common,Cardiovascular
+3443,diltiazem,Hospital common,Cardiovascular
+3640,doxycycline,Hospital common,Antibiotic
+72625,duloxetine,Hospital common,Antidepressant
+67108,enoxaparin,Hospital common,Anticoagulant or antiplatelet
+321988,escitalopram,Hospital common,Antidepressant
+283742,esomeprazole,Hospital common,Acid reducer
+214555,etanercept,Hospital common,Biologic with high report volume
+4278,famotidine,Hospital common,Acid reducer
+4337,fentanyl,Hospital common,Analgesic
+4493,fluoxetine,Hospital common,Antidepressant
+4603,furosemide,Hospital common,Cardiovascular
+4821,glipizide,Hospital common,Insulin or diabetes drug
+5093,haloperidol,Hospital common,Antipsychotic
+5224,heparin,Hospital common,Anticoagulant or antiplatelet
+5487,hydrochlorothiazide,Hospital common,Cardiovascular
+5489,hydrocodone,Hospital common,Analgesic
+3423,hydromorphone,Hospital common,Analgesic
+5640,ibuprofen,Hospital common,Analgesic
+191831,infliximab,Hospital common,Biologic with high report volume
+274783,insulin glargine,Hospital common,Insulin or diabetes drug
+86009,insulin lispro,Hospital common,Insulin or diabetes drug
+35827,ketorolac,Hospital common,Analgesic
+28439,lamotrigine,Hospital common,Anticonvulsant
+17128,lansoprazole,Hospital common,Acid reducer
+114477,levetiracetam,Hospital common,Anticonvulsant
+10582,levothyroxine,Hospital common,Thyroid hormone
+190376,linezolid,Hospital common,Antibiotic
+475968,liraglutide,Hospital common,Insulin or diabetes drug
+29046,lisinopril,Hospital common,Cardiovascular
+6470,lorazepam,Hospital common,Benzodiazepine
+52175,losartan,Hospital common,Cardiovascular
+2627044,bexagliflozin,SGLT2 inhibitor,Class member approved 2023; comparison within the class
+1373458,canagliflozin,SGLT2 inhibitor,FDA warnings 2015 ketoacidosis 2017 amputation 2018 Fournier gangrene
+1488564,dapagliflozin,SGLT2 inhibitor,FDA class warnings 2015 ketoacidosis and 2018 Fournier gangrene
+1545653,empagliflozin,SGLT2 inhibitor,FDA class warnings 2015 ketoacidosis and 2018 Fournier gangrene
+1992672,ertugliflozin,SGLT2 inhibitor,FDA class warnings 2015 ketoacidosis and 2018 Fournier gangrene
+2638675,sotagliflozin,SGLT2 inhibitor,Class member approved 2023; comparison within the class

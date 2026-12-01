@@ -1,0 +1,4 @@
+rxcui,ingredient,drugClass,reason
+1001,alphadrug,SGLT2 inhibitor,Test row one
+1002,betadrug,Fluoroquinolone,Test row two
+1003,gammadrug,Hospital common,Test row three
