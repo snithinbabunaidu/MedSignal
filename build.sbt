@@ -36,6 +36,9 @@ lazy val commonSettings = Seq(
   scalacOptions ++= Seq("-deprecation", "-feature", "-unchecked"),
   Test / fork := true,
   Test / parallelExecution := false,
+  // sbt run and runMain start in the repository root, so the relative data folder is <root>/data
+  run / fork := true,
+  run / baseDirectory := (LocalRootProject / baseDirectory).value,
   coverageFailOnMinimum := false,
   coverageExcludedPackages := "medsignal\\.spike\\..*",
   assembly / test := {}
