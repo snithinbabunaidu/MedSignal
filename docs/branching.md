@@ -65,7 +65,7 @@ One line, a type in square brackets, then four or five words:
 
 - Start the message with a capital letter and a verb. No full stop.
 - No tool or assistant attribution lines in commits or pull requests.
-- One commit per task where possible, with the task ID in the commit body, for example `Task: S2`.
+- One commit per task where possible. The message is that one line and nothing else: no body. The task IDs go in the pull request description.
 - The pull request title uses the same format; each branch's title is given in the backlog.
 
 ## Pull request checklist
@@ -73,7 +73,7 @@ One line, a type in square brackets, then four or five words:
 - Title in the commit format; the description lists the task IDs in the branch.
 - Each commit changes only files its task owns.
 - Every task's "done when" condition is shown (test name, count, or screenshot).
-- CI is green and the other engineer has approved.
+- CI is green. The other engineer has looked at it when they are available; an approval is not enforced at present (see "Changes to this plan").
 
 ## Changes to this plan
 
@@ -86,3 +86,4 @@ Where practice departed from the rules above, and why.
 | 2026-12-03 | `feat/signals` (G2) and `feat/runs-and-app` (C1) were cut from `feat/foundation`, not from `main` | `main` had no build yet. After the merge they take `main` in with `git merge origin/main` and are formatted with `sbt scalafmtAll` |
 | 2026-12-03 | `main` requires a pull request and a green `build` check, but no approval | The author of a pull request cannot approve it, and only one engineer was active. Raise it to one approval when both are reviewing (`docs/results/F2.md`) |
 | 2026-12-03 | Documents are no longer pushed straight to `main` | Branch protection applies to every change |
+| 2026-12-03 | `feat/faers-pipeline` (I1, I3, I10), `feat/runs-and-app` (C1, C5) and `feat/signals` (G2) were merged with only those tasks done. Each branch continues with its remaining tasks and gets a new pull request for them | Finished, tested work reaches `main` at once, so both engineers build on the same code and no branch drifts far from it |
