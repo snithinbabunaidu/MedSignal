@@ -14,10 +14,11 @@ object SplExtractor:
 
   private final case class ProductData(activeIngredients: Seq[String], isBrand: Boolean)
 
+  /** The set id is in lower case, as in the manifest: versions of one label spell it both ways. */
   def extract(file: String, xml: String): Either[LabelReject, Seq[LabelSection]] =
     val result = for
       doc <- parsed(Try(XML.loadString(xml)).flatMap(Extractor.extract[SplDocument](_)))
-      setId <- doc.maybeSetId.map(_._root.trim).filter(_.nonEmpty).toRight("missing setId")
+      setId <- doc.maybeSetId.map(_._root.trim.toLowerCase).filter(_.nonEmpty).toRight("missing setId")
       versionText <- doc.maybeVersionNumber
         .map(_._value.trim)
         .filter(_.nonEmpty)
@@ -64,12 +65,14 @@ object SplExtractor:
   private def products(xml: String): Try[ProductData] =
     for
       ingredients <- select[Ingredient](xml, "ingredient")
+      old <- select[OldActiveIngredient](xml, "activeIngredient")
       approvals <- select[Approval](xml, "approval")
       found <- select[Product](xml, "manufacturedProduct/manufacturedProduct")
     yield
       val active = ingredients
         .filter(_._classCode.startsWith("ACTI"))
         .flatMap(_.maybeIngredientSubstance)
+        .concat(old.flatMap(_.maybeActiveIngredientSubstance))
         .flatMap(_.maybeName)
         .map(name)
         .filter(_.nonEmpty)

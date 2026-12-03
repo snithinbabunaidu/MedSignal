@@ -45,6 +45,22 @@ class SplExtractorSpec extends AnyFlatSpec with Matchers with EitherValues:
       Seq("SITAGLIPTIN PHOSPHATE", "METFORMIN HYDROCHLORIDE")
   }
 
+  it should "read active ingredients in the form before mid-2009" in {
+    val product =
+      """<component><section><subject><manufacturedProduct><manufacturedMedicine><activeIngredient>
+        |<activeIngredientSubstance><name>Heparin Sodium</name><activeMoiety><activeMoiety><name>Heparin</name>
+        |</activeMoiety></activeMoiety></activeIngredientSubstance></activeIngredient>
+        |<inactiveIngredient><inactiveIngredientSubstance><name>Water</name></inactiveIngredientSubstance>
+        |</inactiveIngredient></manufacturedMedicine></manufacturedProduct></subject></section></component>""".stripMargin
+    val xml = label(product + section("34084-4", "<text>a</text>"))
+    SplExtractor.extract("f", xml).value.head.activeIngredients shouldBe Seq("Heparin Sodium")
+  }
+
+  it should "write the set id in lower case" in {
+    val xml = label(section("34084-4", "<text>a</text>")).replace("root=\"s\"", "root=\"0413F511\"")
+    SplExtractor.extract("f", xml).value.head.setId shouldBe "0413f511"
+  }
+
   it should "set isBrand for the brand fixture and not for the generic" in {
     records("brand_boxed").forall(_.isBrand) shouldBe true
     records("generic").exists(_.isBrand) shouldBe false

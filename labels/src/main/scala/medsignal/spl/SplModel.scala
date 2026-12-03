@@ -40,6 +40,10 @@ private[spl] final case class Ingredient(
     _classCode: String,
     maybeIngredientSubstance: Option[IngredientSubstance]
 ) derives Extractor
+
+/** The form before mid-2009. */
+private[spl] final case class OldActiveIngredient(maybeActiveIngredientSubstance: Option[IngredientSubstance])
+    derives Extractor
 private[spl] final case class Approval(maybeCode: Option[Code]) derives Extractor
 private[spl] final case class GenericMedicine(maybeName: Option[GenericElement]) derives Extractor
 private[spl] final case class EntityWithGeneric(maybeGenericMedicine: Option[GenericMedicine])
