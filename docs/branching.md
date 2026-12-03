@@ -65,7 +65,7 @@ One line, a type in square brackets, then four or five words:
 
 - Start the message with a capital letter and a verb. No full stop.
 - No tool or assistant attribution lines in commits or pull requests.
-- One commit per task where possible, with the task ID in the commit body, for example `Task: S2`.
+- One commit per task where possible. The message is that one line and nothing else: no body. The task IDs go in the pull request description.
 - The pull request title uses the same format; each branch's title is given in the backlog.
 
 ## Pull request checklist
