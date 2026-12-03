@@ -32,11 +32,15 @@ class StageRegistrySpec extends AnyFlatSpec with should.Matchers with EitherValu
   }
 
   it should "fail when the class is not a Stage" in {
-    StageRegistry.load("C1/stages-notastage").left.value should (include("not.stage.conf") and include("is not a Stage"))
+    StageRegistry.load("C1/stages-notastage").left.value should (include("not.stage.conf") and include(
+      "is not a Stage"
+    ))
   }
 
   it should "fail when the file has no class" in {
-    StageRegistry.load("C1/stages-noclass").left.value should (include("no.class.conf") and include("missing key 'class'"))
+    StageRegistry.load("C1/stages-noclass").left.value should (include("no.class.conf") and include(
+      "missing key 'class'"
+    ))
   }
 
   it should "give no stages for a folder that does not exist" in {
@@ -44,7 +48,11 @@ class StageRegistrySpec extends AnyFlatSpec with should.Matchers with EitherValu
   }
 
   it should "refuse two stages with one name" in {
-    val twice = Seq(registered(new FakeStage("same")), registered(new FakeStage("same")), registered(new FakeStage("other")))
+    val twice = Seq(
+      registered(new FakeStage("same")),
+      registered(new FakeStage("same")),
+      registered(new FakeStage("other"))
+    )
     StageRegistry.checkUnique(twice).left.value should include("same")
     StageRegistry.checkUnique(twice.tail).value should have length 2
   }
@@ -60,6 +68,8 @@ class StageRegistrySpec extends AnyFlatSpec with should.Matchers with EitherValu
   }
 
   it should "fail when the class is not a hook" in {
-    StageRegistry.loadHooks("C1/hooks-notahook").left.value should (include("not.hook.conf") and include("is not a StageHook"))
+    StageRegistry.loadHooks("C1/hooks-notahook").left.value should (include("not.hook.conf") and include(
+      "is not a StageHook"
+    ))
   }
 }

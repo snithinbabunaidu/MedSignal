@@ -10,21 +10,21 @@ import cats.syntax.all._
 import com.typesafe.config.{Config, ConfigFactory}
 import medsignal.common.Stage
 
-/**
- * A stage as registered by its file `stages/<name>.conf`.
- *
- * @param after  stages that must run first, when they are part of the same run
- * @param always run even when no upstream stage did any work
- */
+/** A stage as registered by its file `stages/<name>.conf`.
+  *
+  * @param after
+  *   stages that must run first, when they are part of the same run
+  * @param always
+  *   run even when no upstream stage did any work
+  */
 final case class Registered(stage: Stage, after: Seq[String], always: Boolean)
 
-/**
- * Finds stages and hooks on the classpath. Each task adds one file for its stage; nobody edits a
- * central list.
- *
- * A stage file is HOCON with the keys `class` (required), `after` (list of stage names, default
- * empty) and `always` (default `false`).
- */
+/** Finds stages and hooks on the classpath. Each task adds one file for its stage; nobody edits a central
+  * list.
+  *
+  * A stage file is HOCON with the keys `class` (required), `after` (list of stage names, default empty) and
+  * `always` (default `false`).
+  */
 object StageRegistry {
 
   /** Every stage registered in `folder`, or the first problem found, naming the file. */
@@ -47,7 +47,8 @@ object StageRegistry {
 
   /** Two files that register the same stage name can only come from two classpath roots. */
   def checkUnique(stages: Seq[Registered]): Either[String, Seq[Registered]] = {
-    val repeated = stages.groupBy(_.stage.name).collect { case (name, group) if group.size > 1 => name }.toSeq.sorted
+    val repeated =
+      stages.groupBy(_.stage.name).collect { case (name, group) if group.size > 1 => name }.toSeq.sorted
     if (repeated.isEmpty) Right(stages)
     else Left(s"more than one stage is registered under: ${repeated.mkString(", ")}")
   }
@@ -62,8 +63,14 @@ object StageRegistry {
         case _            => Left(s"${fileName(url)}: $className is not a Stage")
       }
       expected = fileName(url).stripSuffix(".conf")
-      _ <- Either.cond(stage.name == expected, (), s"${fileName(url)}: the file registers stage '${stage.name}'; it must be named ${stage.name}.conf")
-      after <- Try(if (config.hasPath("after")) config.getStringList("after").asScala.toSeq else Seq.empty).toEither.left
+      _ <- Either.cond(
+        stage.name == expected,
+        (),
+        s"${fileName(url)}: the file registers stage '${stage.name}'; it must be named ${stage.name}.conf"
+      )
+      after <- Try(
+        if (config.hasPath("after")) config.getStringList("after").asScala.toSeq else Seq.empty
+      ).toEither.left
         .map(e => s"${fileName(url)}: ${e.getMessage}")
       always <- Try(config.hasPath("always") && config.getBoolean("always")).toEither.left
         .map(e => s"${fileName(url)}: ${e.getMessage}")
@@ -83,7 +90,9 @@ object StageRegistry {
       val loaded = Class.forName(className)
       if (className.endsWith("$")) loaded.getField("MODULE$").get(loaded)
       else loaded.getDeclaredConstructor().newInstance()
-    }.toEither.left.map(e => s"${fileName(url)}: cannot create $className (${e.getClass.getSimpleName}: ${e.getMessage})")
+    }.toEither.left.map(e =>
+      s"${fileName(url)}: cannot create $className (${e.getClass.getSimpleName}: ${e.getMessage})"
+    )
 
   private def fileName(url: URL): String = url.getPath.split('/').last
 
@@ -103,8 +112,15 @@ object StageRegistry {
           case "jar" =>
             url.openConnection() match {
               case jar: JarURLConnection =>
-                jar.getJarFile.entries().asScala.map(_.getName).toList
-                  .filter(name => name.startsWith(s"$folder/") && name.endsWith(".conf") && !name.stripPrefix(s"$folder/").contains("/"))
+                jar.getJarFile
+                  .entries()
+                  .asScala
+                  .map(_.getName)
+                  .toList
+                  .filter(name =>
+                    name.startsWith(s"$folder/") && name
+                      .endsWith(".conf") && !name.stripPrefix(s"$folder/").contains("/")
+                  )
                   .flatMap(name => Option(loader.getResource(name)))
               case _ => Nil
             }

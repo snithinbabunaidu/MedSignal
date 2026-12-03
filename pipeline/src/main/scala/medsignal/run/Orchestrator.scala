@@ -13,7 +13,9 @@ final case class Failed(message: String) extends Outcome
 final case class RunReport(cadence: Cadence, outcomes: Seq[(String, Outcome)], warnings: Seq[String]) {
 
   /** The stage that stopped the run, with its message. */
-  def failure: Option[(String, String)] = outcomes.collectFirst { case (name, Failed(message)) => (name, message) }
+  def failure: Option[(String, String)] = outcomes.collectFirst { case (name, Failed(message)) =>
+    (name, message)
+  }
 
   /** The sum of the results of every stage that ran. */
   def totals: StageResult = outcomes.collect { case (_, Ran(result, _)) => result }.toList.combineAll
@@ -22,14 +24,13 @@ final case class RunReport(cadence: Cadence, outcomes: Seq[(String, Outcome)], w
   def didWork: Boolean = outcomes.exists { case (_, outcome) => Orchestrator.didWork(outcome) }
 }
 
-/**
- * Runs a plan.
- *
- * The run is one `Step`, built by folding over the plan: each stage is `Step.of(stage)`, which goes
- * through `StageRunner` (so each stage's metrics are recorded once, there), and the stages are joined
- * with `flatMap`. When a stage fails, `attempt` turns the failure into a value, it is put in the
- * report, and the rest of the plan is simply never composed. There is no flag to check.
- */
+/** Runs a plan.
+  *
+  * The run is one `Step`, built by folding over the plan: each stage is `Step.of(stage)`, which goes through
+  * `StageRunner` (so each stage's metrics are recorded once, there), and the stages are joined with
+  * `flatMap`. When a stage fails, `attempt` turns the failure into a value, it is put in the report, and the
+  * rest of the plan is simply never composed. There is no flag to check.
+  */
 object Orchestrator {
 
   private type Outcomes = Vector[(String, Outcome)]
@@ -48,7 +49,11 @@ object Orchestrator {
   }
 
   /** The whole run as one step. Nothing happens until it is given a run context. */
-  def program(plan: Seq[Registered], hooks: Seq[StageHook], force: Boolean): Step[Vector[(String, Outcome)]] = {
+  def program(
+      plan: Seq[Registered],
+      hooks: Seq[StageHook],
+      force: Boolean
+  ): Step[Vector[(String, Outcome)]] = {
     val finished: Outcomes => Step[Outcomes] = done => Step.pure(done)
 
     val wholeRun = plan.foldRight(finished) { (registered, rest) => done =>
@@ -69,13 +74,19 @@ object Orchestrator {
     case _              => false
   }
 
-  /**
-   * A stage runs when the run is forced, when it is marked `always`, when it has no upstream stage
-   * in the plan, or when at least one of its upstream stages ran and did work.
-   */
-  private def shouldRun(registered: Registered, plan: Seq[Registered], done: Outcomes, force: Boolean): Boolean = {
+  /** A stage runs when the run is forced, when it is marked `always`, when it has no upstream stage in the
+    * plan, or when at least one of its upstream stages ran and did work.
+    */
+  private def shouldRun(
+      registered: Registered,
+      plan: Seq[Registered],
+      done: Outcomes,
+      force: Boolean
+  ): Boolean = {
     val upstream = StagePlan.upstream(registered, plan).toSet
-    force || registered.always || upstream.isEmpty || done.exists { case (name, outcome) => upstream(name) && didWork(outcome) }
+    force || registered.always || upstream.isEmpty || done.exists { case (name, outcome) =>
+      upstream(name) && didWork(outcome)
+    }
   }
 
   /** The stage, then every hook; timed for the console line. A hook's `Left` fails the stage. */
@@ -84,7 +95,11 @@ object Orchestrator {
     val checked = Step.of(stage).flatMap { result =>
       Step[StageResult] { ctx =>
         hooks.toList
-          .traverse_(hook => hook.afterStage(stage.name, result, ctx).leftMap(message => StageError(stage.name, s"hook ${hook.name}: $message")))
+          .traverse_(hook =>
+            hook
+              .afterStage(stage.name, result, ctx)
+              .leftMap(message => StageError(stage.name, s"hook ${hook.name}: $message"))
+          )
           .map(_ => result)
       }
     }

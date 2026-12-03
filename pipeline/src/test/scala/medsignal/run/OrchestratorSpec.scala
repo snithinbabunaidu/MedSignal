@@ -6,7 +6,11 @@ import org.scalatest.BeforeAndAfterEach
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should
 
-class OrchestratorSpec extends AnyFlatSpec with should.Matchers with SparkTestSession with BeforeAndAfterEach {
+class OrchestratorSpec
+    extends AnyFlatSpec
+    with should.Matchers
+    with SparkTestSession
+    with BeforeAndAfterEach {
 
   import spark.implicits._
 
@@ -16,14 +20,28 @@ class OrchestratorSpec extends AnyFlatSpec with should.Matchers with SparkTestSe
   }
 
   private def metricsOf(runId: String): Seq[String] =
-    Delta.readOrEmpty[RunMetric](Tables.ops("run_metrics")).filter(_.runId == runId).map(_.stage).collect().toSeq.sorted
+    Delta
+      .readOrEmpty[RunMetric](Tables.ops("run_metrics"))
+      .filter(_.runId == runId)
+      .map(_.stage)
+      .collect()
+      .toSeq
+      .sorted
 
   /** source -> middle -> last, with the given results. */
-  private def chain(source: StageResult, middle: StageResult = StageResult(4L, 3L, 1L), lastAlways: Boolean = false): Seq[Registered] =
+  private def chain(
+      source: StageResult,
+      middle: StageResult = StageResult(4L, 3L, 1L),
+      lastAlways: Boolean = false
+  ): Seq[Registered] =
     Seq(
       registered(new FakeStage("source", result = source)),
       registered(new FakeStage("middle", result = middle), after = Seq("source")),
-      registered(new FakeStage("last", result = StageResult(3L, 3L, 0L)), after = Seq("middle"), always = lastAlways)
+      registered(
+        new FakeStage("last", result = StageResult(3L, 3L, 0L)),
+        after = Seq("middle"),
+        always = lastAlways
+      )
     )
 
   behavior of "Orchestrator.run"
@@ -67,7 +85,10 @@ class OrchestratorSpec extends AnyFlatSpec with should.Matchers with SparkTestSe
   it should "stop at the first failing stage, so a stage after it is never run" in {
     val plan = Seq(
       registered(new FakeStage("first", result = StageResult(2L, 2L, 0L))),
-      registered(new FakeStage("second", failure = Some("checks failed: 3 duplicated keys")), after = Seq("first")),
+      registered(
+        new FakeStage("second", failure = Some("checks failed: 3 duplicated keys")),
+        after = Seq("first")
+      ),
       registered(new FakeStage("third"), after = Seq("second")),
       registered(new FakeStage("unrelated"))
     )
@@ -92,7 +113,8 @@ class OrchestratorSpec extends AnyFlatSpec with should.Matchers with SparkTestSe
   }
 
   it should "stop the run with the hook's message when a hook refuses a stage" in {
-    val plan = Seq(registered(new FakeStage("first")), registered(new FakeStage("second"), after = Seq("first")))
+    val plan =
+      Seq(registered(new FakeStage("first")), registered(new FakeStage("second"), after = Seq("first")))
     val hooks = Seq(new FakeHook("gate", refuse = Set("first")))
     val report = Orchestrator.run(plan, testContext(), hooks)
     report.failure shouldBe Some(("first", "hook gate: refused first"))
@@ -100,10 +122,18 @@ class OrchestratorSpec extends AnyFlatSpec with should.Matchers with SparkTestSe
   }
 
   it should "call every hook after every stage that ran when none refuses" in {
-    val plan = Seq(registered(new FakeStage("first")), registered(new FakeStage("second"), after = Seq("first")))
+    val plan =
+      Seq(registered(new FakeStage("first")), registered(new FakeStage("second"), after = Seq("first")))
     val report = Orchestrator.run(plan, testContext(), Seq(new FakeHook("one"), new FakeHook("two")))
     report.failure shouldBe None
-    CallLog.calls shouldBe List("first", "hook:one:first", "hook:two:first", "second", "hook:one:second", "hook:two:second")
+    CallLog.calls shouldBe List(
+      "first",
+      "hook:one:first",
+      "hook:two:first",
+      "second",
+      "hook:one:second",
+      "hook:two:second"
+    )
   }
 
   it should "give run totals equal to the sum of the stage results" in {

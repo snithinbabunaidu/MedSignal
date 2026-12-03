@@ -38,7 +38,10 @@ class StagePlanSpec extends AnyFlatSpec with should.Matchers with EitherValues {
   }
 
   it should "keep only stages of the cadence" in {
-    val all = Seq(registered(new FakeStage("everyday")), registered(new FakeStage("fullonly", cadences = Set(Cadence.Full))))
+    val all = Seq(
+      registered(new FakeStage("everyday")),
+      registered(new FakeStage("fullonly", cadences = Set(Cadence.Full)))
+    )
     names(StagePlan.order(all, Cadence.Daily).value._1) shouldBe Seq("everyday")
     names(StagePlan.order(all, Cadence.Full).value._1) shouldBe Seq("everyday", "fullonly")
   }
@@ -55,7 +58,10 @@ class StagePlanSpec extends AnyFlatSpec with should.Matchers with EitherValues {
   }
 
   it should "warn about an unknown after name and still return a plan" in {
-    val all = Seq(registered(new FakeStage("a"), after = Seq("not.there")), registered(new FakeStage("b"), after = Seq("a")))
+    val all = Seq(
+      registered(new FakeStage("a"), after = Seq("not.there")),
+      registered(new FakeStage("b"), after = Seq("a"))
+    )
     val (plan, warnings) = StagePlan.order(all, Cadence.Full).value
     names(plan) shouldBe Seq("a", "b")
     warnings should have length 1

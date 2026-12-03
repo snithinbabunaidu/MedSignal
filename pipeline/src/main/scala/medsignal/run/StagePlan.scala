@@ -7,15 +7,14 @@ import medsignal.common.Cadence
 /** Decides which stages a run includes and in what order. Pure: no Spark, no files. */
 object StagePlan {
 
-  /**
-   * The stages of `cadence`, ordered so that every stage comes after the stages its `after` names,
-   * together with warnings. A `Left` reports a cycle.
-   *
-   * `after` is a soft constraint. A name that is registered but not part of this run is ignored. A
-   * name that is not registered at all is ignored with a warning, because a stage often has to list
-   * one that a later task will add. Among stages that are ready, the alphabetically first name goes
-   * first, so the order is the same on every run.
-   */
+  /** The stages of `cadence`, ordered so that every stage comes after the stages its `after` names, together
+    * with warnings. A `Left` reports a cycle.
+    *
+    * `after` is a soft constraint. A name that is registered but not part of this run is ignored. A name that
+    * is not registered at all is ignored with a warning, because a stage often has to list one that a later
+    * task will add. Among stages that are ready, the alphabetically first name goes first, so the order is
+    * the same on every run.
+    */
   def order(all: Seq[Registered], cadence: Cadence): Either[String, (Seq[Registered], Seq[String])] = {
     val selected = all.filter(_.stage.cadences.contains(cadence))
     val byName = selected.map(r => r.stage.name -> r).toMap
@@ -38,12 +37,16 @@ object StagePlan {
 
   /** Kahn's algorithm: repeatedly take the first stage, by name, that waits on nothing. */
   @tailrec
-  private def sort(waitingOn: Map[String, Set[String]], ordered: Vector[String]): Either[String, Vector[String]] =
+  private def sort(
+      waitingOn: Map[String, Set[String]],
+      ordered: Vector[String]
+  ): Either[String, Vector[String]] =
     if (waitingOn.isEmpty) Right(ordered)
     else
       waitingOn.collect { case (name, needs) if needs.isEmpty => name }.toSeq.sorted.headOption match {
         case None       => Left(s"stages wait on each other in a cycle: ${inCycle(waitingOn).mkString(", ")}")
-        case Some(next) => sort((waitingOn - next).map { case (name, needs) => name -> (needs - next) }, ordered :+ next)
+        case Some(next) =>
+          sort((waitingOn - next).map { case (name, needs) => name -> (needs - next) }, ordered :+ next)
       }
 
   /** What is left when nothing is ready also holds stages that merely wait on the cycle. Drop those. */

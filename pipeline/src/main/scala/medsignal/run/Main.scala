@@ -3,27 +3,25 @@ package medsignal.run
 import medsignal.common.{Cadence, RunContext, SparkSessions}
 import org.apache.spark.sql.SparkSession
 
-/**
- * The command line entry point of the pipeline.
- *
- * {{{
- * sbt "pipeline/runMain medsignal.run.Main run daily"
- * spark-submit --class medsignal.run.Main <jar> run quarterly --as-of 2024Q3
- * }}}
- *
- * Exit code 0 on success (including nothing to do), 1 for a usage or registration error, 2 when a
- * stage or hook failed.
- */
+/** The command line entry point of the pipeline.
+  *
+  * {{{
+  * sbt "pipeline/runMain medsignal.run.Main run daily"
+  * spark-submit --class medsignal.run.Main <jar> run quarterly --as-of 2024Q3
+  * }}}
+  *
+  * Exit code 0 on success (including nothing to do), 1 for a usage or registration error, 2 when a stage or
+  * hook failed.
+  */
 object Main {
 
   val usage: String = "usage: run <daily|weekly|quarterly|full> [--as-of <quarter>] [--force] [--dry-run]"
 
   final case class Arguments(cadence: Cadence, asOfQuarter: Option[String], force: Boolean, dryRun: Boolean)
 
-  /**
-   * Where a run finds its stages, its session and its console. The defaults are the real ones;
-   * tests replace them.
-   */
+  /** Where a run finds its stages, its session and its console. The defaults are the real ones; tests replace
+    * them.
+    */
   final case class Environment(
       stagesFolder: String = "stages",
       hooksFolder: String = "hooks",
@@ -64,7 +62,9 @@ object Main {
         1
       case Right((arguments, _, (plan, warnings))) if arguments.dryRun =>
         env.print(s"plan for a ${Cadence.name(arguments.cadence)} run (dry run, nothing is executed):")
-        plan.zipWithIndex.foreach { case (registered, index) => env.print(s"  ${index + 1}. ${describe(registered, plan)}") }
+        plan.zipWithIndex.foreach { case (registered, index) =>
+          env.print(s"  ${index + 1}. ${describe(registered, plan)}")
+        }
         warnings.foreach(w => env.print(s"warning: $w"))
         0
       case Right((arguments, hooks, (plan, warnings))) =>
@@ -88,7 +88,8 @@ object Main {
       case (name, Failed(message)) => f"$name%-28s failed   $message"
     }
     val closing =
-      if (report.failure.isDefined) report.failure.map { case (name, _) => s"Run stopped at $name. Later stages were not run." }.toSeq
+      if (report.failure.isDefined)
+        report.failure.map { case (name, _) => s"Run stopped at $name. Later stages were not run." }.toSeq
       else if (!report.didWork) Seq(IdleMessage)
       else {
         val totals = report.totals

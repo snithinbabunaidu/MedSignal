@@ -32,7 +32,9 @@ class MainSpec extends AnyFlatSpec with should.Matchers with SparkTestSession wi
   behavior of "Main.parseArguments"
 
   it should "read the cadence and the options" in {
-    Main.parseArguments(Seq("run", "daily")) shouldBe Right(Main.Arguments(Cadence.Daily, None, force = false, dryRun = false))
+    Main.parseArguments(Seq("run", "daily")) shouldBe Right(
+      Main.Arguments(Cadence.Daily, None, force = false, dryRun = false)
+    )
     Main.parseArguments(Seq("run", "quarterly", "--as-of", "2024Q3", "--force", "--dry-run")) shouldBe
       Right(Main.Arguments(Cadence.Quarterly, Some("2024Q3"), force = true, dryRun = true))
   }
