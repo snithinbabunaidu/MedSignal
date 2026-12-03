@@ -38,7 +38,9 @@ class TableParserDrugParserSpec extends AnyFlatSpec with should.Matchers with Sp
       val parse = TableParserDrugParser.parser(lines.head)
       val results = lines.tail.map(parse)
       results should have length 20
-      withClue(s"$name: ${results.collect { case Failure(e) => e.getMessage }}")(results.forall(_.isSuccess) shouldBe true)
+      withClue(s"$name: ${results.collect { case Failure(e) => e.getMessage }}")(
+        results.forall(_.isSuccess) shouldBe true
+      )
     }
   }
 
@@ -88,7 +90,11 @@ class TableParserDrugParserSpec extends AnyFlatSpec with should.Matchers with Sp
     val lines = spark.read.textFile(resource("F4/drug_bad.txt"))
     val driverParser = TableParserDrugParser.parser(lines.first())
     val thrown = the[Exception] thrownBy lines.map(line => Parsed.from(driverParser(line))).count()
-    Iterator.iterate[Throwable](thrown)(_.getCause).takeWhile(_ != null).map(_.getClass.getSimpleName).toList should
+    Iterator
+      .iterate[Throwable](thrown)(_.getCause)
+      .takeWhile(_ != null)
+      .map(_.getClass.getSimpleName)
+      .toList should
       contain("NotSerializableException")
   }
 
@@ -107,7 +113,8 @@ class TableParserDrugParserSpec extends AnyFlatSpec with should.Matchers with Sp
   }
 
   it should "report the line number and text of a bad line" in {
-    val bad = DrugParsing.withLineNumbers(spark, resource("F4/drug_bad.txt")).filter(_.error.isDefined).collect()
+    val bad =
+      DrugParsing.withLineNumbers(spark, resource("F4/drug_bad.txt")).filter(_.error.isDefined).collect()
     bad.map(b => (b.line, b.error)) shouldBe Array((4L, Some("expected 20 fields, found 3")))
     bad.head.raw shouldBe "100168843$10016884$3"
   }
@@ -115,7 +122,9 @@ class TableParserDrugParserSpec extends AnyFlatSpec with should.Matchers with Sp
   behavior of "Spark's CSV reader"
 
   private def csvCounts(path: String, pruning: Boolean): (Long, Long) =
-    DrugParsing.withColumnPruning(spark, enabled = pruning)(DrugParsing.csvCounts(DrugParsing.withSparkCsv(spark, path)))
+    DrugParsing.withColumnPruning(spark, enabled = pruning)(
+      DrugParsing.csvCounts(DrugParsing.withSparkCsv(spark, path))
+    )
 
   it should "give the same counts as TableParser on the bad sample when column pruning is off" in {
     csvCounts(resource("F4/drug_bad.txt"), pruning = false) shouldBe ((2L, 1L))

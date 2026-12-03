@@ -6,14 +6,14 @@ ThisBuild / version := "0.1.0"
 
 // ---- Scala versions
 val scala213 = "2.13.18" // TableParser 1.7.2 is built with 2.13.18; Spark 4.0.5 with 2.13.16
-val scala3 = "3.9.0"     // XmlDoc 1.2.2 is built with 3.9.0
+val scala3 = "3.9.0" // XmlDoc 1.2.2 is built with 3.9.0
 
 // ---- pipeline (Scala 2.13)
 val sparkV = "4.0.5"
 val deltaV = "4.0.1"
 val tableParserV = "1.7.2"
 val graphFramesV = "0.10.1" // newest release built against Spark 4.0
-val catsV = "2.8.0"         // must equal the cats-kernel that Spark MLlib brings in (Breeze, Spire, Algebra 2.8.0)
+val catsV = "2.8.0" // must equal the cats-kernel that Spark MLlib brings in (Breeze, Spire, Algebra 2.8.0)
 val disciplineScalatestV = "2.2.0"
 val scalacheck116V = "3.2.14.0"
 
@@ -73,13 +73,12 @@ val sparkJavaOptions = Seq(
 // anything else that appears twice keeps the first copy.
 val jarMergeStrategy: String => sbtassembly.MergeStrategy = {
   case PathList("META-INF", "services", _*) => MergeStrategy.filterDistinctLines
-  case "reference.conf" => MergeStrategy.concat
-  case PathList("META-INF", "MANIFEST.MF") => MergeStrategy.discard
-  case PathList("META-INF", name)
-      if name.endsWith(".SF") || name.endsWith(".DSA") || name.endsWith(".RSA") =>
+  case "reference.conf"                     => MergeStrategy.concat
+  case PathList("META-INF", "MANIFEST.MF")  => MergeStrategy.discard
+  case PathList("META-INF", name) if name.endsWith(".SF") || name.endsWith(".DSA") || name.endsWith(".RSA") =>
     MergeStrategy.discard
   case path if path.endsWith("module-info.class") => MergeStrategy.discard
-  case _ => MergeStrategy.first
+  case _                                          => MergeStrategy.first
 }
 
 lazy val root = (project in file("."))
