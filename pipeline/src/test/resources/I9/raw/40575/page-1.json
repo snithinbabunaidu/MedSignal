@@ -1,0 +1,183 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT00493974"
+    }
+   },
+   "resultsSection": {
+    "adverseEventsModule": {
+     "eventGroups": [
+      {
+       "id": "EG000",
+       "title": "Zileuton"
+      },
+      {
+       "id": "EG001",
+       "title": "Placebo"
+      }
+     ],
+     "seriousEvents": [
+      {
+       "term": "Allergic Reaction( to amiodarone)",
+       "organSystem": "Immune system disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 1,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 0,
+         "numAtRisk": 59
+        }
+       ]
+      },
+      {
+       "term": "COPD Exacerbation",
+       "organSystem": "Respiratory, thoracic and mediastinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 8,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 10,
+         "numAtRisk": 59
+        }
+       ]
+      }
+     ],
+     "otherEvents": [
+      {
+       "term": "Dyspnea",
+       "organSystem": "Respiratory, thoracic and mediastinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 9,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 6,
+         "numAtRisk": 59
+        }
+       ]
+      },
+      {
+       "term": "COPD worsening",
+       "organSystem": "Respiratory, thoracic and mediastinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 4,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 6,
+         "numAtRisk": 59
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01125748"
+    }
+   },
+   "resultsSection": {
+    "adverseEventsModule": {
+     "eventGroups": [
+      {
+       "id": "EG000",
+       "title": "Omalizumab"
+      },
+      {
+       "id": "EG001",
+       "title": "Placebo"
+      }
+     ],
+     "seriousEvents": [
+      {
+       "term": "Spontaneous haematoma",
+       "organSystem": "Blood and lymphatic system disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 1,
+         "numAtRisk": 121
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 0,
+         "numAtRisk": 88
+        }
+       ]
+      },
+      {
+       "term": "Dyskinesia oesophageal",
+       "organSystem": "Gastrointestinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 1,
+         "numAtRisk": 121
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 0,
+         "numAtRisk": 88
+        }
+       ]
+      }
+     ],
+     "otherEvents": [
+      {
+       "term": "Bronchitis",
+       "organSystem": "Infections and infestations",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 9,
+         "numAtRisk": 121
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 8,
+         "numAtRisk": 88
+        }
+       ]
+      },
+      {
+       "term": "Acute sinusitis",
+       "organSystem": "Respiratory, thoracic and mediastinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 13,
+         "numAtRisk": 121
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 9,
+         "numAtRisk": 88
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "nextPageToken": "TOKEN2"
+}
