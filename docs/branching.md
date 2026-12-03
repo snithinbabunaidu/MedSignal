@@ -73,7 +73,7 @@ One line, a type in square brackets, then four or five words:
 - Title in the commit format; the description lists the task IDs in the branch.
 - Each commit changes only files its task owns.
 - Every task's "done when" condition is shown (test name, count, or screenshot).
-- CI is green and the other engineer has approved.
+- CI is green. The other engineer has looked at it when they are available; an approval is not enforced at present (see "Changes to this plan").
 
 ## Changes to this plan
 
