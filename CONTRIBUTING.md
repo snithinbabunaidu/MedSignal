@@ -6,7 +6,7 @@ Two engineers work in this repository. These rules keep the work reviewable and 
 
 The full rules, including which files each task owns, are in [docs/branching.md](docs/branching.md). In short:
 
-- `main` is protected. Changes arrive by pull request with green CI and one approval from the other engineer.
+- `main` is protected. Every change, documents included, arrives by pull request with a green `build` check. An approval is not enforced at present, because the author of a pull request cannot approve it; ask the other engineer to look before merging whenever they are available. See "Changes to this plan" in [docs/branching.md](docs/branching.md).
 - Eight branches for the whole project, one pull request each. A backlog task is one commit on its branch; the backlog says which branch.
 - A commit changes only the files its task owns, so two people can share a branch without conflicts.
 - The pull request description states the task ID and shows its "done when" condition being met (a test name, a count, a screenshot).
@@ -31,7 +31,7 @@ One line: a type in square brackets, then four or five words.
 - Typed `Dataset[T]` with case classes at stage boundaries. Untyped DataFrame operations are fine inside a stage.
 - Pure functions for anything that can be pure (statistics, normalization, negation). They are tested without Spark.
 - No row is dropped silently. A row that cannot be used goes to `rejects` with a reason.
-- Format with scalafmt before committing.
+- Format with scalafmt before committing: `sbt scalafmtAll scalafmtSbt`. CI rejects unformatted code.
 
 ## Tests
 
