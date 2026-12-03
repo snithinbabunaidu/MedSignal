@@ -40,7 +40,9 @@ object DrugParsing {
   /** Spark's CSV reader, every column as text, with quoting off and a corrupt-record column. */
   def withSparkCsv(spark: SparkSession, path: String): DataFrame = {
     val header = spark.read.textFile(path).first()
-    val schema = StructType(header.split('$').toSeq.map(StructField(_, StringType)) :+ StructField(corrupt, StringType))
+    val schema = StructType(
+      header.split('$').toSeq.map(StructField(_, StringType)) :+ StructField(corrupt, StringType)
+    )
     spark.read
       .option("sep", "$")
       .option("header", value = true)
@@ -53,13 +55,12 @@ object DrugParsing {
 
   private val pruningKey = "spark.sql.csv.parser.columnPruning.enabled"
 
-  /**
-   * Runs `body` with CSV column pruning switched on or off, then restores the setting.
-   *
-   * With pruning on (Spark's default) the CSV reader only looks at the columns a query uses, so a
-   * line with too few fields is not reported as corrupt when the columns used happen to be present.
-   * Counting bad lines correctly needs pruning off.
-   */
+  /** Runs `body` with CSV column pruning switched on or off, then restores the setting.
+    *
+    * With pruning on (Spark's default) the CSV reader only looks at the columns a query uses, so a line with
+    * too few fields is not reported as corrupt when the columns used happen to be present. Counting bad lines
+    * correctly needs pruning off.
+    */
   def withColumnPruning[A](spark: SparkSession, enabled: Boolean)(body: => A): A = {
     val before = spark.conf.get(pruningKey)
     spark.conf.set(pruningKey, enabled.toString)
@@ -74,7 +75,9 @@ object DrugParsing {
   def csvCounts(csv: DataFrame): (Long, Long) =
     okAndBad(
       csv,
-      col(corrupt).isNull && col("primaryid").cast("long").isNotNull && col("caseid").cast("long").isNotNull &&
+      col(corrupt).isNull && col("primaryid").cast("long").isNotNull && col("caseid")
+        .cast("long")
+        .isNotNull &&
         col("drug_seq").cast("int").isNotNull
     )
 
@@ -86,18 +89,22 @@ object DrugParsing {
   }
 }
 
-/**
- * Runs each way of reading one DRUG file and prints counts and timings.
- *
- * `sbt "pipeline/runMain medsignal.spike.tableparser.SpikeMain <path to DRUG file> [master] [runs]"`
- */
+/** Runs each way of reading one DRUG file and prints counts and timings.
+  *
+  * `sbt "pipeline/runMain medsignal.spike.tableparser.SpikeMain <path to DRUG file> [master] [runs]"`
+  */
 object SpikeMain {
 
   def main(args: Array[String]): Unit = args.toSeq match {
     case Seq(path, rest @ _*) =>
       val master = rest.headOption.getOrElse("local[8]")
       val runs = rest.drop(1).headOption.map(_.toInt).getOrElse(3)
-      val spark = SparkSession.builder().master(master).appName("F4 spike").config("spark.ui.enabled", "false").getOrCreate()
+      val spark = SparkSession
+        .builder()
+        .master(master)
+        .appName("F4 spike")
+        .config("spark.ui.enabled", "false")
+        .getOrCreate()
       spark.sparkContext.setLogLevel("WARN")
       try report(spark, path, master, runs)
       finally spark.stop()
@@ -114,13 +121,23 @@ object SpikeMain {
     println(s"header: ${spark.read.textFile(path).first()}")
 
     val readers: Seq[(String, () => (Long, Long))] = Seq(
-      "(a) TableParser in mapPartitions" -> (() => DrugParsing.counts(DrugParsing.withTableParser(spark, path))),
+      "(a) TableParser in mapPartitions" -> (() =>
+        DrugParsing.counts(DrugParsing.withTableParser(spark, path))
+      ),
       "(b) Spark CSV reader, column pruning off" -> (() =>
-        DrugParsing.withColumnPruning(spark, enabled = false)(DrugParsing.csvCounts(DrugParsing.withSparkCsv(spark, path)))),
+        DrugParsing.withColumnPruning(spark, enabled = false)(
+          DrugParsing.csvCounts(DrugParsing.withSparkCsv(spark, path))
+        )
+      ),
       "(b2) Spark CSV reader, default settings (misses short lines)" -> (() =>
-        DrugParsing.withColumnPruning(spark, enabled = true)(DrugParsing.csvCounts(DrugParsing.withSparkCsv(spark, path)))),
+        DrugParsing.withColumnPruning(spark, enabled = true)(
+          DrugParsing.csvCounts(DrugParsing.withSparkCsv(spark, path))
+        )
+      ),
       "(c) textFile.count (floor)" -> (() => (spark.read.textFile(path).count() - 1, 0L)),
-      "(d) textFile.rdd.zipWithIndex.count" -> (() => (spark.read.textFile(path).rdd.zipWithIndex().count() - 1, 0L)),
+      "(d) textFile.rdd.zipWithIndex.count" -> (() =>
+        (spark.read.textFile(path).rdd.zipWithIndex().count() - 1, 0L)
+      ),
       "(e) TableParser with line numbers" -> (() => {
         val numbered = DrugParsing.withLineNumbers(spark, path)
         DrugParsing.counts(numbered.select($"row", $"error").as[Parsed])

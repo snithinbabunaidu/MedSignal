@@ -9,13 +9,12 @@ import com.typesafe.config.ConfigFactory
 import org.apache.spark.sql.SparkSession
 import org.scalatest.{BeforeAndAfterAll, Suite}
 
-/**
- * ScalaTest mixin for Spark tests: a `local[2]` session with Delta, and a fresh data folder per suite
- * that `Settings.dataDir` points at.
- *
- * The session is shared across suites and is not stopped per suite. This relies on tests running
- * forked and one suite at a time, which the build sets.
- */
+/** ScalaTest mixin for Spark tests: a `local[2]` session with Delta, and a fresh data folder per suite that
+  * `Settings.dataDir` points at.
+  *
+  * The session is shared across suites and is not stopped per suite. This relies on tests running forked and
+  * one suite at a time, which the build sets.
+  */
 trait SparkTestSession extends BeforeAndAfterAll { self: Suite =>
 
   implicit lazy val spark: SparkSession = SparkSession
@@ -55,6 +54,8 @@ trait SparkTestSession extends BeforeAndAfterAll { self: Suite =>
     try {
       System.clearProperty("medsignal.dataDir")
       ConfigFactory.invalidateCaches()
-      Using.resource(Files.walk(dataDir))(_.sorted(Comparator.reverseOrder[Path]()).forEach(p => Files.delete(p)))
+      Using.resource(Files.walk(dataDir))(
+        _.sorted(Comparator.reverseOrder[Path]()).forEach(p => Files.delete(p))
+      )
     } finally super.afterAll()
 }

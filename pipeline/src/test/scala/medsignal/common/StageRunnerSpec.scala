@@ -67,7 +67,9 @@ class StageRunnerSpec extends AnyFlatSpec with should.Matchers with SparkTestSes
   behavior of "StageRunner.parseArguments"
 
   it should "default to the full cadence" in {
-    StageRunner.parseArguments(Seq("raw.faers")) shouldBe Right(StageRunner.Arguments("raw.faers", Cadence.Full, None))
+    StageRunner.parseArguments(Seq("raw.faers")) shouldBe Right(
+      StageRunner.Arguments("raw.faers", Cadence.Full, None)
+    )
   }
 
   it should "read the cadence and the as-of quarter" in {

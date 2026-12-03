@@ -14,7 +14,6 @@
         "F2",
         "F3",
         "F4",
-        "F5",
         "F6",
         "F7"
       ],
@@ -48,6 +47,7 @@
       "prTitle": "[Feat]: Add label and recall ingestion",
       "scope": "DailyMed, recalls and trials raw; FDA warning answer key",
       "tasks": [
+        "F5",
         "I4",
         "I5",
         "I6",
@@ -251,7 +251,7 @@
     {
       "id": "F2",
       "epic": "E0",
-      "owner": "Zenish",
+      "owner": "Nithin",
       "deps": [
         "F1"
       ],
@@ -264,7 +264,7 @@
     {
       "id": "F3",
       "epic": "E0",
-      "owner": "Zenish",
+      "owner": "Nithin",
       "deps": [
         "F1"
       ],
@@ -297,7 +297,7 @@
       "title": "Spike: XmlDoc on SPL labels",
       "detail": "Extract sections (LOINC code, title, text) from five real labels with derived Extractors, XmlStream and GenericElement. Check hl7 namespaces, nested sections, tables and lists in text.",
       "done": "Decision record docs/decisions/F5-xmldoc-on-spl.md with the case classes that worked and the fallback used for mixed content.",
-      "branch": "feat/foundation",
+      "branch": "feat/label-recall-ingestion",
       "owns": "labels/src/**/medsignal/spike/, docs/decisions/F5-xmldoc-on-spl.md"
     },
     {

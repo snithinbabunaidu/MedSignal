@@ -38,10 +38,9 @@ object RunContext {
   private val AdHoc = "adhoc"
   private val stamp = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")
 
-  /**
-   * Starts a run: a new run id (`yyyyMMdd-HHmmss` in UTC plus six random hex characters), stored with
-   * the cadence in the session so that `RunMetrics` can read them.
-   */
+  /** Starts a run: a new run id (`yyyyMMdd-HHmmss` in UTC plus six random hex characters), stored with the
+    * cadence in the session so that `RunMetrics` can read them.
+    */
   def start(spark: SparkSession, cadence: Cadence, asOfQuarter: Option[String] = None): RunContext = {
     val runId = s"${LocalDateTime.now(ZoneOffset.UTC).format(stamp)}-${UUID.randomUUID().toString.take(6)}"
     spark.conf.set(RunIdKey, runId)
@@ -56,10 +55,9 @@ object RunContext {
   def currentCadence(spark: SparkSession): String = spark.conf.getOption(CadenceKey).getOrElse(AdHoc)
 }
 
-/**
- * The counts a stage reports. `newestSourceDate` is the newest date found in the source data, as a
- * sortable string, when the stage knows it.
- */
+/** The counts a stage reports. `newestSourceDate` is the newest date found in the source data, as a sortable
+  * string, when the stage knows it.
+  */
 final case class StageResult(
     rowsIn: Long,
     rowsOut: Long,
@@ -86,11 +84,10 @@ object StageResult {
   }
 }
 
-/**
- * Every pipeline stage implements this. A stage is a class with a public no-argument constructor,
- * registered by a file `stages/<name>.conf`. It returns its counts and never records metrics itself;
- * `StageRunner.run` does that.
- */
+/** Every pipeline stage implements this. A stage is a class with a public no-argument constructor, registered
+  * by a file `stages/<name>.conf`. It returns its counts and never records metrics itself; `StageRunner.run`
+  * does that.
+  */
 trait Stage {
 
   /** For example `clean.case`. */

@@ -8,12 +8,11 @@ import cats.Monad
 /** Why a piece of a run failed. */
 final case class StageError(stage: String, message: String)
 
-/**
- * A piece of a run: it needs the run context, it can fail, and it gives a value.
- *
- * Steps compose with `flatMap`. The first `Left` ends the composition, so nothing after a failed
- * stage or a failed quality check runs. `Step.of` wraps a `Stage`; the `Stage` trait is unchanged.
- */
+/** A piece of a run: it needs the run context, it can fail, and it gives a value.
+  *
+  * Steps compose with `flatMap`. The first `Left` ends the composition, so nothing after a failed stage or a
+  * failed quality check runs. `Step.of` wraps a `Stage`; the `Stage` trait is unchanged.
+  */
 final case class Step[A](run: RunContext => Either[StageError, A]) {
 
   def map[B](f: A => B): Step[B] = Step(ctx => run(ctx).map(f))

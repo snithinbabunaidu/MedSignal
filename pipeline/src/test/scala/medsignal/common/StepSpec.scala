@@ -19,7 +19,11 @@ class StepSpec extends AnyFlatSpec with should.Matchers with SparkTestSession {
   it should "give the stage result and record its metrics on success" in {
     val ctx = testContext()
     Step.of(new EchoStage).run(ctx) shouldBe Right(StageResult(3L, 2L, 1L, Some("20240930")))
-    Delta.read[RunMetric](Tables.ops("run_metrics")).filter(_.runId == ctx.runId).map(_.stage).collect() shouldBe
+    Delta
+      .read[RunMetric](Tables.ops("run_metrics"))
+      .filter(_.runId == ctx.runId)
+      .map(_.stage)
+      .collect() shouldBe
       Array("test.echo")
   }
 

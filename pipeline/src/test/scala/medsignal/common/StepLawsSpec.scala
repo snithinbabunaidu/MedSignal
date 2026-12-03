@@ -7,12 +7,11 @@ import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.prop.Configuration
 import org.typelevel.discipline.scalatest.FunSuiteDiscipline
 
-/**
- * The monad laws for `Step`: however the steps of a run are grouped, the run gives the same result.
- *
- * Two steps are equal when they give the same result on each of two run contexts, so a step whose
- * result depends on the context is covered as well as a constant one.
- */
+/** The monad laws for `Step`: however the steps of a run are grouped, the run gives the same result.
+  *
+  * Two steps are equal when they give the same result on each of two run contexts, so a step whose result
+  * depends on the context is covered as well as a constant one.
+  */
 class StepLawsSpec extends AnyFunSuite with FunSuiteDiscipline with Configuration with SparkTestSession {
 
   private val runA = "run-a"

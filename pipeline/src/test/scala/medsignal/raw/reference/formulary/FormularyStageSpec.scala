@@ -66,7 +66,10 @@ class FormularyStageSpec extends AnyFlatSpec with should.Matchers with SparkTest
       ("formulary", "formulary.csv", 3L, "expected 4 fields, found 3"),
       ("formulary", "formulary.csv", 5L, "missing rxcui")
     )
-    rejects.map(_.raw) shouldBe Array("1002,betadrug,Fluoroquinolone", ",deltadrug,Hospital common,No identifier")
+    rejects.map(_.raw) shouldBe Array(
+      "1002,betadrug,Fluoroquinolone",
+      ",deltadrug,Hospital common,No identifier"
+    )
   }
 
   it should "drop a row that was removed from the file" in {
@@ -89,7 +92,9 @@ class FormularyStageSpec extends AnyFlatSpec with should.Matchers with SparkTest
   private val header = "rxcui,ingredient,drugClass,reason"
 
   it should "report every missing field of a row at once" in {
-    FormularyParser.parser(header)(",,Hospital common,No name or id") shouldBe Left("missing rxcui; missing ingredient")
+    FormularyParser.parser(header)(",,Hospital common,No name or id") shouldBe Left(
+      "missing rxcui; missing ingredient"
+    )
   }
 
   it should "reject a blank line" in {
@@ -102,7 +107,9 @@ class FormularyStageSpec extends AnyFlatSpec with should.Matchers with SparkTest
       Seq(2L -> "1001,alphadrug,Hospital common,First", 3L -> "1001,alphadrug again,Hospital common,Second")
     )
     loaded.rows.map(_.ingredient) shouldBe Vector("alphadrug")
-    loaded.rejects shouldBe Vector(RejectedLine(3L, "1001,alphadrug again,Hospital common,Second", "duplicate rxcui"))
+    loaded.rejects shouldBe Vector(
+      RejectedLine(3L, "1001,alphadrug again,Hospital common,Second", "duplicate rxcui")
+    )
   }
 
   it should "find columns by name when the header order changes" in {
