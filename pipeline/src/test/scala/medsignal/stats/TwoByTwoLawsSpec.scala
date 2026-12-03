@@ -7,10 +7,9 @@ import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.prop.Configuration
 import org.typelevel.discipline.scalatest.FunSuiteDiscipline
 
-/**
- * The laws that let counts be added across partitions and quarters in any order and grouping, and
- * let a contribution be taken away again.
- */
+/** The laws that let counts be added across partitions and quarters in any order and grouping, and let a
+  * contribution be taken away again.
+  */
 class TwoByTwoLawsSpec extends AnyFunSuite with FunSuiteDiscipline with Configuration {
 
   // far above any FAERS count, and three of them still fit in a Long

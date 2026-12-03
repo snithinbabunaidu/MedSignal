@@ -44,7 +44,7 @@ class DisproportionalitySpec extends AnyFlatSpec with should.Matchers with Optio
 
   it should "not make a weak ratio or a weak chi-square a candidate" in {
     isCandidate(TwoByTwo(30, 970, 2000, 97000)) shouldBe false // PRR below 2
-    isCandidate(TwoByTwo(3, 30, 20, 500)) shouldBe false       // PRR above 2, chi-square below 4
+    isCandidate(TwoByTwo(3, 30, 20, 500)) shouldBe false // PRR above 2, chi-square below 4
   }
 
   it should "give None, not an error, when c is zero" in {
@@ -90,8 +90,8 @@ class DisproportionalitySpec extends AnyFlatSpec with should.Matchers with Optio
   it should "give no chi-square when a marginal total is zero" in {
     chiSquare(TwoByTwo(0, 0, 10, 100)) shouldBe None // no cases with the drug
     chiSquare(TwoByTwo(0, 10, 0, 100)) shouldBe None // no cases with the reaction
-    chiSquare(TwoByTwo(5, 10, 0, 0)) shouldBe None   // no cases without the drug
-    chiSquare(TwoByTwo(5, 0, 10, 0)) shouldBe None   // no cases without the reaction
+    chiSquare(TwoByTwo(5, 10, 0, 0)) shouldBe None // no cases without the drug
+    chiSquare(TwoByTwo(5, 0, 10, 0)) shouldBe None // no cases without the reaction
   }
 
   it should "give no signal for equal rates" in {

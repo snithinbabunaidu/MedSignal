@@ -10,7 +10,8 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 class TwoByTwoSpec extends AnyFlatSpec with should.Matchers with ScalaCheckPropertyChecks {
 
   private val cell: Gen[Long] = Gen.choose(1L, 100000L)
-  private val table: Gen[TwoByTwo] = Gen.zip(cell, cell, cell, cell).map { case (a, b, c, d) => TwoByTwo(a, b, c, d) }
+  private val table: Gen[TwoByTwo] =
+    Gen.zip(cell, cell, cell, cell).map { case (a, b, c, d) => TwoByTwo(a, b, c, d) }
 
   /** (total, drug, reaction, both) of a table. */
   private def marginals(t: TwoByTwo): (Long, Long, Long, Long) = (t.n, t.a + t.b, t.a + t.c, t.a)
@@ -26,8 +27,8 @@ class TwoByTwoSpec extends AnyFlatSpec with should.Matchers with ScalaCheckPrope
   }
 
   it should "refuse impossible marginals" in {
-    TwoByTwo.fromMarginals(100, 10, 5, 8) shouldBe None  // more cases with both than with the reaction
-    TwoByTwo.fromMarginals(10, 8, 8, 3) shouldBe None    // drug and reaction together exceed the total
+    TwoByTwo.fromMarginals(100, 10, 5, 8) shouldBe None // more cases with both than with the reaction
+    TwoByTwo.fromMarginals(10, 8, 8, 3) shouldBe None // drug and reaction together exceed the total
     TwoByTwo.fromMarginals(100, 10, 5, -1) shouldBe None // negative count
   }
 
@@ -44,7 +45,8 @@ class TwoByTwoSpec extends AnyFlatSpec with should.Matchers with ScalaCheckPrope
 
   it should "give the same statistics for a table split across quarters and combined as for the whole" in
     forAll(Gen.nonEmptyListOf(table)) { quarters =>
-      val whole = TwoByTwo(quarters.map(_.a).sum, quarters.map(_.b).sum, quarters.map(_.c).sum, quarters.map(_.d).sum)
+      val whole =
+        TwoByTwo(quarters.map(_.a).sum, quarters.map(_.b).sum, quarters.map(_.c).sum, quarters.map(_.d).sum)
       val combined = quarters.combineAll
       val reordered = quarters.reverse.combineAll
       combined shouldBe whole
@@ -54,9 +56,10 @@ class TwoByTwoSpec extends AnyFlatSpec with should.Matchers with ScalaCheckPrope
       chiSquare(combined).get shouldBe chiSquare(whole).get +- 1e-9
     }
 
-  it should "restore a table when a contribution is added and then removed" in forAll(table, table) { (x, y) =>
-    ((x |+| y) |-| y) shouldBe x
-    (x |+| y.inverse()) shouldBe (x |-| y)
+  it should "restore a table when a contribution is added and then removed" in forAll(table, table) {
+    (x, y) =>
+      ((x |+| y) |-| y) shouldBe x
+      (x |+| y.inverse()) shouldBe (x |-| y)
   }
 
   it should "give running totals as a prefix sum over quarters" in {

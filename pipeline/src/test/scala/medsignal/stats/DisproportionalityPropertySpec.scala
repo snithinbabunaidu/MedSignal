@@ -9,16 +9,17 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 
 class DisproportionalityPropertySpec extends AnyFlatSpec with should.Matchers with ScalaCheckPropertyChecks {
 
-  implicit override val generatorDrivenConfig: PropertyCheckConfiguration = PropertyCheckConfiguration(minSuccessful = 500)
+  implicit override val generatorDrivenConfig: PropertyCheckConfiguration =
+    PropertyCheckConfiguration(minSuccessful = 500)
 
   private val cell: Gen[Long] = Gen.choose(1L, 100000L)
-  private val table: Gen[TwoByTwo] = Gen.zip(cell, cell, cell, cell).map { case (a, b, c, d) => TwoByTwo(a, b, c, d) }
+  private val table: Gen[TwoByTwo] =
+    Gen.zip(cell, cell, cell, cell).map { case (a, b, c, d) => TwoByTwo(a, b, c, d) }
 
-  /**
-   * The exact lower end of the 95% interval of the information component: log2 of the 2.5% point of a
-   * gamma distribution with shape `a + 0.5` and rate `E + 0.5`. This is how published implementations
-   * compute it; `ic025` is a closed-form approximation of it.
-   */
+  /** The exact lower end of the 95% interval of the information component: log2 of the 2.5% point of a gamma
+    * distribution with shape `a + 0.5` and rate `E + 0.5`. This is how published implementations compute it;
+    * `ic025` is a closed-form approximation of it.
+    */
   private def exactIc025(t: TwoByTwo): Double = {
     val gamma = new GammaDistribution(t.a.toDouble + 0.5, 1.0 / (expected(t) + 0.5))
     math.log(gamma.inverseCumulativeProbability(0.025)) / math.log(2.0)
@@ -26,8 +27,9 @@ class DisproportionalityPropertySpec extends AnyFlatSpec with should.Matchers wi
 
   behavior of "Disproportionality, for any table with every cell from 1 to 100,000"
 
-  it should "give a PRR of 1 when the rates are equal" in forAll(cell, cell, Gen.choose(1L, 1000L)) { (x, y, k) =>
-    prr(TwoByTwo(k * x, k * y, x, y)).get shouldBe 1.0 +- 1e-9
+  it should "give a PRR of 1 when the rates are equal" in forAll(cell, cell, Gen.choose(1L, 1000L)) {
+    (x, y, k) =>
+      prr(TwoByTwo(k * x, k * y, x, y)).get shouldBe 1.0 +- 1e-9
   }
 
   it should "put the point estimate inside the interval" in forAll(table) { t =>
