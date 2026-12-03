@@ -1,4 +1,21 @@
 rxcui,ingredient,drugClass,reason
+435,albuterol,Asthma and allergy,Comparison drug: bronchodilator
+1347,beclomethasone,Asthma and allergy,Comparison drug: inhaled corticosteroid
+19831,budesonide,Asthma and allergy,Comparison drug: inhaled corticosteroid
+20610,cetirizine,Asthma and allergy,Comparison drug: antihistamine
+3498,diphenhydramine,Asthma and allergy,Comparison drug: antihistamine
+87636,fexofenadine,Asthma and allergy,Comparison drug: antihistamine
+41126,fluticasone,Asthma and allergy,Comparison drug: inhaled corticosteroid
+25255,formoterol,Asthma and allergy,Comparison drug: bronchodilator
+5553,hydroxyzine,Asthma and allergy,Comparison drug: antihistamine
+28889,loratadine,Asthma and allergy,Comparison drug: antihistamine
+108118,mometasone,Asthma and allergy,Comparison drug: inhaled corticosteroid
+88249,montelukast,Asthma and allergy,FDA warning 2020 neuropsychiatric events
+302379,omalizumab,Asthma and allergy,Comparison drug: biologic
+36117,salmeterol,Asthma and allergy,Comparison drug: bronchodilator
+69120,tiotropium,Asthma and allergy,Comparison drug: bronchodilator
+114970,zafirlukast,Asthma and allergy,Comparison drug: leukotriene modifier
+40575,zileuton,Asthma and allergy,Comparison drug: leukotriene modifier
 1368001,alogliptin,DPP-4 inhibitor,FDA class warning 2015 severe joint pain
 1100699,linagliptin,DPP-4 inhibitor,FDA class warning 2015 severe joint pain
 857974,saxagliptin,DPP-4 inhibitor,FDA class warning 2015 severe joint pain
@@ -70,9 +87,67 @@ rxcui,ingredient,drugClass,reason
 29046,lisinopril,Hospital common,Cardiovascular
 6470,lorazepam,Hospital common,Benzodiazepine
 52175,losartan,Hospital common,Cardiovascular
+29561,meropenem,Hospital common,Antibiotic
+6809,metformin,Hospital common,Insulin or diabetes drug
+6851,methotrexate,Hospital common,Immunosuppressant with high report volume
+6918,metoprolol,Hospital common,Cardiovascular
+6922,metronidazole,Hospital common,Antibiotic
+6960,midazolam,Hospital common,Benzodiazepine
+15996,mirtazapine,Hospital common,Antidepressant
+7052,morphine,Hospital common,Analgesic
+68149,mycophenolate mofetil,Hospital common,Immunosuppressant with high report volume
+7242,naloxone,Hospital common,Opioid antagonist
+7258,naproxen,Hospital common,Analgesic
+7454,nitrofurantoin,Hospital common,Antibiotic
+61381,olanzapine,Hospital common,Antipsychotic
+7646,omeprazole,Hospital common,Acid reducer
+26225,ondansetron,Hospital common,Antiemetic
+7804,oxycodone,Hospital common,Analgesic
+40790,pantoprazole,Hospital common,Acid reducer
+32937,paroxetine,Hospital common,Antidepressant
+8183,phenytoin,Hospital common,Anticonvulsant
+33738,pioglitazone,Hospital common,Insulin or diabetes drug
+42463,pravastatin,Hospital common,Cardiovascular
+8640,prednisone,Hospital common,Corticosteroid
+8704,prochlorperazine,Hospital common,Antiemetic
+8745,promethazine,Hospital common,Antiemetic
+51272,quetiapine,Hospital common,Antipsychotic
+35636,risperidone,Hospital common,Antipsychotic
+121191,rituximab,Hospital common,Biologic with high report volume
+1114195,rivaroxaban,Hospital common,Anticoagulant or antiplatelet
+301542,rosuvastatin,Hospital common,Cardiovascular
+1991302,semaglutide,Hospital common,Insulin or diabetes drug
+36437,sertraline,Hospital common,Antidepressant
+36567,simvastatin,Hospital common,Cardiovascular
+9997,spironolactone,Hospital common,Cardiovascular
+10180,sulfamethoxazole,Hospital common,Antibiotic
+42316,tacrolimus,Hospital common,Immunosuppressant with high report volume
+1116632,ticagrelor,Hospital common,Anticoagulant or antiplatelet
+612865,tocilizumab,Hospital common,Biologic with high report volume
+38404,topiramate,Hospital common,Anticonvulsant
+10689,tramadol,Hospital common,Analgesic
+10737,trazodone,Hospital common,Antidepressant
+10829,trimethoprim,Hospital common,Antibiotic
+40254,valproate,Hospital common,Anticonvulsant
+69749,valsartan,Hospital common,Cardiovascular
+11124,vancomycin,Hospital common,Antibiotic
+39786,venlafaxine,Hospital common,Antidepressant
+11289,warfarin,Hospital common,Anticoagulant or antiplatelet
+115698,ziprasidone,Hospital common,Antipsychotic
 2627044,bexagliflozin,SGLT2 inhibitor,Class member approved 2023; comparison within the class
 1373458,canagliflozin,SGLT2 inhibitor,FDA warnings 2015 ketoacidosis 2017 amputation 2018 Fournier gangrene
 1488564,dapagliflozin,SGLT2 inhibitor,FDA class warnings 2015 ketoacidosis and 2018 Fournier gangrene
 1545653,empagliflozin,SGLT2 inhibitor,FDA class warnings 2015 ketoacidosis and 2018 Fournier gangrene
 1992672,ertugliflozin,SGLT2 inhibitor,FDA class warnings 2015 ketoacidosis and 2018 Fournier gangrene
 2638675,sotagliflozin,SGLT2 inhibitor,Class member approved 2023; comparison within the class
+2591497,daridorexant,Sleep drug,Comparison drug: orexin antagonist
+3638,doxepin,Sleep drug,Comparison drug: sedating antidepressant
+4077,estazolam,Sleep drug,Comparison drug: hypnotic benzodiazepine
+461016,eszopiclone,Sleep drug,FDA warning 2019 complex sleep behaviors
+2272403,lemborexant,Sleep drug,Comparison drug: orexin antagonist
+596205,ramelteon,Sleep drug,Comparison drug: melatonin agonist
+1547099,suvorexant,Sleep drug,Comparison drug: orexin antagonist
+10355,temazepam,Sleep drug,Comparison drug: hypnotic benzodiazepine
+10767,triazolam,Sleep drug,Comparison drug: hypnotic benzodiazepine
+74667,zaleplon,Sleep drug,FDA warning 2019 complex sleep behaviors
+39993,zolpidem,Sleep drug,FDA warning 2019 complex sleep behaviors
