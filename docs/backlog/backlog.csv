@@ -8,12 +8,12 @@ F2 CI on GitHub Actions,E0 Foundation,"Compile, test, scalafmt check and scovera
 
 Done when: A pull request shows a green check; a failing test blocks merge.
 
-Depends on: F1",Zenish,F1,0,to do,feat/foundation,".github/workflows/, .scalafmt.conf"
+Depends on: F1",Nithin,F1,0,to do,feat/foundation,".github/workflows/, .scalafmt.conf"
 F3 Developer environment guide and config,E0 Foundation,"docs/setup.md: JDK 21, sbt, WSL2 or Docker for Spark on Windows, data directory layout (data/raw, raw, clean, results; git-ignored). Typed config for paths and thresholds.
 
 Done when: The other engineer sets up from the guide alone.
 
-Depends on: F1",Zenish,F1,0,to do,feat/foundation,"docs/setup.md, pipeline/src/main/resources/application.conf"
+Depends on: F1",Nithin,F1,0,to do,feat/foundation,"docs/setup.md, pipeline/src/main/resources/application.conf"
 F4 Spike: TableParser inside Spark,E0 Foundation,"Parse one FAERS quarter (DRUG file) with TableParser's row parser applied in a Dataset map, as in tableparser-spark's DatasetMapper. Check serialization, header-by-name across an old and a new quarter, and throughput against Spark's CSV reader.
 
 Done when: Decision record docs/decisions/F4-tableparser-in-spark.md says which parser handles bulk FAERS and why, with timings.
@@ -23,7 +23,7 @@ F5 Spike: XmlDoc on SPL labels,E0 Foundation,"Extract sections (LOINC code, titl
 
 Done when: Decision record docs/decisions/F5-xmldoc-on-spl.md with the case classes that worked and the fallback used for mixed content.
 
-Depends on: F1",Zenish,F1,0,to do,feat/foundation,"labels/src/**/medsignal/spike/, docs/decisions/F5-xmldoc-on-spl.md"
+Depends on: F1",Zenish,F1,0,to do,feat/label-recall-ingestion,"labels/src/**/medsignal/spike/, docs/decisions/F5-xmldoc-on-spl.md"
 F6 Define the formulary,E0 Foundation,"About 150 ingredients in five classes (SGLT2 and DPP-4 diabetes drugs, fluoroquinolones, sleep drugs, gabapentinoids, asthma and allergy) plus common hospital drugs. CSV: rxcui, ingredient, class, reason included. Also load the CSV into raw.formulary.
 
 Done when: data/reference/formulary.csv reviewed by both; every row has a valid rxcui.

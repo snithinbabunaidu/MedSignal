@@ -8,9 +8,9 @@ Each branch carries a group of backlog tasks that belong together. A task is one
 
 | # | Branch | Who | Tasks | Start when | Waits for |
 |---|---|---|---|---|---|
-| 1 | `feat/foundation` | Nithin and Zenish | F1, F2, F3, F4, F5, F6, F7 | Now | - |
+| 1 | `feat/foundation` | Nithin and Zenish | F1, F2, F3, F4, F6 (first half), F7 | Now | - |
 | 2 | `feat/faers-pipeline` | Nithin | I1, I2, I3, I10, S1, S2, S3 | `feat/foundation` is merged | - |
-| 3 | `feat/label-recall-ingestion` | Zenish | I4, I5, I6, I7, I8, I9 | `feat/foundation` is merged | - |
+| 3 | `feat/label-recall-ingestion` | Zenish | F5, F6 (second half), I4, I5, I6, I7, I8, I9 | `feat/foundation` is merged | - |
 | 4 | `feat/signals` | Nithin | G1, G2, G3, G4 | `feat/faers-pipeline` is merged (G2 can start earlier) | - |
 | 5 | `feat/label-extraction` | Zenish | S4, S5, L1, L2, L3, L4, L5, L6, L7 | `feat/faers-pipeline` and `feat/label-recall-ingestion` are merged | L5 needs `feat/signals` (G3) |
 | 6 | `feat/runs-and-app` | Nithin and Zenish | C1, C2, C3, C4, C5, C6, A1, A2, A3, A4, A5, A6 | `feat/signals` is merged (C1 and C5 first) | C3, C4 and A1 onward need `feat/label-extraction` |
@@ -74,3 +74,15 @@ One line, a type in square brackets, then four or five words:
 - Each commit changes only files its task owns.
 - Every task's "done when" condition is shown (test name, count, or screenshot).
 - CI is green and the other engineer has approved.
+
+## Changes to this plan
+
+Where practice departed from the rules above, and why.
+
+| Date | Change | Why |
+|---|---|---|
+| 2026-12-03 | `feat/foundation` was merged before all of its tasks were done. F5 (XmlDoc spike) and the second half of F6 (Zenish's formulary rows and the cross-review) move to `feat/label-recall-ingestion` | Nothing else could start until the build, CI and configuration were on `main`. The two moved pieces only feed the label work on that branch |
+| 2026-12-03 | F2 (CI) and F3 (setup guide and configuration) were done by Nithin, not Zenish | They blocked the merge and the FAERS downloader |
+| 2026-12-03 | `feat/signals` (G2) and `feat/runs-and-app` (C1) were cut from `feat/foundation`, not from `main` | `main` had no build yet. After the merge they take `main` in with `git merge origin/main` and are formatted with `sbt scalafmtAll` |
+| 2026-12-03 | `main` requires a pull request and a green `build` check, but no approval | The author of a pull request cannot approve it, and only one engineer was active. Raise it to one approval when both are reviewing (`docs/results/F2.md`) |
+| 2026-12-03 | Documents are no longer pushed straight to `main` | Branch protection applies to every change |

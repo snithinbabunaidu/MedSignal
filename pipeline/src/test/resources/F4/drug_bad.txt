@@ -1,0 +1,4 @@
+primaryid$caseid$drug_seq$role_cod$drugname$prod_ai$val_vbm$route$dose_vbm$cum_dose_chr$cum_dose_unit$dechal$rechal$lot_num$exp_dt$nda_num$dose_amt$dose_unit$dose_form$dose_freq
+100168843$10016884$1$PS$CELLCEPT$MYCOPHENOLATE MOFETIL$1$$$$$U$U$$$$$$$
+100212543$10021254$1$PS$ESCITALOPRAM$ESCITALOPRAM OXALATE$1$Unknown$10 mg,Daily,$$$U$$12345$$079062$10$MG$$
+100168843$10016884$3
