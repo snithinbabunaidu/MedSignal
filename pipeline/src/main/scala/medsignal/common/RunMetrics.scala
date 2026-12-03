@@ -17,10 +17,9 @@ final case class RunMetric(
     recordedAt: Timestamp
 )
 
-/**
- * Writer of `run_metrics`. Its only caller in production code is `StageRunner.run`;
- * a stage returns its counts in `StageResult` and never calls this.
- */
+/** Writer of `run_metrics`. Its only caller in production code is `StageRunner.run`; a stage returns its
+  * counts in `StageResult` and never calls this.
+  */
 object RunMetrics {
 
   /** The run id and cadence come from the session, where `RunContext.start` put them. */

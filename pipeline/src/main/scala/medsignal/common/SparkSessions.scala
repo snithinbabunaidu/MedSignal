@@ -5,7 +5,8 @@ import org.apache.spark.sql.SparkSession
 /** The Spark session for real runs. Tests use `SparkTestSession` instead. */
 object SparkSessions {
 
-  /** Master and shuffle partitions come from `Settings`; Delta is configured; the session time zone is UTC. */
+  /** Master and shuffle partitions come from `Settings`; Delta is configured; the session time zone is UTC.
+    */
   def create(appName: String): SparkSession =
     SparkSession
       .builder()

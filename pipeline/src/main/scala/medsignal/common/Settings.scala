@@ -7,13 +7,12 @@ import scala.jdk.CollectionConverters._
 
 import com.typesafe.config.{Config, ConfigFactory}
 
-/**
- * Typed access to configuration.
- *
- * `config` is `application.conf` (and system properties) with every `.conf` file in the classpath
- * folder `conf.d` as fallback. It is rebuilt on every call so that a test can redirect `medsignal.dataDir`.
- * Each task keeps its defaults in its own `conf.d/<task id>.conf`, under its own sub-tree.
- */
+/** Typed access to configuration.
+  *
+  * `config` is `application.conf` (and system properties) with every `.conf` file in the classpath folder
+  * `conf.d` as fallback. It is rebuilt on every call so that a test can redirect `medsignal.dataDir`. Each
+  * task keeps its defaults in its own `conf.d/<task id>.conf`, under its own sub-tree.
+  */
 object Settings {
 
   private val ConfDir = "conf.d"
@@ -43,7 +42,8 @@ object Settings {
   private def taskDefaults: Config =
     confFiles.map(ConfigFactory.parseURL).foldLeft(ConfigFactory.empty())(_ withFallback _)
 
-  /** Every `.conf` file under `conf.d` on the classpath, from folders (sbt, tests) and from jars (assembly). */
+  /** Every `.conf` file under `conf.d` on the classpath, from folders (sbt, tests) and from jars (assembly).
+    */
   private def confFiles: Seq[URL] = {
     val loader = getClass.getClassLoader
     loader
@@ -59,7 +59,11 @@ object Settings {
           case "jar" =>
             url.openConnection() match {
               case jar: JarURLConnection =>
-                jar.getJarFile.entries().asScala.map(_.getName).toSeq
+                jar.getJarFile
+                  .entries()
+                  .asScala
+                  .map(_.getName)
+                  .toSeq
                   .filter(name => name.startsWith(s"$ConfDir/") && name.endsWith(".conf"))
                   .flatMap(name => Option(loader.getResource(name)))
               case _ => Seq.empty

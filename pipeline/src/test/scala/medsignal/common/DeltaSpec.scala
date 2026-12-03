@@ -38,8 +38,16 @@ class DeltaSpec extends AnyFlatSpec with should.Matchers with SparkTestSession {
 
   it should "update a matching key and insert a new one on merge" in {
     Delta.overwrite(Seq(Sample(1, "2024Q1", "old"), Sample(2, "2024Q1", "kept")).toDS(), path("merged"))
-    Delta.merge(Seq(Sample(1, "2024Q1", "new"), Sample(3, "2024Q2", "added")).toDS(), path("merged"), Seq("id"))
-    rows("merged") shouldBe Set(Sample(1, "2024Q1", "new"), Sample(2, "2024Q1", "kept"), Sample(3, "2024Q2", "added"))
+    Delta.merge(
+      Seq(Sample(1, "2024Q1", "new"), Sample(3, "2024Q2", "added")).toDS(),
+      path("merged"),
+      Seq("id")
+    )
+    rows("merged") shouldBe Set(
+      Sample(1, "2024Q1", "new"),
+      Sample(2, "2024Q1", "kept"),
+      Sample(3, "2024Q2", "added")
+    )
   }
 
   it should "create the table when merging into a missing one" in {
