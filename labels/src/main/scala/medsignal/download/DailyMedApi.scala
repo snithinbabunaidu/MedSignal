@@ -14,6 +14,11 @@ object DailyMedApi:
 
   val prescriptionCode = "34391-3"
 
+  /** The code above, and the one that some versions up to 2010 have: human prescription drug label with
+    * highlights.
+    */
+  val prescriptionCodes: Set[String] = Set(prescriptionCode, "45129-4")
+
   /** Marketing categories of brand candidates: NDA and BLA. */
   val brandCategories: Seq[String] = Seq("C73594", "C73585")
 

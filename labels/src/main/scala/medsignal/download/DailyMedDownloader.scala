@@ -197,7 +197,7 @@ object DailyMedDownloader:
       xml <- if isZip(body) then xmlInZip(body) else Right(body)
       code <- checkHeader(xml, setId, v.version)
       result <-
-        if code != DailyMedApi.prescriptionCode then Right(Fetched.NotPrescription(code))
+        if !DailyMedApi.prescriptionCodes(code) then Right(Fetched.NotPrescription(code))
         else
           val file = s"$setId/${v.version}.xml"
           saveFile(folder.resolve(file), xml).map { _ =>

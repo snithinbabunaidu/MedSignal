@@ -125,6 +125,15 @@ class DailyMedDownloaderSpec extends AnyFlatSpec with Matchers with EitherValues
     run(dir, pages).skipped shouldBe 1
   }
 
+  it should "keep an older version that has the earlier prescription code" in {
+    val dir = newDataDir()
+    val older = new String(xml(idB, 3), StandardCharsets.UTF_8).replace("34391-3", "45129-4")
+    val summary =
+      run(dir, site.updated(DailyMedApi.versionUrl(idB, 3), older.getBytes(StandardCharsets.UTF_8)))
+    summary.failed.size shouldBe 0
+    Files.exists(saved(dir, idB, 3)) shouldBe true
+  }
+
   it should "save a set id found under two ingredients once, for the first" in {
     val dir = newDataDir()
     run(dir)
