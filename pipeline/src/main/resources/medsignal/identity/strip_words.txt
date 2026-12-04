@@ -1,0 +1,62 @@
+# Words removed from a drug name before the last matching step (DrugNames.strip).
+# One word per line, any letter case. A number, or a number joined to one of the unit words
+# (500MG), is removed as well. Whole-name matching always runs first, so SODIUM CHLORIDE
+# still resolves as itself.
+
+# units
+MG
+MCG
+G
+ML
+IU
+UNIT
+UNITS
+MEQ
+PERCENT
+
+# dose forms
+TABLET
+TABLETS
+TAB
+TABS
+CAPSULE
+CAPSULES
+CAP
+CAPS
+INJECTION
+SOLUTION
+SUSPENSION
+CREAM
+OINTMENT
+PATCH
+ORAL
+ER
+XR
+SR
+CR
+EXTENDED
+RELEASE
+USP
+
+# salts
+HYDROCHLORIDE
+HCL
+SODIUM
+POTASSIUM
+PHOSPHATE
+SULFATE
+MALEATE
+TARTRATE
+MESYLATE
+BESYLATE
+SUCCINATE
+ACETATE
+CITRATE
+FUMARATE
+
+# water of crystallisation
+ANHYDROUS
+MONOHYDRATE
+DIHYDRATE
+TRIHYDRATE
+HEMIHYDRATE
