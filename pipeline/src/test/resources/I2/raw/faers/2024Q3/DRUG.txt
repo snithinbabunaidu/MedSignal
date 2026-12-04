@@ -1,0 +1,8 @@
+primaryid$caseid$drug_seq$role_cod$drugname$prod_ai$val_vbm$route$dose_vbm$cum_dose_chr$cum_dose_unit$dechal$rechal$lot_num$exp_dt$nda_num$dose_amt$dose_unit$dose_form$dose_freq
+100138392$10013839$1$PS$EMEND$APREPITANT$1$Oral$UNK$$$D$$$$21549$$$Capsule$
+100138392$10013839$2$I$YONDELIS$TRABECTEDIN$1$$UNK$$$D$$$$$$$$
+1002310548$10023105$1$PS$XOLAIR$OMALIZUMAB$1$Subcutaneous$$$$U$$Asked But Unknown$$103976$300$MG$INJECTION, SOLUTION$
+1002310548$10023105$2
+1002310548$10023105$3$SS$XOLAIR$OMALIZUMAB$1$Subcutaneous$$$$U$$Asked But Unknown$$103976$$$INJECTION, SOLUTION$
+1002310548$10023105$4$SS$XOLAIR$OMALIZUMAB$1$Subcutaneous$$$$U$$Asked But Unknown$$103976$$$INJECTION, SOLUTION$
+1002310548$10023105$5$SS$XOLAIR$OMALIZUMAB$1$Subcutaneous$$$$U$$Asked But Unknown$$103976$$$INJECTION, SOLUTION$

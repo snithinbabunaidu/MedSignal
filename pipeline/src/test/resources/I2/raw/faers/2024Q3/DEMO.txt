@@ -1,0 +1,8 @@
+primaryid$caseid$caseversion$i_f_code$event_dt$mfr_dt$init_fda_dt$fda_dt$rept_cod$auth_num$mfr_num$mfr_sndr$lit_ref$age$age_cod$age_grp$sex$e_sub$wt$wt_cod$rept_dt$to_mfr$occp_cod$reporter_country$occr_country
+100138392$10013839$2$F$$20240716$20140316$20240726$EXP$$FI-009507513-1403FIN003898$MERCK$$37$YR$$M$Y$$$20240726$$HP$FI$FI
+1002310548$10023105$48$F$20140101$20240626$20140320$20240715$EXP$$CA-ROCHE-1367988$ROCHE$$66$YR$E$F$Y$$$20240715$$MD$CA$CA
+100313066$10031306$6$F$20130101$20240726$20140324$20240802$EXP$$JP-009507513-1403JPN009896$MERCK$Nomoto M, et al.. Two cases where it was difficult to control PT-INR because of concomitant use of aprepitant and Warfarin. The 66th Annual Congress of the Japan Society of Obstetrics and Gynecology. 2014;66(2):655$58$YR$$F$Y$53$KG$20240802$$MD$JP$JP
+100445154$10044515$4$F$$20240429$20140328$20240922$EXP$$PHHY2014IT036115$NOVARTIS$De Tursi M, Carella C.. Lapatinib in second-line treatment for metastatic breast cancer: Rapid clinical benefit and long-term response.. TUMORI. 2013;99 (6):e261-3$55$YR$$F$Y$110$KG$20240922$$HP$IT$IT
+100635983$10063598$3$F$20140319$20240715$20140407$20240725$EXP$$GB-BAXTER-2014BAX016322$BAXTER$$64$YR$$M$Y$89$KG$20240725$$MD$GB$GB
+100689412$10068941$2$F$$20240808$20140409$20240812$EXP$$PHHY2014FR042860$NOVARTIS$Groh M, Masciocco G, Kirchner E, Kristen A, Pellegrini C,  Varnous S et al.. Heart transplantation in patients with eosinophilic granulomatosis with polyangiitis (Churg-Strauss syndrome). JOURNAL OF HEART AND LUNG TRANSPLANTATION (F). 2014;1-9$22$YR$$M$Y$$$20240812$$HP$FR$FR
+100863564$10086356$4$F$$20240923$20140418$20240926$EXP$$CA-ABBVIE-14K-028-1226276-00$ABBVIE$$56$YR$$M$Y$$$20240926$$PH$CA$CA

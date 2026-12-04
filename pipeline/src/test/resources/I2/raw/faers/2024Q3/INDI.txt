@@ -1,0 +1,8 @@
+primaryid$caseid$indi_drug_seq$indi_pt
+100138392$10013839$1$Prophylaxis of nausea and vomiting
+100138392$10013839$2$Synovial sarcoma
+1002310548$10023105$1$Asthma
+1002310548$10023105$2$Chronic spontaneous urticaria
+1002310548$10023105$33$Asthma
+1002310548$10023105$34$Lower respiratory tract infection
+1002310548$10023105$37$Product used for unknown indication
