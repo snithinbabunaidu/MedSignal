@@ -1,0 +1,155 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT00493974"
+    }
+   },
+   "resultsSection": {
+    "adverseEventsModule": {
+     "eventGroups": [
+      {
+       "id": "EG000",
+       "title": "Zileuton"
+      },
+      {
+       "id": "EG001",
+       "title": "Placebo"
+      }
+     ],
+     "seriousEvents": [
+      {
+       "term": "Allergic Reaction( to amiodarone)",
+       "organSystem": "Immune system disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 1,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 0,
+         "numAtRisk": 59
+        }
+       ]
+      },
+      {
+       "term": "COPD Exacerbation",
+       "organSystem": "Respiratory, thoracic and mediastinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 8,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 10,
+         "numAtRisk": 59
+        }
+       ]
+      }
+     ],
+     "otherEvents": [
+      {
+       "term": "Dyspnea",
+       "organSystem": "Respiratory, thoracic and mediastinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 9,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 6,
+         "numAtRisk": 59
+        }
+       ]
+      },
+      {
+       "term": "COPD worsening",
+       "organSystem": "Respiratory, thoracic and mediastinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 4,
+         "numAtRisk": 60
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 6,
+         "numAtRisk": 59
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT02348203"
+    }
+   },
+   "resultsSection": {
+    "adverseEventsModule": {
+     "eventGroups": [
+      {
+       "id": "EG000",
+       "title": "Arm I (Aspirin, Zileuton)"
+      },
+      {
+       "id": "EG001",
+       "title": "Arm II (Double Placebo)"
+      }
+     ],
+     "seriousEvents": [],
+     "otherEvents": [
+      {
+       "term": "Diarrhea",
+       "organSystem": "Gastrointestinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 2
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 1,
+         "numAtRisk": 32
+        }
+       ]
+      },
+      {
+       "term": "Dyspepsia",
+       "organSystem": "Gastrointestinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 5,
+         "numAtRisk": 31
+        },
+        {
+         "groupId": "EG999",
+         "numAffected": 4,
+         "numAtRisk": 32
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT99999999"
+    }
+   }
+  }
+ ]
+}

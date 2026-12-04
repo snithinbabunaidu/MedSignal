@@ -1,0 +1,34 @@
+{
+  "data": {
+    "spl": {
+      "title": "NEURONTIN (GABAPENTIN) CAPSULE NEURONTIN (GABAPENTIN) TABLET, FILM COATED NEURONTIN (GABAPENTIN) SOLUTION [VIATRIS SPECIALTY LLC]",
+      "setid": "97935fd9-1d4a-43b6-a5d9-de994591187b"
+    },
+    "history": [
+      {
+        "spl_version": 49,
+        "published_date": "Nov 23, 2026"
+      },
+      {
+        "spl_version": 48,
+        "published_date": "Aug 06, 2026"
+      },
+      {
+        "spl_version": 47,
+        "published_date": "Apr 10, 2026"
+      }
+    ]
+  },
+  "metadata": {
+    "db_published_date": "Dec 02, 2026 08:48:48PM EST",
+    "elements_per_page": 100,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/97935fd9-1d4a-43b6-a5d9-de994591187b/history.json",
+    "next_page_url": "null",
+    "total_elements": 3,
+    "total_pages": 1,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": "null"
+  }
+}

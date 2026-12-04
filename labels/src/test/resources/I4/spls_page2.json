@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "spl_version": 4,
+      "published_date": "Nov 30, 2026",
+      "title": "SITAGLIPTIN AND METFORMIN HYDROCHLORIDE TABLET, FILM COATED, EXTENDED RELEASE [AUROBINDO PHARMA LIMITED]",
+      "setid": "5f949b81-ad41-60b3-e063-6394a90a638c"
+    },
+    {
+      "spl_version": 2,
+      "published_date": "Nov 30, 2026",
+      "title": "SITAGLIPTIN AND METFORMIN HCL TABLET, FILM COATED [UMEDICA LABORATORIES USA INC.]",
+      "setid": "bbd5475c-fab7-476c-b0cf-dc6ca8392fe3"
+    }
+  ],
+  "metadata": {
+    "db_published_date": "Dec 02, 2026 08:48:48PM EST",
+    "elements_per_page": 3,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=sitagliptin&doctype=34391-3&pagesize=3&page=2",
+    "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=sitagliptin&doctype=34391-3&pagesize=3&page=3",
+    "total_elements": 4,
+    "total_pages": 2,
+    "current_page": 2,
+    "previous_page": 1,
+    "previous_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=sitagliptin&doctype=34391-3&pagesize=3&page=1",
+    "next_page": 3
+  }
+}

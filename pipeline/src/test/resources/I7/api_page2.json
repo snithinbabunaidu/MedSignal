@@ -1,0 +1,55 @@
+{
+ "meta": {
+  "last_updated": "2026-11-25",
+  "results": {
+   "skip": 2,
+   "limit": 2,
+   "total": 4
+  }
+ },
+ "results": [
+  {
+   "status": "Terminated",
+   "city": "Camarillo",
+   "state": "CA",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {},
+   "product_type": "Drugs",
+   "event_id": "93827",
+   "recalling_firm": "Golden State Medical Supply Inc.",
+   "postal_code": "93012-8601",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "recall_number": "D-0276-2024",
+   "product_description": "Budesonide Extended-Release Tablets, 9 mg, 30-count bottles, Rx only, Marketed by: GSMS, Incorporated, Camarillo, CA, UPC 5140782430, NDC 51407-824-30",
+   "product_quantity": "108 bottles",
+   "reason_for_recall": "Failed Dissolution Specifications",
+   "recall_initiation_date": "20240112",
+   "center_classification_date": "20240129",
+   "termination_date": "20250320",
+   "report_date": "20240207"
+  },
+  {
+   "status": "Ongoing",
+   "city": "La Mesa",
+   "state": "CA",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {},
+   "product_type": "Drugs",
+   "event_id": "94714",
+   "recalling_firm": "MexHealth LLC",
+   "postal_code": "91942-8803",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "recall_number": "D-0558-2024",
+   "product_description": "OSSOS-SANS Reforzado con: Glucosamina Curcuma Ortiga tablets, packaged in a 30-count bottle, DISTRIBUIDOR POR: Naturistas Especializados, Alce Blanco 180-A Fracc. Industrial, Edo. de Mexico C.P. 53370",
+   "product_quantity": "20 bottles",
+   "reason_for_recall": "Marketed Without An Approved NDA/ANDA: FDA laboratory analysis found the product to contain undeclared diclofenac and methocarbamol,",
+   "recall_initiation_date": "20240522",
+   "center_classification_date": "20240617",
+   "report_date": "20240626"
+  }
+ ]
+}

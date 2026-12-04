@@ -1,0 +1,102 @@
+{
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT00723021"
+    }
+   },
+   "resultsSection": {
+    "adverseEventsModule": {
+     "eventGroups": [
+      {
+       "id": "EG000",
+       "title": "Placebo"
+      },
+      {
+       "id": "EG001",
+       "title": "PF-04191834 30 mg"
+      },
+      {
+       "id": "EG002",
+       "title": "PF-04191834 100 mg"
+      },
+      {
+       "id": "EG003",
+       "title": "PF-04191834 2000 mg"
+      },
+      {
+       "id": "EG004",
+       "title": "Zileuton CR 1200 mg"
+      }
+     ],
+     "seriousEvents": [],
+     "otherEvents": [
+      {
+       "term": "Ventricular extrasystoles",
+       "organSystem": "Cardiac disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 0,
+         "numAtRisk": 15
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 0,
+         "numAtRisk": 14
+        },
+        {
+         "groupId": "EG002",
+         "numAffected": 1,
+         "numAtRisk": 15
+        },
+        {
+         "groupId": "EG003",
+         "numAffected": 0,
+         "numAtRisk": 15
+        },
+        {
+         "groupId": "EG004",
+         "numAffected": 0,
+         "numAtRisk": 15
+        }
+       ]
+      },
+      {
+       "term": "Dry mouth",
+       "organSystem": "Gastrointestinal disorders",
+       "stats": [
+        {
+         "groupId": "EG000",
+         "numAffected": 1,
+         "numAtRisk": 15
+        },
+        {
+         "groupId": "EG001",
+         "numAffected": 0,
+         "numAtRisk": 14
+        },
+        {
+         "groupId": "EG002",
+         "numAffected": 1,
+         "numAtRisk": 15
+        },
+        {
+         "groupId": "EG003",
+         "numAffected": 1,
+         "numAtRisk": 15
+        },
+        {
+         "groupId": "EG004",
+         "numAffected": 1,
+         "numAtRisk": 15
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

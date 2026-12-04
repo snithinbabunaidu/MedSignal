@@ -1,0 +1,24 @@
+{
+ "meta": {
+  "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+  "terms": "https://open.fda.gov/terms/",
+  "license": "https://open.fda.gov/license/",
+  "last_updated": "2026-12-03"
+ },
+ "results": {
+  "drug": {
+   "enforcement": {
+    "export_date": "2026-11-30",
+    "partitions": [
+     {
+      "display_name": "/drug/enforcement data",
+      "file": "https://download.open.fda.gov/drug/enforcement/drug-enforcement-0001-of-0001.json.zip",
+      "size_mb": "3.93",
+      "records": 18202
+     }
+    ],
+    "total_records": 18202
+   }
+  }
+ }
+}

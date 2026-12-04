@@ -1,0 +1,191 @@
+{
+ "meta": {
+  "last_updated": "2026-11-25",
+  "results": {
+   "skip": 0,
+   "limit": 6,
+   "total": 6
+  }
+ },
+ "results": [
+  {
+   "status": "Terminated",
+   "city": "Dublin",
+   "state": "OH",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "generic_name": [
+     "ENOXAPARIN SODIUM"
+    ],
+    "rxcui": [
+     "854235",
+     "854238",
+     "854241",
+     "854245",
+     "854248",
+     "854252",
+     "854228"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "89450",
+   "recalling_firm": "CARDINAL HEALTHCARE",
+   "postal_code": "43017-1094",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "recall_number": "D-0179-2024",
+   "product_description": "Enoxaparin Sodium Injection, USP, 150MG/ML Single-Dose Syringes with Automatic Safety Device, For Subcutaneous Injection, Ten 1 mL Syringes per box, Rx Only, Sandoz Inc, Princeton, NJ 08540.  NDC: 0781-3299-69",
+   "product_quantity": "2 units",
+   "reason_for_recall": "CGMP Deviations: Products were exposed to temperatures outside of the products labeled storage conditions.",
+   "recall_initiation_date": "20220126",
+   "center_classification_date": "20231226",
+   "termination_date": "20240929",
+   "report_date": "20240103"
+  },
+  {
+   "status": "Ongoing",
+   "city": "Dania Beach",
+   "state": "FL",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {},
+   "product_type": "Drugs",
+   "event_id": "94788",
+   "recalling_firm": "Little Moon Essentials LLC",
+   "postal_code": "33004-2774",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "recall_number": "D-0572-2024",
+   "product_description": "Little Moon Essentials, Crampy Belly Rub (Camphor 1.1%), Packaged as a) 4 FL OZ (118ML) glass jar, UPC Code 6 73673 88260 2, NDC 70722-260-04; b) 2 FL OZ (59ML) glass jar, UPC Code 6 73673 88204 6, NDC 70722-260-02, Little Moon Essentials LLC Dania Beach, Fl 33004",
+   "product_quantity": "788 glass jars",
+   "reason_for_recall": "CGMP deviations",
+   "recall_initiation_date": "20240620",
+   "center_classification_date": "20240702",
+   "report_date": "20240710"
+  },
+  {
+   "status": "Ongoing",
+   "city": "Parsippany",
+   "state": "NJ",
+   "country": "United States",
+   "classification": "Class III",
+   "openfda": {
+    "generic_name": [
+     "NORETHINDRONE AND ETHINYL ESTRADIOL"
+    ],
+    "rxcui": [
+     "310463",
+     "312033",
+     "748797",
+     "749858",
+     "749869",
+     "749879",
+     "751868",
+     "751870",
+     "751871"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "93867",
+   "recalling_firm": "Teva Pharmaceuticals USA, Inc",
+   "postal_code": "07054-1120",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "recall_number": "D-0321-2024",
+   "product_description": "Nortrel (norethindrone and ethinyl estradiol tablets USP) 0.5/35, packaged in cartons, each carton contains 3 blister cards, each card contains 28 tablets, Rx only, TEVA PHARMACEUTICALS USA, INC., North Wales, PA 19454, NDC 0555-9008-67",
+   "product_quantity": "12,916 cartons",
+   "reason_for_recall": "Discoloration: discolored tablets (shades of blue) mixed in with the white inert remainder tablets.",
+   "recall_initiation_date": "20240125",
+   "center_classification_date": "20240212",
+   "report_date": "20240221"
+  },
+  {
+   "status": "Terminated",
+   "city": "IRVING",
+   "state": "TX",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "generic_name": [
+     "CLINDAMYCIN PHOSPHATE/BENZOYL PEROXIDE/ADAPALENE"
+    ],
+    "rxcui": [
+     "2668198",
+     "2668204"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "94023",
+   "recalling_firm": "MCKESSON CORPORATION",
+   "postal_code": "75039",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "E-Mail",
+   "recall_number": "D-0347-2024",
+   "product_description": "CABTREO (clindamycin phosphate, adapalene and benzoyl peroxide) Topical Gel 1.2%/0.15%/3.1%, Not for Oral, Ophthalmic or Intravaginal Use, Rx Only, Net Wt. 50g, Distributed by Bausch Health US, LLC Bridgewater, NJ 08807 USA, Manufactured by: Bausch Health Companies, Inc. Laval Quebec H7L 448, Canada, NDC 0187-0006-25.",
+   "product_quantity": "42 units",
+   "reason_for_recall": "CGMP Deviations: Product was stored outside labeled storage temperature requirements. Product was exposed to controlled room temperature environment instead of remaining refrigerated.",
+   "recall_initiation_date": "20240212",
+   "center_classification_date": "20240222",
+   "termination_date": "20241001",
+   "report_date": "20240228"
+  },
+  {
+   "status": "Terminated",
+   "city": "South San Francisco",
+   "state": "CA",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "generic_name": [
+     "ALTEPLASE"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "94653",
+   "recalling_firm": "Genentech, Inc.",
+   "postal_code": "94080-4918",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "recall_number": "D-0509-2024",
+   "product_description": "Cathflo activase (ALTEPLASE), 2mg vials, Rx only, Genentech Inc., South San Francisco, CA 94080, NDC 50242-041-64",
+   "product_quantity": "Lot:3618858 = 105,759; Lot:3618873 =90,359",
+   "reason_for_recall": "Lack of Assurance of Sterility: Deformed stoppers observed during filling operations for Cathflo Activase.",
+   "recall_initiation_date": "20240520",
+   "center_classification_date": "20240524",
+   "termination_date": "20250811",
+   "report_date": "20240605"
+  },
+  {
+   "status": "Terminated",
+   "city": "Waltham",
+   "state": "MA",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "generic_name": [
+     "TIMOLOL"
+    ],
+    "rxcui": [
+     "208560",
+     "1992305",
+     "2702393",
+     "2702398"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "94146",
+   "recalling_firm": "Thea Pharma, Inc.",
+   "postal_code": "02451-1208",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "product_description": "Betimol (timolol ophthalmic solution) 0.5%,  15mL bottles, Rx only, Manufactured for: Thea Pharma Inc. Lexington, MA 02420, NDC 82584-002-15",
+   "product_quantity": "5,476 bottles",
+   "reason_for_recall": "Lack of Assurance of Sterility: Out of specification for volume and compromised container closure.",
+   "recall_initiation_date": "20240305",
+   "center_classification_date": "20240311",
+   "termination_date": "20250630",
+   "report_date": "20240320"
+  }
+ ]
+}

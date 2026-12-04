@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "spl_version": 1,
+      "published_date": "Dec 02, 2026",
+      "title": "SITAGLIPTIN AND METFORMIN HYDROCHLORIDE TABLET, FILM COATED [GRANULES PHARMACEUTICALS INC.]",
+      "setid": "98258e5f-5dd0-4a3e-8eec-1600bbe4eb41"
+    },
+    {
+      "spl_version": 4,
+      "published_date": "Nov 30, 2026",
+      "title": "SITAGLIPTIN TABLET, FILM COATED [AUROBINDO PHARMA LIMITED]",
+      "setid": "5f6da02c-aec6-2129-e063-6294a90abb11"
+    }
+  ],
+  "metadata": {
+    "db_published_date": "Dec 02, 2026 08:48:48PM EST",
+    "elements_per_page": 3,
+    "current_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=sitagliptin&doctype=34391-3&pagesize=3&page=1",
+    "next_page_url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls.json?drug_name=sitagliptin&doctype=34391-3&pagesize=3&page=2",
+    "total_elements": 4,
+    "total_pages": 2,
+    "current_page": 1,
+    "previous_page": "null",
+    "previous_page_url": "null",
+    "next_page": 2
+  }
+}
