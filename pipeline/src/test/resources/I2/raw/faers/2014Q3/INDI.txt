@@ -1,0 +1,8 @@
+primaryid$caseid$indi_drug_seq$indi_pt
+100035243$10003524$1$Pulmonary hypertension
+100035243$10003524$2$Chronic obstructive pulmonary disease
+100035672$10003567$1$Myeloproliferative disorder
+100035672$10003567$2$Janus kinase 2 mutation
+100035914$10003591$1$Multiple sclerosis
+100036163$10003616$1$Ventricular tachycardia
+100036163$10003616$2$Hyperthyroidism
