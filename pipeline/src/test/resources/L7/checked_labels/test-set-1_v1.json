@@ -1,0 +1,31 @@
+{
+  "setId": "test-set-1",
+  "version": 1,
+  "annotator": "T",
+  "sectionsAnnotated": [
+    "34066-1",
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "LACTIC ACIDOSIS",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "DIARRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PANCREATITIS",
+      "loinc": "34084-4",
+      "negated": true
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}
