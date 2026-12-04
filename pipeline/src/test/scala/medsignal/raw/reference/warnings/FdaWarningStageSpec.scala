@@ -232,7 +232,9 @@ class FdaWarningStageSpec extends AnyFlatSpec with should.Matchers with SparkTes
     all(rows.map(_(4))) should fullyMatch regex """\d{4}-\d{2}-\d{2}"""
     all(rows.map(_(4))) should be >= "2015-01-01"
     rows.foreach(row => withClue(s"${row.head}: ")(row.head.take(4) shouldBe row(4).take(4)))
-    all(rows.map(_(5))) should startWith("https://www.fda.gov/")
+    // an FDA page, or the archived copy of one for the pages the FDA took off its site
+    all(rows.map(_(5))) should fullyMatch regex
+      """(https://web\.archive\.org/web/\d{14}/)?https://www\.fda\.gov/\S+"""
     lines.foreach(line => withClue(s"'$line': ")(line shouldBe line.trim))
     rows.map(r => (r(4), r.head)) shouldBe rows.map(r => (r(4), r.head)).sorted
     new String(Files.readAllBytes(file), "UTF-8") should (endWith("\n") and not include "\r")
