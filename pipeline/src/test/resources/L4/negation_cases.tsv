@@ -1,0 +1,42 @@
+sentence	mention	negated
+No cases of pancreatitis were observed.	pancreatitis	true
+No reports of hepatitis, pancreatitis or renal failure.	hepatitis	true
+No reports of hepatitis, pancreatitis or renal failure.	pancreatitis	true
+No reports of hepatitis, pancreatitis or renal failure.	renal failure	true
+Hepatotoxicity was not observed in clinical trials.	Hepatotoxicity	true
+Montelukast was not associated with pancreatitis in trials.	pancreatitis	true
+Seizures did not occur in any patient.	Seizures	true
+No cases of pancreatitis were observed, but nausea was common.	nausea	false
+No cases of pancreatitis were observed, but nausea was common.	pancreatitis	true
+Rash was not reported; headache occurred in 5% of patients.	Rash	true
+Rash was not reported; headache occurred in 5% of patients.	headache	false
+Dizziness occurred; however, syncope was not observed.	syncope	true
+Dizziness occurred; however, syncope was not observed.	Dizziness	false
+No dose adjustment is needed in patients with renal impairment.	renal impairment	false
+There was no increase in the incidence of nausea.	nausea	false
+There was no difference in the rate of hypoglycemia.	hypoglycemia	false
+Pancreatitis has been reported.	Pancreatitis	false
+Patients without hepatic impairment were enrolled.	hepatic impairment	true
+There was no evidence of liver injury.	liver injury	true
+Lactic acidosis has not been reported with this drug.	Lactic acidosis	true
+Agranulocytosis has not been observed in clinical studies.	Agranulocytosis	true
+Angioedema was not seen in the trials.	Angioedema	true
+Hypotension were not reported in children.	Hypotension	true
+Patients did not develop tolerance or dependence.	dependence	true
+Patients did not experience hypoglycemia during treatment.	hypoglycemia	true
+The drug did not cause QT prolongation at therapeutic doses.	QT prolongation	true
+The drug does not cause sedation in most patients.	sedation	true
+Treatment did not result in weight gain.	weight gain	true
+Patients remained free of seizures for one year.	seizures	true
+In the absence of renal impairment no adjustment is needed.	renal impairment	true
+Rash, pruritus and urticaria have been reported.	urticaria	false
+Rare cases of hepatic failure may occur.	hepatic failure	false
+Hypoglycemia was common, although no cases of ketoacidosis were reported.	ketoacidosis	true
+Hypoglycemia was common, although no cases of ketoacidosis were reported.	Hypoglycemia	false
+Nausea, except in elderly patients, was not observed.	Nausea	false
+No increase in suicidal ideation was seen.	suicidal ideation	false
+Not only rash but also fever occurred.	fever	false
+No longer than one week of insomnia is expected.	insomnia	false
+No adverse event was reported in the first week.	No adverse event	false
+Tendon rupture has been reported; no cases of tendinitis occurred.	Tendon rupture	false
+Tendon rupture has been reported; no cases of tendinitis occurred.	tendinitis	true
