@@ -1,0 +1,4 @@
+warningId,scope,target,terms,warningDate,sourceUrl
+2015-testclass-ketoacidosis,class,SGLT2 inhibitor,DIABETIC KETOACIDOSIS;KETOACIDOSIS,2015-05-15,https://www.fda.gov/test/one
+2017-alphadrug-amputation,drug,1001,Leg amputation; toe amputation ;FOOT AMPUTATION,2017-05-16,https://www.fda.gov/test/two
+2019-betadrug-sleepwalking,drug,1002,SOMNAMBULISM,2019-04-30,https://www.fda.gov/test/three
