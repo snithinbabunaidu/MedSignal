@@ -43,7 +43,7 @@ final class FaersRawStage extends Stage {
 
   val name: String = Name
 
-  val cadences: Set[Cadence] = Set(Cadence.Quarterly, Cadence.Full)
+  val cadences: Set[Cadence] = Set(Cadence.Full)
 
   def run(ctx: RunContext): StageResult = {
     val root = Paths.get(Settings.rawDir(FaersFileLoader.Source))
