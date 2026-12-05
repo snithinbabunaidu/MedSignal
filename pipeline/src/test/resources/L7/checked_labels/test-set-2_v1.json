@@ -1,0 +1,20 @@
+{
+  "setId": "test-set-2",
+  "version": 1,
+  "annotator": "T",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

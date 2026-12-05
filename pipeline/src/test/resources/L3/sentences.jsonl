@@ -1,0 +1,8 @@
+{"setId": "set-1", "version": 1, "loinc": "34084-4", "sentenceIndex": 0, "startOffset": 0, "endOffset": 31, "text": "Pancreatitis has been reported."}
+{"setId": "set-1", "version": 1, "loinc": "34084-4", "sentenceIndex": 1, "startOffset": 32, "endOffset": 79, "text": "The most common were nausea, vomiting and rash."}
+{"setId": "set-1", "version": 1, "loinc": "34084-4", "sentenceIndex": 2, "startOffset": 80, "endOffset": 124, "text": "Severe headaches occurred in 2% of patients."}
+{"setId": "set-1", "version": 1, "loinc": "34066-1", "sentenceIndex": 0, "startOffset": 0, "endOffset": 29, "text": "Acute kidney injury occurred."}
+{"setId": "set-2", "version": 3, "loinc": "34084-4", "sentenceIndex": 0, "startOffset": 10, "endOffset": 64, "text": "Increased blood glucose and low blood sugar were seen."}
+{"setId": "set-2", "version": 3, "loinc": "34084-4", "sentenceIndex": 1, "startOffset": 65, "endOffset": 92, "text": "A crash was not a reaction."}
+{"setId": "set-2", "version": 3, "loinc": "43685-7", "sentenceIndex": 0, "startOffset": 0, "endOffset": 22, "text": "No relevant text here."}
+{"setId": "set-3", "version": 1, "loinc": "34084-4", "sentenceIndex": 4, "startOffset": 200, "endOffset": 254, "text": "Renal failure, hepatitis and Stevens-Johnson syndrome."}

@@ -1,0 +1,15 @@
+{
+  "setId": "test-set-9",
+  "version": 1,
+  "annotator": "T",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}
