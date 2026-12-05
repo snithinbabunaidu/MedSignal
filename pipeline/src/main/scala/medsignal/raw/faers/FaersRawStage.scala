@@ -58,15 +58,10 @@ final class FaersRawStage extends Stage {
       log.info(s"$Name: no new quarters")
       StageResult(0L, 0L, 0L)
     } else {
-      // every quarter is checked before any is loaded, and every problem is reported
-      val plans = plan(root, todo).fold(
-        problems => throw new IllegalStateException(s"$Name: ${problems.toList.mkString("; ")}"),
-        identity
-      )
-      val counts = plans.flatMap(loadQuarter(ctx, _))
+      val counts = load(ctx, todo)
       val total = FaersAccounting.totals(counts)
-      log.info(s"$Name: ${plans.length} quarters loaded\n${FaersAccounting.totalsMarkdown(counts)}")
-      StageResult(total.linesIn, total.rows, total.rejects, plans.lastOption.map(_.quarter))
+      log.info(s"$Name: ${todo.length} quarters loaded\n${FaersAccounting.totalsMarkdown(counts)}")
+      StageResult(total.linesIn, total.rows, total.rejects, todo.lastOption)
     }
   }
 }
@@ -142,6 +137,19 @@ object FaersRawStage {
       )
     val checksum = checksums.get(quarter).toValidNel(s"$quarter: no row in $ManifestFile")
     (files, checksum).mapN((_, sum) => QuarterPlan(quarter, folder, sum, Deleted.files.filter(present)))
+  }
+
+  /** Loads the given quarters, in the order given, into the six raw tables, and records each in the run
+    * manifest. Every quarter is checked before any is loaded, and every problem is reported in one failure.
+    * The stage calls this; so does the incremental load, for one new quarter at a time.
+    */
+  def load(ctx: RunContext, quarters: Seq[String]): List[FileCount] = {
+    val root = Paths.get(Settings.rawDir(FaersFileLoader.Source))
+    val plans = plan(root, quarters).fold(
+      problems => throw new IllegalStateException(s"$Name: ${problems.toList.mkString("; ")}"),
+      identity
+    )
+    plans.flatMap(loadQuarter(ctx, _))
   }
 
   private def loadQuarter(ctx: RunContext, plan: QuarterPlan): List[FileCount] = {
