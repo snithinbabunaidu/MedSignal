@@ -1,0 +1,6 @@
+warningId,scope,target,terms,warningDate,sourceUrl
+2015-testclass-ketoacidosis,class,SGLT2 inhibitor,DIABETIC KETOACIDOSIS;KETOACIDOSIS,2015-05-15,https://www.fda.gov/test/one
+2017-alphadrug-amputation,drug,1001,LEG AMPUTATION,2017-05-16
+2018-alphadrug-gangrene,brand,1001,GANGRENE,2018-08-29,https://www.fda.gov/test/three
+2019-betadrug-sleepwalking,drug,1002,SOMNAMBULISM,2019/04/30,https://www.fda.gov/test/four
+2020-nodrug-rash,drug,9999,RASH,2020-03-04,https://www.fda.gov/test/five

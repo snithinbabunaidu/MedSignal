@@ -1,0 +1,61 @@
+setId,version,rxcui,ingredient,drugClass,assignedTo
+1a46614e-05f6-421a-b6f4-d6f8760d643a,13,2638675,sotagliflozin,SGLT2 inhibitor,A
+194c3718-5eb5-4cf5-85d0-2bb1ed8293b8,14,593411,sitagliptin,DPP-4 inhibitor,B
+12053b08-7e66-c6f3-e063-6394a90a9cd9,4,139462,moxifloxacin,Fluoroquinolone,A
+3a2d1503-b816-40c9-9fac-7e03c5a3bcef,13,2591497,daridorexant,Sleep drug,B
+f280bbd8-2af2-444a-bd96-e409337ca6dd,7,187832,pregabalin,Gabapentinoid,A
+44fcea33-8cfa-3a5c-e063-6394a90aafb2,3,41126,fluticasone,Asthma and allergy,B
+42bdd912-2393-44c4-b7e0-47672ca28991,1,1991302,semaglutide,Hospital common,A
+942a82a4-cbbd-4e44-9965-8d03f767912b,12,1545653,empagliflozin,SGLT2 inhibitor,B
+dfe327e8-f6ab-41e5-bdef-d520118cd83a,12,1100699,linagliptin,DPP-4 inhibitor,A
+888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0,32,2551,ciprofloxacin,Fluoroquinolone,B
+2d934da3-bd77-4470-e063-6294a90a64f5,1,39993,zolpidem,Sleep drug,A
+97935fd9-1d4a-43b6-a5d9-de994591187b,49,25480,gabapentin,Gabapentinoid,B
+6cf8da77-4272-4f88-9e5c-e83cfd80e9e9,1,87636,fexofenadine,Asthma and allergy,A
+4a3901a4-194f-4a15-9c85-3d0982afcf31,31,2582,clindamycin,Hospital common,B
+ef9e9c8c-5460-4193-952a-0c249dd071bd,3,1488564,dapagliflozin,SGLT2 inhibitor,A
+a3768c7e-aa4c-44d3-bc53-43bb7346c0b0,22,1368001,alogliptin,DPP-4 inhibitor,B
+fb77637a-88d9-4aea-958f-e270030ce30d,21,1927663,delafloxacin,Fluoroquinolone,A
+a1e3b4bf-22e9-430a-a768-4d86ae886c9e,23,4077,estazolam,Sleep drug,B
+482dcc92-b47f-4ea6-854a-f5ac2aea7842,6,88249,montelukast,Asthma and allergy,A
+eede8a0c-5ae6-4166-84b3-12081405f08e,36,5224,heparin,Hospital common,B
+e6f3e718-bb99-48f1-ab94-b9f0af05fed6,17,1992672,ertugliflozin,SGLT2 inhibitor,A
+d45fc842-2563-4421-86af-a55b3191e19b,3,857974,saxagliptin,DPP-4 inhibitor,B
+7aab4449-3dda-4e2c-8e40-b3244a548bf5,13,7623,ofloxacin,Fluoroquinolone,A
+43ac81cb-1e3f-4d44-86bd-13db2721d060,2,74667,zaleplon,Sleep drug,B
+573770f6-b76e-f6ba-e063-6294a90aa54d,5,20610,cetirizine,Asthma and allergy,A
+9c44bd5b-4464-40a4-8933-8680950f00f2,38,327361,adalimumab,Hospital common,B
+3cdf28fc-4194-4ad6-aa03-c9eaa68da83e,9,2627044,bexagliflozin,SGLT2 inhibitor,A
+139f86a4-75c5-4304-894c-8f8b8a396c78,2,82122,levofloxacin,Fluoroquinolone,B
+7074cb65-77b3-45d2-8e8d-da8dc0f70bfd,39,2272403,lemborexant,Sleep drug,A
+8f41912e-12ce-4174-a0fb-cfb4888d8d58,9,5553,hydroxyzine,Asthma and allergy,B
+37241e87-4af4-4dc3-a1aa-ea6f20d8dc40,51,68149,mycophenolate mofetil,Hospital common,A
+4e946ba3-02c4-4a10-9d5e-f2d87b534dc3,9,1373458,canagliflozin,SGLT2 inhibitor,B
+63f60426-e27f-4258-9bfc-b4a15ebdca83,3,138099,gemifloxacin,Fluoroquinolone,A
+1bec1223-5239-4eb6-a9e8-62444106d2c0,11,3638,doxepin,Sleep drug,B
+baba507f-6557-4551-815c-9ab6606e4ee1,7,114970,zafirlukast,Asthma and allergy,A
+886a7f97-60a4-4206-a6c7-5206069ed487,6,17767,amlodipine,Hospital common,B
+3821f4b7-a3c8-4920-ba80-18aa96532c09,2,461016,eszopiclone,Sleep drug,A
+7b656b14-fcaa-2741-f6f0-e0be48971c02,16,69120,tiotropium,Asthma and allergy,B
+d91a8d13-99a0-4d87-88dc-71cbd37922b4,18,2180,cefazolin,Hospital common,A
+bc56f7fd-1aaf-48ff-8aa7-d467e59e1015,25,10355,temazepam,Sleep drug,B
+af972e71-62ab-40c6-925a-cbcb4d6720a4,6,3498,diphenhydramine,Asthma and allergy,A
+483bd97f-c4d0-4e23-aaa8-6334f4471e0c,34,32937,paroxetine,Hospital common,B
+e5b72731-1acb-45b7-9c13-290ad12d3951,22,1547099,suvorexant,Sleep drug,A
+12d9728e-6b5c-4aee-bfb0-745e542ed2e4,32,36117,salmeterol,Asthma and allergy,B
+581c288f-8015-40ef-a4c3-683c96db193d,9,612865,tocilizumab,Hospital common,A
+9de82310-70e8-47b9-b1fc-6c6848b99455,20,596205,ramelteon,Sleep drug,B
+0c6d63da-41bc-4894-bead-198e66c848ac,9,108118,mometasone,Asthma and allergy,A
+f4853677-1622-4037-688b-fdf533a11d96,74,283742,esomeprazole,Hospital common,B
+f8ca4773-e201-4cb9-8869-5ee07ba1d0bf,11,10767,triazolam,Sleep drug,A
+aee65202-fddb-497f-9f11-17cc727cb157,33,40575,zileuton,Asthma and allergy,B
+a23e99c7-fb76-46d2-95af-e03d5a4d1f2c,5,61381,olanzapine,Hospital common,shared
+cada897a-264e-450d-ae00-36e7fe747080,17,1347,beclomethasone,Asthma and allergy,shared
+a60cc18b-0631-4cf0-b021-9f52224ece65,8,83367,atorvastatin,Hospital common,shared
+fb2fe258-fe2e-47f6-8adf-ca75bf6f90af,22,25255,formoterol,Asthma and allergy,shared
+b23b67eb-78b7-48eb-84ff-c95d3ce8683c,17,8704,prochlorperazine,Hospital common,shared
+dbd8709f-1636-45d9-ba94-5a3bc5f22f84,7,302379,omalizumab,Asthma and allergy,shared
+34708cc1-b0b2-4fd0-b9f3-7f008b457fc9,6,10737,trazodone,Hospital common,shared
+938cada4-d6bf-4252-836f-dd40f9eadb4d,5,19831,budesonide,Asthma and allergy,shared
+ee0603a5-0758-4968-89e3-1aa95e9967f2,9,2231,cephalexin,Hospital common,shared
+adb8d669-b91c-46f1-8a86-19f504840eff,15,435,albuterol,Asthma and allergy,shared
