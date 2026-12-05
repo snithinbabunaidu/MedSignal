@@ -85,9 +85,9 @@ class QualitySettingsSpec extends AnyFlatSpec with should.Matchers with EitherVa
 
   it should "keep a table whose class does not exist yet, without a schema" in {
     val specs =
-      tablesOf("""[ { table = "clean.case", class = "medsignal.clean.cases.Case", keys = ["caseid"] } ]""")
-    specs.value.map(spec => (spec.table, spec.keys)) shouldBe Seq(("clean.case", Seq("caseid")))
-    specs.value.head.expectedSchema shouldBe Left("class medsignal.clean.cases.Case is not on the classpath")
+      tablesOf("""[ { table = "clean.not_built", class = "medsignal.clean.NotBuiltYet", keys = ["id"] } ]""")
+    specs.value.map(spec => (spec.table, spec.keys)) shouldBe Seq(("clean.not_built", Seq("id")))
+    specs.value.head.expectedSchema shouldBe Left("class medsignal.clean.NotBuiltYet is not on the classpath")
   }
 
   it should "accept a table with no class and no keys" in {

@@ -1,0 +1,8 @@
+primaryid$caseid$pt$drug_rec_act
+100035243$10003524$Dyspnoea$
+100035672$10003567$Platelet count increased$
+100035914$10003591$Angina pectoris$
+100035914$10003591$Atrioventricular block first degree$
+100035914$10003591$Lymphocyte count decreased$
+100036163$10003616$Diabetes mellitus$
+100036163$10003616$Hyperthyroidism$

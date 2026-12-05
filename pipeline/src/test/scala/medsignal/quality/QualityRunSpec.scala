@@ -5,6 +5,7 @@ import java.time.Instant
 import java.util.concurrent.atomic.AtomicReference
 
 import com.typesafe.config.ConfigFactory
+import medsignal.clean.cases.Case
 import medsignal.common.{Delta, RunMetric, SparkTestSession, StageResult, Tables}
 import medsignal.quality.Fixtures.{widgetCheck, widgets}
 import medsignal.run.{Main, Orchestrator, Ran, Registered}
@@ -103,13 +104,14 @@ class QualityRunSpec extends AnyFlatSpec with should.Matchers with SparkTestSess
       stopSessionWhenDone = false
     )
 
+  /** A row of `clean.case` with the columns of the real table; only the ids matter here. */
+  private def aCase(caseid: Long, primaryid: Long): Case =
+    Case(caseid, primaryid, 1, "2024Q1", None, dateIsPartial = false, None, None, None, None)
+
   it should "exit with code 2 and print one line per failed check" in {
     printed.set(Vector.empty)
-    // the shipped configuration lists clean.case with the key caseid; caseid 7 is here twice
-    Delta.overwrite(
-      Seq((7L, "first"), (7L, "second"), (8L, "third")).toDF("caseid", "note"),
-      Tables.clean("case")
-    )
+    // the shipped configuration lists clean.case with its class and the key caseid; caseid 7 is here twice
+    Delta.overwrite(Seq(aCase(7L, 71L), aCase(7L, 72L), aCase(8L, 81L)).toDS(), Tables.clean("case"))
 
     Main.execute(Seq("run", "daily"), environment) shouldBe 2
 
@@ -123,11 +125,12 @@ class QualityRunSpec extends AnyFlatSpec with should.Matchers with SparkTestSess
 
   it should "exit with code 0 and run the next stage when nothing fails" in {
     printed.set(Vector.empty)
-    Delta.overwrite(Seq((7L, "first"), (8L, "second")).toDF("caseid", "note"), Tables.clean("case"))
+    Delta.overwrite(Seq(aCase(7L, 71L), aCase(8L, 81L)).toDS(), Tables.clean("case"))
 
     Main.execute(Seq("run", "daily"), environment) shouldBe 0
 
     AfterChecks.calls.get() shouldBe 1
-    printed.get().exists(_.matches("""quality\.checks\s+ran\s+in=2 out=54 rejected=0 .*""")) shouldBe true
+    // three checks ran on clean.case (schema, row count, keys); the other results are skipped
+    printed.get().exists(_.matches("""quality\.checks\s+ran\s+in=3 out=54 rejected=0 .*""")) shouldBe true
   }
 }

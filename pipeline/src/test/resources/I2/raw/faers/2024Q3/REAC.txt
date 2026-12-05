@@ -1,0 +1,8 @@
+primaryid$caseid$pt$drug_rec_act
+100138392$10013839$Drug interaction$
+100138392$10013839$Renal disorder$
+100138392$10013839$Hepatic function abnormal$
+100138392$10013839$Liver function test increased$
+100138392$10013839$Rhabdomyolysis$
+1002310548$10023105$Lower respiratory tract infection$
+1002310548$10023105$Illness$
