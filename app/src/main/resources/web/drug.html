@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug · MedSignal</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="drug.html">
+<main>
+<h1 id="title">Drug</h1>
+<p class="lead" id="subtitle"></p>
+<div id="disclaimer"></div>
+<div class="grid two">
+  <section class="panel" aria-labelledby="list-h">
+    <h2 id="list-h">Signals for this drug</h2>
+    <div class="signal-list" id="signal-list" role="listbox" aria-label="Signals"><p class="muted">Loading…</p></div>
+    <h3>Cases by quarter</h3>
+    <div class="legend"><span class="l-cases">All cases</span><span class="l-serious">Serious cases</span></div>
+    <svg class="chart" id="chart" aria-label="Cases by quarter"></svg>
+    <h3>Score components</h3>
+    <dl class="facts" id="components"></dl>
+  </section>
+  <section class="panel" aria-labelledby="evidence-h">
+    <h2 id="evidence-h">Label evidence</h2>
+    <div id="evidence"><p class="muted">Select a signal.</p></div>
+    <h3>Triage</h3>
+    <div id="triage-box">
+      <label for="note" class="small muted">Note (optional)</label><br>
+      <textarea id="note" rows="2" cols="50"></textarea>
+      <div class="triage" style="margin-top:0.4rem">
+        <button type="button" data-decision="review">Review</button>
+        <button type="button" data-decision="escalate">Escalate</button>
+        <button type="button" data-decision="dismiss">Dismiss</button>
+        <span class="small muted" id="triage-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <section id="trials" hidden><h3>Clinical trial evidence</h3><div id="trials-body"></div></section>
+  </section>
+</div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/highlight.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/drug.js"></script>
+</body>
+</html>
