@@ -18,12 +18,12 @@ object Main extends IOApp:
       port <- IO.fromOption(Port.fromInt(config.port))(
         new IllegalArgumentException(s"bad port ${config.port}")
       )
-      _ <- EmberServerBuilder
+      _ <- (Database.keepOpen(config) *> EmberServerBuilder
         .default[IO]
         .withHost(ipv4"0.0.0.0")
         .withPort(port)
         .withHttpApp((Routes.api(xa) <+> StaticRoutes.routes).orNotFound)
-        .build
+        .build)
         .evalTap(server => IO.println(s"medsignal app on ${server.address}, database ${config.url}"))
         .useForever
     yield ExitCode.Success
