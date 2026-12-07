@@ -1,0 +1,292 @@
+# Runbook
+
+How to run MedSignal and what to do when a run goes wrong. Setup is in [setup.md](setup.md), design in [architecture.md](architecture.md).
+
+Every command runs from the repository root. Run Spark code through sbt only: sbt passes the JVM options Spark needs on JDK 21.
+
+## 1. Before you start
+
+- **Prerequisites:** JDK 21, an sbt 1.x launcher and Git, on Linux, macOS, or Windows through WSL2 ([setup.md](setup.md#1-prerequisites)). `sbt test` passes.
+- **Data:** everything is under `data/`, set by `medsignal.dataDir` (environment variable `MEDSIGNAL_DATA_DIR`). Only `data/reference/` is in Git: the formulary, the FDA warning list and the checked labels. The rest can be rebuilt. Allow about 15 GB for FAERS alone ([setup.md](setup.md#4-data-directory)).
+- **Configuration:** paths and connections in `pipeline/src/main/resources/application.conf`, thresholds in `pipeline/src/main/resources/conf.d/<task>.conf`. Override with an environment variable or `-D<key>=<value>`, never by editing a committed file ([setup.md](setup.md#5-configuration)).
+- **Secrets:** `MEDSIGNAL_SERVING_PASSWORD` (PostgreSQL only) and `OPENFDA_API_KEY` (optional) come from the environment. Never put them in a file in the repository.
+
+### The run command
+
+```sh
+sbt "pipeline/runMain medsignal.run.Main run <daily|weekly|quarterly|full> [--as-of <quarter>] [--force] [--dry-run]"
+```
+
+| Option | Effect |
+|---|---|
+| `--dry-run` | Prints the ordered stage list and runs nothing |
+| `--force` | Runs every stage of the plan even when its upstream stages found nothing new |
+| `--as-of 2024Q3` | Passed to every stage as the as-of quarter. No stage reads it yet; it is for the backtest (phase 6) |
+
+The same entry point works under `spark-submit` with the jar built by `sbt pipeline/assembly`:
+
+```sh
+spark-submit --class medsignal.run.Main pipeline/target/scala-2.13/<assembly jar> run daily
+```
+
+A stage runs when one of its upstream stages did work, or when it is marked `always`. A run with nothing new prints `No new data: nothing to do.`
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Success, including nothing to do |
+| 1 | Usage or registration error, for example `unknown cadence 'monthly'` |
+| 2 | A stage failed, a quality check included. The console names it and ends with `Run stopped at <stage>. Later stages were not run.` |
+
+A good run prints one line per stage, then the totals. This is `run daily` on the full data on 2026-12-07, with no new label version (exit code 0, 70 s including sbt and Spark start-up):
+
+```
+run 20261207-104046-9b6ef1: daily, 9 stages
+raw.formulary                ran      in=152 out=152 rejected=0 4.3s
+raw.fda_warning              ran      in=22 out=22 rejected=0 1.4s
+raw.labels                   ran      in=0 out=0 rejected=0 1.1s
+clean.label_version          ran      in=11483 out=11473 rejected=10 10.5s
+labeltext.extract            ran      in=0 out=0 rejected=0 0.5s
+labeltext.eval               ran      in=0 out=25832 rejected=0 3.3s
+labeltext.status             ran      in=159788 out=0 rejected=0 2.2s
+results.label                ran      in=11473 out=11473 rejected=0 3.4s
+quality.checks               ran      in=46 out=58 rejected=0 40.1s
+total: in=182964 out=49010 rejected=10
+```
+
+The 10 rejects are infliximab label versions ([data issues](data-issues.md), row 17). That run was on `main`; with C4 merged, `changes.events` runs before `quality.checks`, making 10 stages.
+
+### Confirming a run
+
+- Each stage writes a row to `data/ops/run_metrics`: rows in, out and rejected, duration, and the newest source date.
+- The Pipeline health page (`http://localhost:8080/health.html`) shows the last run of each stage and the checks, once the run is published.
+
+## 2. First load
+
+1. Download FAERS, every quarter since 2014Q3, into `data/raw/faers`. The download is about 2 GB zipped, and running it again downloads nothing new:
+
+   ```sh
+   sbt "pipeline/runMain medsignal.download.faers.FaersDownloader"
+   ```
+
+2. Download and convert the DailyMed labels:
+
+   ```sh
+   scripts/run-labels.sh
+   ```
+
+3. Build every table:
+
+   ```sh
+   sbt "pipeline/runMain medsignal.run.Main run full"
+   ```
+
+`run full` runs 26 stages. RxNorm, recalls and trials are fetched by their own stages (`raw.rxnorm`, `raw.recalls`, `raw.trials`). Medicare Part D files are placed by hand in `data/raw/partd`, because their link changes with each release; without them `raw.partd` loads nothing.
+
+**Duration.** A full run has not been timed end to end. The slowest stages, timed one at a time on an Apple M4 with 16 GB, are `raw.faers` 663 s, `raw.trials` 136 s and `raw.rxnorm` 116 s.
+
+## 3. Daily run (labels)
+
+**When:** every morning.
+
+**Commands:**
+
+```sh
+scripts/run-labels.sh
+sbt "pipeline/runMain medsignal.run.Main run daily"
+```
+
+`scripts/run-labels.sh` runs first because the label reader is the Scala 3 `labels` module. It downloads new DailyMed versions and writes JSON Lines to `data/interchange/labels/`, which the pipeline then loads. The script stops with a non-zero exit code if either step fails, so the daily run never starts on half-written files.
+
+**Stages:**
+1. `raw.formulary`
+2. `raw.fda_warning`
+3. `raw.labels`
+4. `clean.label_version`
+5. `labeltext.extract`
+6. `labeltext.eval`
+7. `labeltext.status`
+8. `results.label`
+9. `changes.events`
+10. `quality.checks`
+
+**A good run:** 70 to 80 s on the full data (70 s on 2026-12-07, section 1; 79 s in [C3](results/C3.md)). When there is no new label version, `raw.labels` and `labeltext.extract` load nothing (`in=0 out=0`).
+
+**Confirm:**
+- The `run_metrics` rows for `raw.labels` and `labeltext.extract`.
+- New label versions appear on the Today page as `label_updated`.
+
+## 4. Weekly run (recalls)
+
+**When:** once a week.
+
+**Command:**
+
+```sh
+sbt "pipeline/runMain medsignal.run.Main run weekly"
+```
+
+**Stages:**
+1. `labeltext.status`
+2. `raw.formulary`
+3. `raw.fda_warning`
+4. `raw.recalls`
+5. `incremental.recalls`
+6. `clean.recall`
+7. `results.recall`
+8. `changes.events`
+9. `quality.checks`
+
+`raw.recalls` fetches recalls reported since the last run. `incremental.recalls` re-fetches every recall still open, by number, so a recall that closes without a new report date is seen too.
+
+**A good run:** about 130 s ([C3](results/C3.md)). `incremental.recalls` re-checked 2,931 open recalls in 118 queries, taking 56 s.
+
+**Confirm:**
+- `raw.recalls` in `run_metrics` shows the newest report date.
+- Opened and closed recalls appear on the Today page.
+
+## 5. Quarterly run (new FAERS quarter)
+
+**When:** after the FDA publishes a quarter, about two months after it ends.
+
+**Commands:**
+
+```sh
+sbt "pipeline/runMain medsignal.download.faers.FaersDownloader"
+sbt "pipeline/runMain medsignal.run.Main run quarterly"
+```
+
+To fetch one quarter only, add `--only 2026Q3` to the downloader.
+
+**Stages:**
+1. `raw.faers`
+2. `clean.case`
+3. `clean.case_outcome`
+4. `clean.case_reaction`
+5. `raw.formulary`
+6. `raw.fda_warning`
+7. `raw.rxnorm`
+8. `identity.drug_xref`
+9. `clean.case_drug`
+10. `clean.case_indication`
+11. `results.drug`
+12. `signals.counts`
+13. `signals.signal`
+14. `labeltext.status`
+15. `changes.events`
+16. `quality.checks`
+
+`raw.faers` loads only the quarters the run manifest does not have, and RxNorm is refreshed here (there is no monthly run). Counts and signals are rebuilt in full. Labels are not read again: `labeltext.status` joins the stored labeled reactions to the new signals.
+
+**A good run:** not timed end to end. `raw.faers` alone took 663 s to load all 49 quarters the first time.
+
+**Confirm:**
+- `raw.faers` in `run_metrics` shows the new quarter as its newest source date.
+- New signals appear on the Today page as `new_signal`.
+
+## 6. Full rebuild
+
+**When:** after a rule or threshold change that touches old data, or to recover from a damaged table.
+
+```sh
+sbt "pipeline/runMain medsignal.run.Main run full"
+```
+
+Under `full`, every stage reloads its whole source. FAERS and label files already on disk are not downloaded again, but `raw.recalls` and `raw.trials` fetch from their APIs again, and `raw.rxnorm` replaces the release. To start from nothing, delete everything under `data/` except `data/reference/`, then follow section 2.
+
+## 7. Publish and start the app
+
+**Publish** copies the formulary's result tables into the serving database in one transaction, so the app never sees half a run. It is the last stage of every cadence, after `quality.checks`.
+
+**Not built yet:** publish is task A1. Until it is merged, no run fills the serving database, and the app answers 503 ("The serving database is not published yet").
+
+**Start the app:**
+
+```sh
+sbt app/run
+```
+
+Then open `http://localhost:8080`. The five pages are:
+- Today (`/`)
+- Signals
+- Drug drill-down (opened from a signal)
+- Recalls
+- Pipeline health
+
+`/selftest.html` checks the pages' own functions.
+
+| Setting | Environment variable | Default |
+|---|---|---|
+| `medsignal.serving.url` | `MEDSIGNAL_SERVING_URL` | `jdbc:h2:file:./data/serving/medsignal;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE` |
+| `medsignal.serving.user` | `MEDSIGNAL_SERVING_USER` | `sa` |
+| `medsignal.serving.password` | `MEDSIGNAL_SERVING_PASSWORD` | empty for H2 |
+| `medsignal.app.port` | `MEDSIGNAL_APP_PORT` | `8080` |
+
+While it runs, the app holds one connection to an H2 file database open. `AUTO_SERVER=TRUE` lets the publish stage write to the same file from another process at the same time. Triage decisions are appended to `triage_event` in the serving database.
+
+## 8. Docker Compose
+
+**Not built yet:** Docker Compose is task A6. When it is merged, this section will cover:
+- `docker compose up --build`;
+- the three services;
+- `docker compose down -v` to reset;
+- where the sample data comes from.
+
+## 9. When a quality check fails
+
+`quality.checks` runs after every data stage of a run, and before publish.
+
+**What you see when a check fails:**
+- The run stops with exit code 2.
+- The console shows `quality.checks failed <check> <target>: <message>`, then `Run stopped at quality.checks. Later stages were not run.`
+- Every check result of the run, passed and failed, is in `data/ops/check_result` and on the Pipeline health page, failures first.
+- Nothing was published, so the app still serves the previous run.
+
+**The checks.** Thresholds are in `pipeline/src/main/resources/conf.d/C5.conf`.
+
+| Check | Fails when | Find the cause | Usual fix |
+|---|---|---|---|
+| `schema` | A table's columns or types differ from its case class | The message names the column | A stage and its case class drifted apart: fix the stage, then `run full` |
+| `row_count` | A table shrank by more than 5% or grew by more than 50% since the last run | Compare `rowsOut` in `run_metrics` with the previous run | A partial download or a changed source file: download again, then re-run |
+| `rejects` | A stage rejected more than 1% of its input rows | `data/ops/rejects`, by `source` and `runId`; each row has the file, line, raw text and reason | A format change in the source: fix the reader. A known, accepted rate goes in `rejects.perStage` in `C5.conf`, with the reason in the pull request |
+| `freshness` | The newest source date is older than allowed: FAERS 200 days, labels 7, recalls 14, RxNorm 200 | `newestSourceDate` in `run_metrics` | The download did not run or found nothing: run the download for that source |
+| `keys` | A table has duplicated primary keys; `observed` is the number of duplicated keys | The message names the table and its key columns | A join that multiplies rows, or a merge key that is wrong: fix the stage, then `run full` |
+| `extraction` | Extraction precision or recall on the checked set fell below the last accepted version | `data/ops/extraction_score` per extractor version | A rule or dictionary change made extraction worse: revert it or fix it, then re-run |
+
+**Re-run:** after the fix, run the same cadence again with `--force`. Without it, a stage whose inputs were already loaded by the failed run finds nothing new and is skipped, and the stages after it are skipped too.
+
+**Bypassing a check is not a fix.** Raising a threshold to pass a run hides the problem from the officer, whose page would then show wrong data as if it were right.
+
+## 10. Other failures
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Spark fails on Windows with `winutils.exe` or file permission errors | Spark does not run on native Windows | Use WSL2, with the clone inside the Linux file system ([setup.md](setup.md#windows-wsl2)) |
+| `java.lang.OutOfMemoryError` during `run full` | The 4 GB heap set in `build.sbt` is too small for the machine's data, or WSL2 has too little memory | Close other programs; on WSL2 raise `memory=` in `.wslconfig` ([setup.md](setup.md#6-running-things)) |
+| The FAERS download stops halfway | Network error or FDA site timeout | Run the downloader again. A quarter is recorded in `data/raw/faers/manifest.tsv` only when it is complete, so it fetches only what is missing |
+| `scripts/run-labels.sh` exits non-zero | DailyMed download or conversion failed | Read the step it names; run it again. Do not run `run daily` before it succeeds |
+| `raw.faers` rejects many rows, or fails, after a new quarter | The FDA changed a file's header | The reader finds columns by header name. Read the reasons in `data/ops/rejects` for that `file`, map the new column name in the FAERS reader (a `[Fix]` by its owner), then run `quarterly --force` |
+| `Database may be already in use` from H2 | Two processes opened the serving file, one of them without `AUTO_SERVER=TRUE` | Use the same URL, with `AUTO_SERVER=TRUE`, in the app and the publish stage, or stop the app during the publish |
+| `unknown cadence` with exit code 1 | A cadence other than daily, weekly, quarterly or full | There is no monthly run; RxNorm is refreshed by the quarterly and full runs |
+| A stage name in a warning, "not a registered stage; ignored" | An `after` list names a stage that is not built yet | Harmless; the orchestrator orders by the stages that exist |
+
+## 11. Adding a source
+
+Four steps, from [ontology.md](ontology.md#extending-it). Nothing existing is edited.
+
+1. **A raw reader, its case class and a stage file.** Write `pipeline/src/main/scala/medsignal/raw/<source>/`, with a stage registered by `pipeline/src/main/resources/stages/raw.<source>.conf` (`class`, `after`). Copy `raw/partd/`: a hand-placed file, read with TableParser, rejects counted.
+2. **Map its drug names through `drug_xref`.** Resolve names in clean with `DrugIdentity.ensureResolved`, as `clean.recall` does for recall product text.
+3. **One results object keyed by `rxcui`.** Define the case class in the package that writes it, and add the table to `tables` in `conf.d/C5.conf` so the checks cover it.
+4. **A publisher under `publish/`**, if the app needs the table (A1).
+
+## 12. Where to look
+
+| What | Where |
+|---|---|
+| What each stage of each run did | `data/ops/run_metrics`; the Pipeline health page |
+| Check results | `data/ops/check_result`; the Pipeline health page |
+| Every rejected input row | `data/ops/rejects`: `source`, `file`, `line`, `raw`, `reason`, `runId` |
+| Which files and quarters are loaded | `data/ops/run_manifest`; `data/raw/faers/manifest.tsv`; `data/raw/dailymed/manifest.tsv` |
+| Extraction scores | `data/ops/extraction_score`; the Pipeline health page |
+| Spark progress during a run | `http://localhost:4040` |
+| The app's log | the console of `sbt app/run`; database errors are logged there and answered with a generic 500 |
+| Known data problems and their size | [data-issues.md](data-issues.md) |

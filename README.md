@@ -6,64 +6,106 @@ CSYE 7200 Big-Data Systems Engineering Using Scala, Fall 2026 (Professor Robin H
 
 ## What it does
 
-A pharmacy safety officer watches a formulary of about 150 drugs. MedSignal gives them one page that answers three questions each morning:
+A pharmacy safety officer watches a formulary of 152 drugs. MedSignal gives them one page that answers three questions each morning:
 
 1. Which drugs have adverse events being reported that the label does not mention?
 2. Which drugs have an active recall?
 3. What has changed since yesterday?
 
-Every flag links to the report counts and the exact label passage behind it.
+Every flag links to the report counts and the exact label passage behind it. Reports are not proof of cause: a signal is a prompt for review.
 
-The pipeline runs on Spark and Delta Lake, and labels are read by a rule-based reader with no LLM step, so every result can be traced to a sentence.
+## Quick start with Docker
+
+**Not available yet.** The Docker Compose setup is task A6, which is not built. Until it is, use the quick start from source below.
+
+## Quick start from source
+
+Prerequisites: Git, JDK 21 and an sbt 1.x launcher, on Linux, macOS, or Windows through WSL2. [docs/setup.md](docs/setup.md) has the install steps and the data folder layout.
+
+```sh
+git clone https://github.com/snithinbabunaidu/MedSignal.git
+cd MedSignal
+sbt test
+```
+
+Load the data and build every table (the first load downloads about 2 GB of FAERS files; see [the runbook](docs/runbook.md#2-first-load)):
+
+```sh
+sbt "pipeline/runMain medsignal.download.faers.FaersDownloader"
+scripts/run-labels.sh
+sbt "pipeline/runMain medsignal.run.Main run full"
+```
+
+Start the app and open `http://localhost:8080`:
+
+```sh
+sbt app/run
+```
+
+The app reads the serving database that the publish stage (A1) fills. Until A1 is merged nothing publishes it, so every page shows "The serving database is not published yet".
 
 ## How it works
 
-```
-sources            parse                 raw          clean             results (ontology)     serve
-FAERS ($ text)  -> TableParser in Spark -> as received -> deduplicated   -> Drug, Label,     -> serving DB
-RxNorm (| text) -> TableParser          -> by quarter     cases,            LabeledReaction,    -> http4s API
-DailyMed (XML)  -> XmlDoc (Scala 3)     -> JSON lines     drug_xref         AdverseEventStat,   -> web pages
-openFDA recalls -> Spark JSON           ->                (one drug ID),    Signal, Recall,
-FDA warnings    -> TableParser          ->                rejects           ChangeEvent,
-                                                                            TriageDecision
-```
+FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, with no LLM or other AI step, so every result stores the sentence it came from. A publish step copies the formulary's results into a small database that an http4s API and five web pages read.
 
-- **Storage:** Delta Lake tables in three layers (raw, clean, results).
-- **Drug identity:** resolved once, in the clean table `drug_xref`; every source joins through it.
-- **Signals:** proportional reporting ratio and chi-square screen, ranked by the lower 95% bound of the reporting odds ratio.
-- **Label reading:** dictionary matcher with negation rules; every result stores its passage and offsets.
-- **Incremental:** FAERS by quarter, labels by version, recalls by report date.
-- **Application:** http4s API and web pages over a small serving database; triage decisions flow back into the result layer.
+One page with both diagrams: [docs/architecture-note.md](docs/architecture-note.md). The full design: [docs/architecture.md](docs/architecture.md).
 
 ## Modules
 
 | Module | Scala | Purpose |
 |---|---|---|
-| `labels` | 3.9 | Reads DailyMed label XML with [XmlDoc](https://github.com/rchillyard/XmlDoc); writes JSON Lines and the Spark schema |
-| `pipeline` | 2.13 | Spark 4.0 jobs, Delta Lake, [TableParser](https://github.com/rchillyard/TableParser) 1.7 for delimited files |
-| `app` | 3.9 | http4s API and web pages; no Spark dependency |
+| `labels` | 3.9 | Downloads DailyMed labels and reads their XML with [XmlDoc](https://github.com/rchillyard/XmlDoc); writes JSON Lines for the pipeline |
+| `pipeline` | 2.13 | Spark 4.0 stages on Delta Lake; [TableParser](https://github.com/rchillyard/TableParser) 1.7 for delimited files |
+| `app` | 3.9 | http4s API and the web pages; no Spark dependency |
 
-Spark is published for Scala 2.13 only and XmlDoc for Scala 3.9 only, so the modules exchange files, not classes.
+Spark is published for Scala 2.13 only and XmlDoc for Scala 3.9 only, so the modules exchange files and database tables, not classes.
 
-## Status
+## Running it
 
-Planning is complete; no code yet. The first tasks are the sbt build (F1) and two library spikes (F4, F5). See the backlog.
+| Cadence | Command | When |
+|---|---|---|
+| Daily | `scripts/run-labels.sh`, then `sbt "pipeline/runMain medsignal.run.Main run daily"` | New label versions |
+| Weekly | `sbt "pipeline/runMain medsignal.run.Main run weekly"` | Recall updates |
+| Quarterly | FAERS download, then `sbt "pipeline/runMain medsignal.run.Main run quarterly"` | A new FAERS quarter |
+| Full | `sbt "pipeline/runMain medsignal.run.Main run full"` | First load or a rebuild |
+
+Every command, what it prints, how long it takes and what to do when it fails: [docs/runbook.md](docs/runbook.md).
+
+## Results
+
+The acceptance report (task D2) is not written yet; it will be `docs/acceptance-report.md`. Measured so far:
+
+- 99.61% of formulary drug mentions in FAERS resolve to an ingredient ([S2](docs/results/S2.md)).
+- A daily run takes 79 s and a weekly run 130 s on the full data ([C3](docs/results/C3.md)).
+- 100% of 4,800 measured page requests finish under one second ([A5](docs/results/A5.md)).
+
+## Limits
+
+- **Reports are not proof of cause.** FAERS holds voluntary reports. A signal says a reaction is reported more often with a drug than expected, not that the drug caused it.
+- **FAERS changes once a quarter.** Most daily changes are label updates and recalls.
+- **No count of patients exposed.** Rates per patient are not possible from FAERS alone ([data issues](docs/data-issues.md), row 15).
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [Project plan](docs/project-plan.md) | Scope, phases, who does what, risks |
+| [Setup](docs/setup.md) | Prerequisites, data folder, configuration |
+| [Runbook](docs/runbook.md) | Every run, every routine problem |
+| [Architecture note](docs/architecture-note.md) | One page: data flow, ontology, the four decisions |
 | [Architecture](docs/architecture.md) | Layers, modules, the decisions that matter |
 | [Ontology](docs/ontology.md) | Results objects, keys and links |
 | [Pipeline specification](docs/pipeline-spec.md) | Each stage: inputs, rules, outputs, tests |
-| [Functional design](docs/functional-design.md) | Monoids, functors, monads and laws: how functional programming keeps the results correct |
+| [Functional design](docs/functional-design.md) | Monoids, functors, monads and laws in the pipeline |
 | [Data sources](docs/data-sources.md) | Where each source comes from, format, cadence |
-| [Data issues](docs/data-issues.md) | Known problems in the data and how each is handled |
-| [Acceptance criteria](docs/acceptance-criteria.md) | The numbers we will measure and report |
-| [Backlog](docs/backlog/backlog.md) | All tasks with owner, dependencies, branch, owned files and exit condition |
-| [Branches and commits](docs/branching.md) | The eight branches, file ownership, commit message format |
-| [Contributing](CONTRIBUTING.md) | Branches, pull requests, tests, definition of done |
+| [Data issues](docs/data-issues.md) | Known problems in the data, how each is handled, and its measured size |
+| [Acceptance criteria](docs/acceptance-criteria.md) | The numbers we measure and report |
+| [Project plan](docs/project-plan.md) | Scope, phases, who does what, risks |
+| [Backlog](docs/backlog/backlog.md) | All tasks with owner, dependencies and exit condition |
+| [Task results](docs/results/) | What each task measured |
+
+## Contributing
+
+Branches, commit messages, pull requests and the definition of done: [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/branching.md](docs/branching.md).
 
 ## Team
 
