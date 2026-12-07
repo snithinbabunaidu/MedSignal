@@ -37,6 +37,8 @@ A stage runs when one of its upstream stages did work, or when it is marked `alw
 | 1 | Usage or registration error, for example `unknown cadence 'monthly'` |
 | 2 | A stage failed, a quality check included. The console names it and ends with `Run stopped at <stage>. Later stages were not run.` |
 
+Through `sbt runMain`, sbt exits with 1 for any non-zero code, a failed stage included; the 2 is seen under `spark-submit`. Read the console's last line rather than the exit code.
+
 A good run prints one line per stage, then the totals. This is `run daily` on the full data on 2026-12-07, with no new label version (exit code 0, 70 s including sbt and Spark start-up):
 
 ```
@@ -240,6 +242,20 @@ While it runs, the app holds one connection to an H2 file database open. `AUTO_S
 - The console shows `quality.checks failed <check> <target>: <message>`, then `Run stopped at quality.checks. Later stages were not run.`
 - Every check result of the run, passed and failed, is in `data/ops/check_result` and on the Pipeline health page, failures first.
 - Nothing was published, so the app still serves the previous run.
+
+A real failure, from the first daily run with new labels (2026-12-07, after `scripts/run-labels.sh` fetched 459 new label versions):
+
+```
+labeltext.extract            ran      in=1720 out=63457 rejected=34 7.7s
+labeltext.eval               ran      in=0 out=26964 rejected=0 2.7s
+labeltext.status             ran      in=159788 out=13789 rejected=0 3.9s
+results.label                ran      in=11932 out=11932 rejected=0 3.4s
+changes.events               ran      in=189921 out=51 rejected=0 4.5s
+quality.checks               failed   rejects labeltext.extract: 1.98% of 1720 rows rejected (allowed 1%)
+Run stopped at quality.checks. Later stages were not run.
+```
+
+The 34 rejects are label sections with empty text or a second copy of a section in the same version, which `labeltext.extract` drops by design (L1). The full load had a similar share (557 of 42,552, 1.3%, [L5](results/L5.md)). So the fix is a per-stage limit for `labeltext.extract` in `C5.conf`, with this reason in the pull request, and not a change to the data.
 
 **The checks.** Thresholds are in `pipeline/src/main/resources/conf.d/C5.conf`.
 
