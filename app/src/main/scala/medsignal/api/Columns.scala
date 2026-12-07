@@ -87,11 +87,13 @@ object Columns:
       reportDate: Date,
       terminationDate: Option[Date],
       sourceUrl: Option[String],
-      onFormulary: Boolean
+      onFormulary: Boolean,
+      drugName: Option[String]
   ) derives Read
 
-  val recall: Fragment = fr"""recall_number, rxcui, classification, status, reason, product_text, firm,
-    initiation_date, report_date, termination_date, source_url, on_formulary"""
+  /** Recall columns of `recall r LEFT JOIN drug d`, with the drug's name last. */
+  val recall: Fragment = fr"""r.recall_number, r.rxcui, r.classification, r.status, r.reason, r.product_text,
+    r.firm, r.initiation_date, r.report_date, r.termination_date, r.source_url, r.on_formulary, d.name"""
 
   def toRecall(r: RecallColumns): Recall =
     Recall(
@@ -106,7 +108,8 @@ object Columns:
       r.reportDate.toLocalDate,
       r.terminationDate.map(_.toLocalDate),
       r.sourceUrl,
-      r.onFormulary
+      r.onFormulary,
+      r.drugName
     )
 
   def text(t: Timestamp): String = t.toLocalDateTime.toString

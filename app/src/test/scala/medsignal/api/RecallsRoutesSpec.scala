@@ -26,3 +26,8 @@ class RecallsRoutesSpec extends ApiSpecBase:
   it should "return only recalls without an rxcui for unresolved=true" in {
     recalls("?unresolved=true").map(r => (r.recallNumber, r.rxcui)) shouldBe List(("D-0004-2024", None))
   }
+
+  it should "carry the drug's name, and none for an unresolved recall" in {
+    recalls("?status=open").map(_.drugName) shouldBe List(Some("canagliflozin"), Some("metformin"))
+    recalls("?unresolved=true").map(_.drugName) shouldBe List(None)
+  }

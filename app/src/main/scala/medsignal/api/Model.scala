@@ -68,7 +68,8 @@ final case class Recall(
     reportDate: LocalDate,
     terminationDate: Option[LocalDate],
     sourceUrl: Option[String],
-    onFormulary: Boolean
+    onFormulary: Boolean,
+    drugName: Option[String]
 ) derives Codec.AsObject
 
 final case class ChangeEvent(
@@ -110,8 +111,16 @@ final case class RunMetric(
     recordedAt: Option[String]
 ) derives Codec.AsObject
 
-final case class CheckResult(stage: String, check: String, passed: Boolean, message: Option[String])
-    derives Codec.AsObject
+/** One row of C5's `check_result`, from the newest run that checked anything. */
+final case class CheckResult(
+    check: String,
+    target: String,
+    status: String,
+    observed: Option[Double],
+    threshold: Option[Double],
+    message: Option[String],
+    checkedAt: Option[String]
+) derives Codec.AsObject
 
 final case class ExtractionScore(
     extractorVersion: String,

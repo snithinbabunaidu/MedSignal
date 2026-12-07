@@ -37,13 +37,16 @@ object HealthRoutes extends RouteGroup:
       .map(r => RunMetric(r._1, r._2, r._3, r._4, r._5, r._6, r._7, r._8.map(Columns.text)))
       .to[List]
 
-  /** `check_result` is published only if C5 keeps check results; without it the list is empty. */
+  /** C5's `check_result` rows of the newest run, if A1 published the table; else an empty list. */
   val checks: ConnectionIO[List[CheckResult]] =
     Database.tablesExist("check_result").flatMap {
       case false => List.empty[CheckResult].pure[ConnectionIO]
       case true  =>
-        sql"SELECT stage, \"check\", passed, message FROM check_result ORDER BY stage, \"check\""
-          .query[CheckResult]
+        sql"""SELECT "check", target, status, observed, threshold, message, checked_at FROM check_result
+              WHERE run_id = (SELECT run_id FROM check_result ORDER BY checked_at DESC LIMIT 1)
+              ORDER BY CASE status WHEN 'fail' THEN 0 WHEN 'skipped' THEN 1 ELSE 2 END, "check", target"""
+          .query[(String, String, String, Option[Double], Option[Double], Option[String], Option[Timestamp])]
+          .map(r => CheckResult(r._1, r._2, r._3, r._4, r._5, r._6, r._7.map(Columns.text)))
           .to[List]
     }
 
