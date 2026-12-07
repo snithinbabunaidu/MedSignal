@@ -1,0 +1,115 @@
+package medsignal.api
+
+import java.sql.{Date, Timestamp}
+
+import doobie.*
+import doobie.implicits.*
+
+/** Column lists and row readers shared by the route groups. */
+object Columns:
+
+  val signal: Fragment = fr"""s.rxcui, s.term, s.a, s.b, s.c, s.d, s.prr, s.chi_square, s.ror, s.ror_lower,
+    s.ror_upper, s.serious_share, s.growth4q, s.score, s.first_flagged_quarter, s.indication_flag,
+    s.spike_flag, s.labeled_status, s.deciding_set_id, s.deciding_version, s.passage, s.sections_searched"""
+
+  /** The triage status a decision made since the last publish shows: the newest event, else the column. */
+  val currentStatus: Fragment = fr"COALESCE(t.decision, s.triage_status)"
+
+  val latestTriage: Fragment = fr"""LEFT JOIN (
+      SELECT e.rxcui, e.term, e.decision FROM triage_event e
+      JOIN (SELECT rxcui, term, MAX(decided_at) AS m FROM triage_event GROUP BY rxcui, term) x
+        ON x.rxcui = e.rxcui AND x.term = e.term AND x.m = e.decided_at
+    ) t ON t.rxcui = s.rxcui AND t.term = s.term"""
+
+  /** A signal row as stored, plus the current triage status. */
+  final case class SignalColumns(
+      rxcui: String,
+      term: String,
+      a: Long,
+      b: Long,
+      c: Long,
+      d: Long,
+      prr: Option[Double],
+      chiSquare: Option[Double],
+      ror: Option[Double],
+      rorLower: Option[Double],
+      rorUpper: Option[Double],
+      seriousShare: Option[Double],
+      growth4q: Option[Double],
+      score: Option[Double],
+      firstFlaggedQuarter: Option[String],
+      indicationFlag: Boolean,
+      spikeFlag: Boolean,
+      labeledStatus: String,
+      decidingSetId: Option[String],
+      decidingVersion: Option[Int],
+      passage: Option[String],
+      sectionsSearched: String,
+      currentStatus: String
+  ) derives Read
+
+  def toSignal(r: SignalColumns): Signal =
+    Signal(
+      r.rxcui,
+      r.term,
+      r.a,
+      r.b,
+      r.c,
+      r.d,
+      r.prr,
+      r.chiSquare,
+      r.ror,
+      r.rorLower,
+      r.rorUpper,
+      r.seriousShare,
+      r.growth4q,
+      r.score,
+      r.firstFlaggedQuarter,
+      r.indicationFlag,
+      r.spikeFlag,
+      r.labeledStatus,
+      r.decidingSetId,
+      r.decidingVersion,
+      r.passage,
+      Signal.splitSections(r.sectionsSearched),
+      r.currentStatus
+    )
+
+  final case class RecallColumns(
+      recallNumber: String,
+      rxcui: Option[String],
+      classification: String,
+      status: String,
+      reason: Option[String],
+      productText: Option[String],
+      firm: Option[String],
+      initiationDate: Option[Date],
+      reportDate: Date,
+      terminationDate: Option[Date],
+      sourceUrl: Option[String],
+      onFormulary: Boolean,
+      drugName: Option[String]
+  ) derives Read
+
+  /** Recall columns of `recall r LEFT JOIN drug d`, with the drug's name last. */
+  val recall: Fragment = fr"""r.recall_number, r.rxcui, r.classification, r.status, r.reason, r.product_text,
+    r.firm, r.initiation_date, r.report_date, r.termination_date, r.source_url, r.on_formulary, d.name"""
+
+  def toRecall(r: RecallColumns): Recall =
+    Recall(
+      r.recallNumber,
+      r.rxcui,
+      r.classification,
+      r.status,
+      r.reason,
+      r.productText,
+      r.firm,
+      r.initiationDate.map(_.toLocalDate),
+      r.reportDate.toLocalDate,
+      r.terminationDate.map(_.toLocalDate),
+      r.sourceUrl,
+      r.onFormulary,
+      r.drugName
+    )
+
+  def text(t: Timestamp): String = t.toLocalDateTime.toString

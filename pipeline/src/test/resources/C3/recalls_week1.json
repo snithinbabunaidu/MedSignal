@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "last_updated": "2026-12-01",
+  "results": {
+   "skip": 0,
+   "limit": 3,
+   "total": 3
+  }
+ },
+ "results": [
+  {
+   "recall_number": "D-0001-2024",
+   "classification": "Class II",
+   "status": "Ongoing",
+   "reason_for_recall": "Failed dissolution specifications",
+   "product_description": "Metformin Hydrochloride Extended-Release Tablets, USP, 500 mg, 100-count bottle",
+   "recalling_firm": "Example Pharma Inc",
+   "recall_initiation_date": "20240901",
+   "report_date": "20240911",
+   "openfda": {
+    "rxcui": [
+     "6809"
+    ]
+   }
+  },
+  {
+   "recall_number": "D-0002-2024",
+   "classification": "Class II",
+   "status": "Terminated",
+   "reason_for_recall": "Failed dissolution specifications",
+   "product_description": "Metformin Hydrochloride Extended-Release Tablets, USP, 500 mg, 100-count bottle",
+   "recalling_firm": "Example Pharma Inc",
+   "recall_initiation_date": "20240901",
+   "report_date": "20240911",
+   "openfda": {
+    "rxcui": [
+     "6809"
+    ]
+   },
+   "termination_date": "20250105"
+  },
+  {
+   "recall_number": "D-0003-2024",
+   "classification": "Class II",
+   "status": "Ongoing",
+   "reason_for_recall": "Failed dissolution specifications",
+   "product_description": "Metformin Hydrochloride Extended-Release Tablets, USP, 500 mg, 100-count bottle",
+   "recalling_firm": "Example Pharma Inc",
+   "recall_initiation_date": "20240901",
+   "report_date": "20240918",
+   "openfda": {
+    "rxcui": [
+     "6809"
+    ]
+   }
+  }
+ ]
+}
