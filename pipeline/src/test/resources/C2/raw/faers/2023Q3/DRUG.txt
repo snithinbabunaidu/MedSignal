@@ -1,0 +1,12 @@
+primaryid$caseid$drug_seq$role_cod$drugname$prod_ai$val_vbm$route$dose_vbm$cum_dose_chr$cum_dose_unit$dechal$rechal$lot_num$exp_dt$nda_num$dose_amt$dose_unit$dose_form$dose_freq
+1101$110$1$PS$ASPIRIN$ASPIRIN$$$$$$$$$$$$$$
+1101$110$2$SS$METFORMIN$METFORMIN HYDROCHLORIDE$$$$$$$$$$$$$$
+2031$203$1$PS$ASPIRIN$ASPIRIN$$$$$$$$$$$$$$
+3011$301$1$PS$GLUCOPHAGE$METFORMIN HYDROCHLORIDE$$$$$$$$$$$$$$
+3021$302$1$PS$ASPIRIN$ASPIRIN$$$$$$$$$$$$$$
+3031$303$1$PS$METFORMIN$METFORMIN HYDROCHLORIDE$$$$$$$$$$$$$$
+3041$304$1$PS$ZZDRUG$$$$$$$$$$$$$$$
+3051$305$1$PS$ASPIRIN$ASPIRIN$$$$$$$$$$$$$$
+3061$306$1$PS$NEWBRAND X$$$$$$$$$$$$$$$
+3071$307$1$PS$ASPIRIN$ASPIRIN$$$$$$$$$$$$$$
+3081$308$1$PS$METFORMIN$METFORMIN HYDROCHLORIDE$$$$$$$$$$$$$$

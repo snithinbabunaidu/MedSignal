@@ -108,7 +108,7 @@ class CaseStageSpec extends AnyFlatSpec with should.Matchers with SparkTestSessi
   it should "be registered as clean.case, after raw.faers" in {
     val stage = StageRunner.load("clean.case")
     stage.map(_.name) shouldBe Right("clean.case")
-    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Quarterly, Cadence.Full))
+    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Full))
   }
 
   behavior of "CaseStage.measure"

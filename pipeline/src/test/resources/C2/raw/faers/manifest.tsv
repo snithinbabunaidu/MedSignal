@@ -1,0 +1,4 @@
+quarter	url	zipFile	bytes	sha256	downloadedAt	files
+2023Q1	https://example.org/faers_ascii_2023q1.zip	faers_ascii_2023q1.zip	100	checksum-2023q1	2026-12-04T00:00:00Z	DEMO.txt,DRUG.txt,INDI.txt,OUTC.txt,REAC.txt
+2023Q2	https://example.org/faers_ascii_2023q2.zip	faers_ascii_2023q2.zip	100	checksum-2023q2	2026-12-04T00:00:00Z	DEMO.txt,DRUG.txt,INDI.txt,OUTC.txt,REAC.txt
+2023Q3	https://example.org/faers_ascii_2023q3.zip	faers_ascii_2023q3.zip	100	checksum-2023q3	2026-12-04T00:00:00Z	DEMO.txt,DRUG.txt,INDI.txt,OUTC.txt,REAC.txt

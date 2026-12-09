@@ -1,0 +1,12 @@
+primaryid$caseid$pt$drug_rec_act
+1011$101$Lactic acidosis$
+1021$102$Lactic acidosis$
+1021$102$Nausea$
+1031$103$Nausea$
+1041$104$Rash$
+1051$105$Headache$
+1061$106$Nausea$
+1071$107$Dizziness$
+1081$108$Rash$
+1091$109$Dizziness$
+1102$110$Nausea$
