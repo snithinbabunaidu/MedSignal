@@ -1,0 +1,84 @@
+# MedSignal in containers: the serving database, one pipeline run that publishes into it, and the
+# web application. See docker/README.md.
+#
+#   docker compose up --build
+#
+# Settings come from the environment or from a .env file beside this one (docker/.env.example).
+# The defaults are for a local demo only.
+
+name: medsignal
+
+x-serving: &serving
+  MEDSIGNAL_SERVING_URL: jdbc:postgresql://db:5432/${MEDSIGNAL_DB_NAME:-medsignal}
+  MEDSIGNAL_SERVING_USER: ${MEDSIGNAL_DB_USER:-medsignal}
+  MEDSIGNAL_SERVING_PASSWORD: ${MEDSIGNAL_DB_PASSWORD:-medsignal}
+
+services:
+
+  # The serving database: written by the publish stage, read by the application.
+  db:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: ${MEDSIGNAL_DB_NAME:-medsignal}
+      POSTGRES_USER: ${MEDSIGNAL_DB_USER:-medsignal}
+      POSTGRES_PASSWORD: ${MEDSIGNAL_DB_PASSWORD:-medsignal}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Runs once and exits. By default it loads the formulary and publishes the result tables found in
+  # the data folder; MEDSIGNAL_PIPELINE_COMMAND changes that, for example to "run daily".
+  pipeline:
+    image: medsignal-pipeline
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: pipeline
+      args:
+        MEDSIGNAL_UID: ${MEDSIGNAL_UID:-1000}
+        MEDSIGNAL_GID: ${MEDSIGNAL_GID:-1000}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *serving
+      MEDSIGNAL_DATA_DIR: /data
+      MEDSIGNAL_DRIVER_MEMORY: ${MEDSIGNAL_DRIVER_MEMORY:-4g}
+      MEDSIGNAL_JAVA_OPTIONS: ${MEDSIGNAL_JAVA_OPTIONS:-}
+      # passed through only when it is set on the host
+      OPENFDA_API_KEY:
+    command: ${MEDSIGNAL_PIPELINE_COMMAND:-stages raw.formulary publish.serving}
+    volumes:
+      # the data folder of the host: ./data, or wherever MEDSIGNAL_DATA_DIR points
+      - ${MEDSIGNAL_DATA_DIR:-./data}:/data
+
+  # Starts only after the pipeline has published, so it never shows an empty database.
+  app:
+    image: medsignal-app
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: app
+    depends_on:
+      db:
+        condition: service_healthy
+      pipeline:
+        condition: service_completed_successfully
+    environment:
+      <<: *serving
+      MEDSIGNAL_APP_PORT: "8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    ports:
+      - "${MEDSIGNAL_APP_PORT:-8080}:8080"
+
+volumes:
+  pgdata: {}
