@@ -9,6 +9,19 @@
   const statusSelect = document.getElementById("f-status");
   const count = document.getElementById("count");
   const knownClasses = new Set();
+  const rateHead = document.getElementById("rate-head");
+  const rateSort = document.getElementById("rate-sort");
+  const rateNote = document.getElementById("rate-note");
+  const rateReset = document.getElementById("rate-reset");
+  const rateLabel = rateSort.textContent;
+  const rateFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let items = []; // the loaded rows in the order of the answer, by score: { key, tr, rateCell, rate }
+  let rateShown = false;
+  let rateOrder = null; // null: by score; "descending" or "ascending": by the reporting rate
+  let loads = 0;
+
+  const columns = () => (rateShown ? 14 : 13);
+  const keyOf = x => JSON.stringify([x.rxcui, x.term]);
 
   function flags(s) {
     return [s.indicationFlag ? el("span", { class: "flag", title: "The reaction may be the condition treated", text: "indication" }) : null,
@@ -31,7 +44,8 @@
         } catch (e) { M.showError(e); } finally { button.disabled = false; }
       },
     }));
-    return el("tr", {}, [
+    const rateCell = el("td", { class: "num", hidden: !rateShown, text: "–" });
+    const tr = el("tr", {}, [
       el("td", {}, M.drugLink(s.rxcui, s.term, r.drugName)),
       el("td", { text: r.drugClass ?? "–" }),
       el("td", {}, M.drugLink(s.rxcui, s.term, s.term)),
@@ -41,21 +55,69 @@
       el("td", { class: "num", text: M.percent(s.seriousShare) }),
       el("td", { class: "num", text: M.fmt(s.growth4q, 2) }),
       el("td", { class: "num", text: M.fmt(s.score, 2) }),
+      rateCell,
       el("td", {}, M.badge(s.labeledStatus)),
       status,
       el("td", {}, flags(s)),
       el("td", {}, el("div", { class: "triage" }, buttons)),
     ]);
+    return { key: keyOf(s), tr, rateCell, rate: null };
+  }
+
+  function showRateColumn(on) {
+    rateShown = on;
+    if (!on) rateOrder = null;
+    rateHead.hidden = !on;
+    rateNote.hidden = !on;
+    for (const item of items) item.rateCell.hidden = !on;
+  }
+
+  /** Puts the loaded rows in the chosen order: by score as answered, or by the rate with rows without a rate last. */
+  function applyOrder() {
+    const ordered = rateOrder === null ? items : [...items].sort((x, y) => {
+      if (x.rate === null || y.rate === null) return (x.rate === null) - (y.rate === null);
+      return rateOrder === "descending" ? y.rate - x.rate : x.rate - y.rate;
+    });
+    body.append(...ordered.map(item => item.tr));
+    rateHead.setAttribute("aria-sort", rateOrder ?? "none");
+    rateSort.textContent = rateLabel + (rateOrder === "descending" ? "\u00a0▼" : rateOrder === "ascending" ? "\u00a0▲" : "");
+    rateReset.hidden = rateOrder === null;
+  }
+
+  /** The optional rate column. A 404, any other failure or an empty answer leaves the table without it, with no error. */
+  async function loadRates(query, load) {
+    let rates = null;
+    try { rates = await M.getJson(`/api/exposure?${query}`); } catch (e) { rates = null; }
+    if (load !== loads) return;
+    if (!Array.isArray(rates) || rates.length === 0) {
+      if (rateShown) { showRateColumn(false); applyOrder(); }
+      return;
+    }
+    const byKey = new Map(rates.map(x => [keyOf(x), x]));
+    for (const item of items) {
+      const found = byKey.get(item.key);
+      const value = found ? found.reportsPer100kClaims : null;
+      item.rate = value === null || value === undefined ? null : Number(value);
+      item.rateCell.textContent = item.rate === null ? "–" : rateFormat.format(item.rate);
+      item.rateCell.title = !found ? "No rate: no reports in the years Part D covers, or no Part D claims"
+        : item.rate === null ? `Too few Part D claims in ${found.year} for a rate`
+          : `FAERS reports received in ${found.year} per 100,000 Part D claims of ${found.year}`;
+    }
+    showRateColumn(true);
+    applyOrder();
   }
 
   async function load() {
+    const current = ++loads;
     const query = new URLSearchParams({ limit: "500" });
     if (classSelect.value) query.set("class", classSelect.value);
     if (labeledSelect.value) query.set("labeled", labeledSelect.value);
     if (statusSelect.value) query.set("status", statusSelect.value);
-    M.clear(body).append(el("tr", {}, el("td", { colspan: 13, class: "muted", text: "Loading…" })));
+    M.clear(body).append(el("tr", {}, el("td", { colspan: columns(), class: "muted", text: "Loading…" })));
+    items = [];
     try {
       const rows = await M.getJson(`/api/signals?${query}`);
+      if (current !== loads) return;
       for (const r of rows) if (r.drugClass && !knownClasses.has(r.drugClass)) {
         knownClasses.add(r.drugClass);
       }
@@ -63,14 +125,30 @@
       M.clear(classSelect).append(el("option", { value: "", text: "All classes" }),
         ...[...knownClasses].sort().map(c => el("option", { value: c, selected: c === chosen, text: c })));
       M.clear(body);
-      if (rows.length === 0) body.append(el("tr", {}, el("td", { colspan: 13, class: "muted", text: "No signals match these filters." })));
-      else body.append(...rows.map(row));
+      if (rows.length === 0) body.append(el("tr", {}, el("td", { colspan: columns(), class: "muted", text: "No signals match these filters." })));
+      else {
+        items = rows.map(row);
+        body.append(...items.map(item => item.tr));
+      }
       count.textContent = `${rows.length} signal${rows.length === 1 ? "" : "s"}${rows.length === 500 ? " (first 500)" : ""}`;
     } catch (e) {
+      if (current !== loads) return;
       M.clear(body);
       M.showError(e);
+      return;
     }
+    if (items.length > 0) await loadRates(query, current);
   }
+
+  rateSort.addEventListener("click", () => {
+    rateOrder = rateOrder === null ? "descending" : rateOrder === "descending" ? "ascending" : null;
+    applyOrder();
+  });
+  rateReset.addEventListener("click", () => {
+    rateOrder = null;
+    applyOrder();
+    rateSort.focus();
+  });
 
   // classes for the filter come from the loaded rows; one wide request fills the list at the start
   M.getJson("/api/signals?limit=1000").then(rows => {
