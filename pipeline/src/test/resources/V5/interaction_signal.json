@@ -1,0 +1,4 @@
+{"rxcuiA":"100","rxcuiB":"400","term":"HAEMORRHAGE","pairCases":200,"a":30,"b":170,"c":1000,"d":98800,"pairPrr":15.0,"chiSquare":300.0,"prrA":1.5,"prrB":1.8,"interactionRatio":8.3}
+{"rxcuiA":"200","rxcuiB":"400","term":"INR INCREASED","pairCases":100,"a":10,"b":90,"c":500,"d":99400,"pairPrr":20.0,"chiSquare":150.0,"prrA":1.2,"prrB":1.9,"interactionRatio":10.5}
+{"rxcuiA":"100","rxcuiB":"200","term":"NAUSEA","pairCases":50,"a":5,"b":45,"c":3000,"d":96950,"pairPrr":3.3,"chiSquare":8.0,"prrA":3.0,"prrB":1.1,"interactionRatio":1.1}
+{"rxcuiA":"300","rxcuiB":"500","term":"SOMNOLENCE","pairCases":40,"a":4,"b":36,"c":800,"d":99160,"pairPrr":12.0,"chiSquare":40.0,"prrA":2.5,"prrB":2.2,"interactionRatio":4.8}
