@@ -1,0 +1,4 @@
+primaryid$caseid$indi_drug_seq$indi_pt
+1011$101$1$Type 2 diabetes mellitus
+1021$102$1$Type 2 diabetes mellitus
+1051$105$1$Pain

@@ -214,13 +214,13 @@ class CaseDetailStagesSpec extends AnyFlatSpec with should.Matchers with SparkTe
 
   behavior of "the case detail stage files"
 
-  it should "be registered under the four stage names for the quarterly and full cadences" in {
+  it should "be registered under the four stage names for the full cadence only" in {
     Seq("clean.case_drug", "clean.case_reaction", "clean.case_outcome", "clean.case_indication").foreach {
       stageName =>
         val stage = StageRunner.load(stageName)
         withClue(stageName) {
           stage.map(_.name) shouldBe Right(stageName)
-          stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Quarterly, Cadence.Full))
+          stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Full))
         }
     }
   }

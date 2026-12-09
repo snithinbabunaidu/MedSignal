@@ -145,10 +145,10 @@ class DrugIdentitySpec extends AnyFlatSpec with should.Matchers with SparkTestSe
     table should have length 10
   }
 
-  it should "be registered as identity.drug_xref for the quarterly and full cadences" in {
+  it should "be registered as identity.drug_xref for the full cadence only" in {
     val stage = StageRunner.load("identity.drug_xref")
     stage.map(_.name) shouldBe Right("identity.drug_xref")
-    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Quarterly, Cadence.Full))
+    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Full))
   }
 
   behavior of "DrugIdentity"

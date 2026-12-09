@@ -116,10 +116,10 @@ class EventCountsStageSpec extends AnyFlatSpec with should.Matchers with SparkTe
     Delta.read[AdverseEventStat](EventCountsStage.StatsPath).collect().toSet shouldBe before
   }
 
-  it should "be registered as signals.counts for the quarterly and full cadences" in {
+  it should "be registered as signals.counts for the full cadence only" in {
     val stage = StageRunner.load("signals.counts")
     stage.map(_.name) shouldBe Right("signals.counts")
-    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Quarterly, Cadence.Full))
+    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Full))
   }
 
   it should "fail when the input counts a drug twice in a case" in {

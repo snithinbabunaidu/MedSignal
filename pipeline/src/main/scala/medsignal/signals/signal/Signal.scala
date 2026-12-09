@@ -4,7 +4,7 @@ package medsignal.signals.signal
   * (`rxcui`, `term`).
   *
   * `a`, `b`, `c`, `d` are the cells of the 2x2 table over all quarters. The score can be recomputed from the
-  * row: `Score.score(rorLower, seriousShare, growth4q, growthCap)`.
+  * row: `Score.of(a, b, c, d, seriousShare, growth4q, weights)`.
   *
   * @param seriousShare
   *   the share of the `a` cases that have a serious outcome

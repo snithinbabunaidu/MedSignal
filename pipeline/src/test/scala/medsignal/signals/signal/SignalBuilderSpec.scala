@@ -81,7 +81,17 @@ class SignalBuilderSpec
   private val indications =
     (1L to 3L).map(CaseIndication(_, drug, "NAUSEA")) ++ (4L to 5L).map(CaseIndication(_, drug, "HEADACHE"))
 
-  private val defaults = SignalSettings(2.0, 4.0, 3L, 1.0, 5L, 3.0, 3L)
+  private val defaults = SignalSettings(
+    minPrr = 2.0,
+    minChiSquare = 4.0,
+    minCases = 3L,
+    growthCap = 1.0,
+    seriousWeight = 0.0,
+    growthWeight = 0.0,
+    spikeMinCases = 5L,
+    spikeRatio = 3.0,
+    indicationMinCases = 3L
+  )
 
   private def pairs =
     PairTables.build(stat.toDS(), drugQ.toDS(), reacQ.toDS(), totalQ.toDS(), formulary.toDS())
@@ -127,14 +137,19 @@ class SignalBuilderSpec
     built should not be empty
     built.foreach { s =>
       withClue(s.term)(
-        s.score shouldBe Score.score(s.rorLower, s.seriousShare, s.growth4q, defaults.growthCap)
+        s.score shouldBe Score.of(s.a, s.b, s.c, s.d, s.seriousShare, s.growth4q, defaults.weights)
       )
     }
-    // HEADACHE has no serious case and all of its growth is capped: the score is twice the base
+    // by default the score is IC025 alone
     val headache = built.filter(_.term == "HEADACHE").head
+    val ic025 = Disproportionality.ic025(TwoByTwo(headache.a, headache.b, headache.c, headache.d))
+    headache.score shouldBe ic025
+    // HEADACHE has no serious case and all of its growth is capped: at full weight, one doubling above IC025
     headache.seriousShare shouldBe 0.0
     headache.growth4q shouldBe 5.0
-    headache.score shouldBe headache.rorLower * 2.0
+    val weighted =
+      signals(defaults.copy(seriousWeight = 1.0, growthWeight = 1.0)).filter(_.term == "HEADACHE").head
+    weighted.score shouldBe (ic025 + 1.0) +- 1e-12
   }
 
   it should "compute the trend of each signal over the quarters" in {
@@ -262,6 +277,6 @@ class SignalBuilderSpec
     metrics.map(m => (m.rowsIn, m.rowsOut, m.rowsRejected)) shouldBe Array((4L, 2L, 0L))
     val stage = StageRunner.load("signals.signal")
     stage.map(_.name) shouldBe Right("signals.signal")
-    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Quarterly, Cadence.Full))
+    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Full))
   }
 }

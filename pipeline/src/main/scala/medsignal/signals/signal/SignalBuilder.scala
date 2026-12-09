@@ -103,7 +103,7 @@ object SignalBuilder {
         rorUpper = interval._2,
         seriousShare = seriousShare,
         growth4q = growth,
-        score = Score.score(interval._1, seriousShare, growth, settings.growthCap),
+        score = Score.score(Disproportionality.ic025(t), seriousShare, growth, settings.weights),
         firstFlaggedQuarter = Trend.firstFlagged(
           background.quarters,
           pair,
