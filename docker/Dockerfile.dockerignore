@@ -1,0 +1,10 @@
+# Build context of docker/Dockerfile: nothing but what its COPY lines name.
+# In particular data/ (many gigabytes) and every target/ folder stay out.
+*
+!build.sbt
+!project/build.properties
+!project/plugins.sbt
+!pipeline/src/main
+!app/src/main
+!data/reference
+!docker/pipeline
