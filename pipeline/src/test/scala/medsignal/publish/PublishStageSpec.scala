@@ -24,7 +24,9 @@ class PublishStageSpec extends AnyFlatSpec with should.Matchers with PublishFixt
   private def database(name: String): ServingDb =
     ServingDb(s"jdbc:h2:mem:$name;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1", "sa", "")
 
-  private def shipped: Either[String, Seq[Publisher]] = PublisherRegistry.load()
+  /** The nine publishers of this task; later tasks register publishers of their own. */
+  private def shipped: Either[String, Seq[Publisher]] =
+    PublisherRegistry.load().map(_.filter(p => Expected.contains(p.table)))
 
   private def stage(db: ServingDb, beforeCommit: () => Unit = () => ()): PublishStage =
     new PublishStage(() => shipped, () => db, beforeCommit)
