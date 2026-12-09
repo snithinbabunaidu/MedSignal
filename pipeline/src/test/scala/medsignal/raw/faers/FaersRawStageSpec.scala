@@ -217,7 +217,7 @@ class FaersRawStageSpec extends AnyFlatSpec with should.Matchers with SparkTestS
     first.result.rowsOut shouldBe 74L
     val stage = StageRunner.load("raw.faers")
     stage.map(_.name) shouldBe Right("raw.faers")
-    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Quarterly, Cadence.Full))
+    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Full))
     val ctx = testContext(Cadence.Full)
     stage.map(StageRunner.run(_, ctx)) shouldBe Right(first.result)
     val metrics = Delta

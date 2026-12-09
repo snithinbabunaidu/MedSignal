@@ -16,7 +16,7 @@ final class DrugXrefStage extends Stage {
 
   val name: String = DrugIdentity.StageName
 
-  val cadences: Set[Cadence] = Set(Cadence.Quarterly, Cadence.Full)
+  val cadences: Set[Cadence] = Set(Cadence.Full)
 
   def run(ctx: RunContext): StageResult = {
     implicit val spark: SparkSession = ctx.spark

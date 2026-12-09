@@ -10,7 +10,7 @@ final class CaseReactionStage extends Stage {
 
   val name: String = "clean.case_reaction"
 
-  val cadences: Set[Cadence] = Set(Cadence.Quarterly, Cadence.Full)
+  val cadences: Set[Cadence] = Set(Cadence.Full)
 
   def run(ctx: RunContext): StageResult = LargeJoins(ctx.spark)(load(ctx))
 

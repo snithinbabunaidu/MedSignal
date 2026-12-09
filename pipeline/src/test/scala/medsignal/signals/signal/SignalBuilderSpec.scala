@@ -277,6 +277,6 @@ class SignalBuilderSpec
     metrics.map(m => (m.rowsIn, m.rowsOut, m.rowsRejected)) shouldBe Array((4L, 2L, 0L))
     val stage = StageRunner.load("signals.signal")
     stage.map(_.name) shouldBe Right("signals.signal")
-    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Quarterly, Cadence.Full))
+    stage.map(_.cadences) shouldBe Right(Set[Cadence](Cadence.Full))
   }
 }
