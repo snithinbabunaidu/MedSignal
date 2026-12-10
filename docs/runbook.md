@@ -7,7 +7,7 @@ Every command runs from the repository root. Run Spark code through sbt only: sb
 ## 1. Before you start
 
 - **Prerequisites:** JDK 21, an sbt 1.x launcher and Git, on Linux, macOS, or Windows through WSL2 ([setup.md](setup.md#1-prerequisites)). `sbt test` passes.
-- **Data:** everything is under `data/`, set by `medsignal.dataDir` (environment variable `MEDSIGNAL_DATA_DIR`). Only `data/reference/` is in Git: the formulary, the FDA warning list and the checked labels. The rest can be rebuilt. Allow about 15 GB for FAERS alone ([setup.md](setup.md#4-data-directory)).
+- **Data:** everything is under `data/`, set by `medsignal.dataDir` (environment variable `MEDSIGNAL_DATA_DIR`). Only `data/reference/` is in Git: the formulary, the FDA warning list and the checked labels. The rest can be rebuilt. After the first load on the Apple M4 (2026-12-10), `data/` held 31 GB: FAERS 18 GB, DailyMed labels 2.9 GB, trials 376 MB, RxNorm 292 MB, recalls 48 MB, the rest Delta tables and the serving database ([setup.md](setup.md#4-data-directory)). The serving database does not follow `MEDSIGNAL_DATA_DIR`: see [Publishing from another folder](#publishing-from-another-folder).
 - **Configuration:** paths and connections in `pipeline/src/main/resources/application.conf`, thresholds in `pipeline/src/main/resources/conf.d/<task>.conf`. Override with an environment variable or `-D<key>=<value>`, never by editing a committed file ([setup.md](setup.md#5-configuration)).
 - **Secrets:** `MEDSIGNAL_SERVING_PASSWORD` (PostgreSQL only) and `OPENFDA_API_KEY` (optional) come from the environment. Never put them in a file in the repository.
 
@@ -23,11 +23,14 @@ sbt "pipeline/runMain medsignal.run.Main run <daily|weekly|quarterly|full> [--as
 | `--force` | Runs every stage of the plan even when its upstream stages found nothing new |
 | `--as-of 2024Q3` | Passed to every stage as the as-of quarter. No stage reads it yet; it is for the backtest (phase 6) |
 
-The same entry point works under `spark-submit` with the jar built by `sbt pipeline/assembly`:
+The same entry point works under `spark-submit` with the jar built by `sbt pipeline/assembly`. This needs a Spark 4.0 installation on the machine (`spark-submit` on the path); sbt alone does not provide one. The jar leaves Spark and the Scala library out, because the installation supplies them:
 
 ```sh
-spark-submit --class medsignal.run.Main pipeline/target/scala-2.13/<assembly jar> run daily
+sbt pipeline/assembly
+spark-submit --class medsignal.run.Main pipeline/target/scala-2.13/medsignal-pipeline-assembly-0.1.0.jar run daily
 ```
+
+The Docker Compose setup ([section 8](#8-docker-compose)) runs the pipeline this way, inside a Spark image.
 
 A stage runs when one of its upstream stages did work, or when it is marked `always`. A run with nothing new prints `No new data: nothing to do.`
 
@@ -55,7 +58,7 @@ quality.checks               ran      in=46 out=58 rejected=0 40.1s
 total: in=182964 out=49010 rejected=10
 ```
 
-The 10 rejects are infliximab label versions ([data issues](data-issues.md), row 17). That run was on `main`; with C4 merged, `changes.events` runs before `quality.checks`, making 10 stages.
+The 10 rejects are infliximab label versions ([data issues](data-issues.md), row 17). That run was on `main` before the change feed (C4) and publish (A1) were merged. The daily plan now has 11 stages: `changes.events` runs before `quality.checks`, and `publish.serving` runs last ([section 3](#3-daily-run-labels)).
 
 ### Confirming a run
 
@@ -82,7 +85,7 @@ The 10 rejects are infliximab label versions ([data issues](data-issues.md), row
    sbt "pipeline/runMain medsignal.run.Main run full"
    ```
 
-`run full` runs 26 stages. RxNorm, recalls and trials are fetched by their own stages (`raw.rxnorm`, `raw.recalls`, `raw.trials`). Medicare Part D files are placed by hand in `data/raw/partd`, because their link changes with each release; without them `raw.partd` loads nothing.
+`run full` runs 34 stages (`run full --dry-run` on 2026-12-10), the last of them `publish.serving`. RxNorm, recalls and trials are fetched by their own stages (`raw.rxnorm`, `raw.recalls`, `raw.trials`). Medicare Part D files are placed by hand in `data/raw/partd`, because their link changes with each release; without them `raw.partd` loads nothing.
 
 **Duration.** A full run has not been timed end to end. The slowest stages, timed one at a time on an Apple M4 with 16 GB, are `raw.faers` 663 s, `raw.trials` 136 s and `raw.rxnorm` 116 s.
 
@@ -110,6 +113,7 @@ sbt "pipeline/runMain medsignal.run.Main run daily"
 8. `results.label`
 9. `changes.events`
 10. `quality.checks`
+11. `publish.serving`
 
 **A good run:** 70 to 80 s on the full data (70 s on 2026-12-07, section 1; 79 s in [C3](results/C3.md)). When there is no new label version, `raw.labels` and `labeltext.extract` load nothing (`in=0 out=0`).
 
@@ -137,6 +141,7 @@ sbt "pipeline/runMain medsignal.run.Main run weekly"
 7. `results.recall`
 8. `changes.events`
 9. `quality.checks`
+10. `publish.serving`
 
 `raw.recalls` fetches recalls reported since the last run. `incremental.recalls` re-fetches every recall still open, by number, so a recall that closes without a new report date is seen too.
 
@@ -159,30 +164,24 @@ sbt "pipeline/runMain medsignal.run.Main run quarterly"
 
 To fetch one quarter only, add `--only 2026Q3` to the downloader.
 
-**Stages:**
-1. `raw.faers`
-2. `clean.case`
-3. `clean.case_outcome`
-4. `clean.case_reaction`
-5. `raw.formulary`
-6. `raw.fda_warning`
-7. `raw.rxnorm`
-8. `identity.drug_xref`
-9. `clean.case_drug`
-10. `clean.case_indication`
-11. `results.drug`
-12. `signals.counts`
-13. `signals.signal`
-14. `labeltext.status`
-15. `changes.events`
-16. `quality.checks`
+**Stages** (`run quarterly --dry-run`, 2026-12-10):
+1. `raw.formulary`
+2. `raw.fda_warning`
+3. `raw.rxnorm`
+4. `incremental.faers`
+5. `advanced.exposure`
+6. `labeltext.status`
+7. `changes.events`
+8. `results.drug`
+9. `quality.checks`
+10. `publish.serving`
 
-`raw.faers` loads only the quarters the run manifest does not have, and RxNorm is refreshed here (there is no monthly run). Counts and signals are rebuilt in full. Labels are not read again: `labeltext.status` joins the stored labeled reactions to the new signals.
+`incremental.faers` loads, oldest first, each downloaded quarter that the run manifest does not have: it merges the quarter's cases into the clean tables, applies its deleted-case list, and updates counts and signals ([C2](results/C2.md)). The FAERS stages of the full plan (`raw.faers`, `clean.case` and the others) run on the full cadence only. RxNorm is refreshed here (there is no monthly run). Labels are not read again: `labeltext.status` joins the stored labeled reactions to the new signals.
 
-**A good run:** not timed end to end. `raw.faers` alone took 663 s to load all 49 quarters the first time.
+**A good run:** about 3.7 minutes for one quarter, derived from a run that loaded two quarters ([C2](results/C2.md)); the orchestrated `run quarterly` was not timed end to end.
 
 **Confirm:**
-- `raw.faers` in `run_metrics` shows the new quarter as its newest source date.
+- `data/ops/run_manifest` lists the new quarter; `incremental.faers` records it only after its last write.
 - New signals appear on the Today page as `new_signal`.
 
 ## 6. Full rebuild
@@ -199,7 +198,32 @@ Under `full`, every stage reloads its whole source. FAERS and label files alread
 
 **Publish** copies the formulary's result tables into the serving database in one transaction, so the app never sees half a run. It is the last stage of every cadence, after `quality.checks`.
 
-**Not built yet:** publish is task A1. Until it is merged, no run fills the serving database, and the app answers 503 ("The serving database is not published yet").
+Until the first publish, the app answers 503 and every page shows "The serving database is not published yet". To publish the current result tables without a run:
+
+```sh
+sbt "pipeline/runMain medsignal.common.StageRunner publish.serving --cadence full"
+```
+
+On the real data it served 2,523,130 rows ([A1](results/A1.md)). The publish needs `results/Drug`, `results/Signal` and `results/AdverseEventStat`; it stops before touching the database when they are missing, or when a drug has signals but no formulary row.
+
+### Publishing from another folder
+
+The serving database is an H2 file. Its default URL, `jdbc:h2:file:./data/serving/medsignal`, is relative to where sbt runs (the root of the checkout sbt was started in), and `MEDSIGNAL_DATA_DIR` does not move it. So a run with its data in another folder, or started from another checkout or worktree, publishes into that checkout's own `data/serving/`, and the app keeps serving the old file.
+
+Set `MEDSIGNAL_SERVING_URL` as well as `MEDSIGNAL_DATA_DIR`, to one absolute path, for both the pipeline and the app. **The pipeline does not read `MEDSIGNAL_SERVING_URL` itself**: only the app and the Docker pipeline script do. Pass it to the pipeline as the system property `medsignal.serving.url`, through `JAVA_TOOL_OPTIONS`, because `run / fork := true` means `sbt -D...` does not reach the run:
+
+```sh
+export MEDSIGNAL_DATA_DIR=/big/disk/medsignal
+export MEDSIGNAL_SERVING_URL="jdbc:h2:file:$MEDSIGNAL_DATA_DIR/serving/medsignal;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE"
+
+# the pipeline: the property, through the forked JVM's environment
+JAVA_TOOL_OPTIONS="-Dmedsignal.serving.url=$MEDSIGNAL_SERVING_URL" sbt "pipeline/runMain medsignal.run.Main run daily"
+
+# the app: reads the environment variable
+sbt app/run
+```
+
+Every JVM prints `Picked up JAVA_TOOL_OPTIONS: ...` when the setting is in effect.
 
 **Start the app:**
 
@@ -216,6 +240,8 @@ Then open `http://localhost:8080`. The five pages are:
 
 `/selftest.html` checks the pages' own functions.
 
+**Stop the app** with Ctrl+C in the terminal of `sbt app/run`. If port 8080 is still taken afterwards (sbt runs the app in a separate, forked process, and a killed sbt can leave it running), find and stop that process: `lsof -i :8080`, then `kill <pid>`.
+
 | Setting | Environment variable | Default |
 |---|---|---|
 | `medsignal.serving.url` | `MEDSIGNAL_SERVING_URL` | `jdbc:h2:file:./data/serving/medsignal;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE` |
@@ -227,11 +253,17 @@ While it runs, the app holds one connection to an H2 file database open. `AUTO_S
 
 ## 8. Docker Compose
 
-**Not built yet:** Docker Compose is task A6. When it is merged, this section will cover:
-- `docker compose up --build`;
-- the three services;
-- `docker compose down -v` to reset;
-- where the sample data comes from.
+Only Docker is needed on the machine. From the repository root:
+
+```sh
+MEDSIGNAL_DATA_DIR=<data folder> docker compose up --build
+```
+
+This starts three containers: `db` (PostgreSQL, the serving database), `pipeline` (runs once under `spark-submit`: loads the formulary, then publishes) and `app` (port 8080, started only after `pipeline` has finished without error). Stop with Ctrl+C or `docker compose down`; `docker compose down -v` also deletes the serving database, triage decisions included.
+
+**There is no sample data set.** The data folder must already hold the result tables (`results/Drug`, `results/Signal`, `results/AdverseEventStat`) from a run on the host. With an empty folder the pipeline loads the formulary, stops at the publish, and the app does not start ([A6](results/A6.md)).
+
+Every setting, other pipeline runs in the container and how to look inside the database: [docker/README.md](../docker/README.md).
 
 ## 9. When a quality check fails
 

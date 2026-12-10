@@ -16,7 +16,13 @@ Every flag links to the report counts and the exact label passage behind it. Rep
 
 ## Quick start with Docker
 
-**Not available yet.** The Docker Compose setup is task A6, which is not built. Until it is, use the quick start from source below.
+Only Docker is needed. It starts the serving database (PostgreSQL), one pipeline run that publishes into it, and the app on `http://localhost:8080`:
+
+```sh
+MEDSIGNAL_DATA_DIR=<data folder> docker compose up --build
+```
+
+**It needs a data folder that already holds the result tables** from a run from source (below). There is no sample data set in the repository, so on a new machine with no data the pipeline stops at the publish and the app does not start. Settings and other runs: [docker/README.md](docker/README.md).
 
 ## Quick start from source
 
@@ -28,7 +34,9 @@ cd MedSignal
 sbt test
 ```
 
-Load the data and build every table (the first load downloads about 2 GB of FAERS files; see [the runbook](docs/runbook.md#2-first-load)):
+`sbt test` ends with one `All tests passed.` per module; `app` reports one test canceled, the latency test, which runs only against a running app.
+
+Load the data and build every table. There is no small or sample run: the first load fetches every source. FAERS alone is about 2 GB zipped; after the first load `data/` held 31 GB on disk (FAERS 18 GB, DailyMed labels 2.9 GB, trials, RxNorm and recalls under 1 GB together). See [the runbook](docs/runbook.md#2-first-load):
 
 ```sh
 sbt "pipeline/runMain medsignal.download.faers.FaersDownloader"
@@ -42,7 +50,7 @@ Start the app and open `http://localhost:8080`:
 sbt app/run
 ```
 
-The app reads the serving database that the publish stage (A1) fills. Until A1 is merged nothing publishes it, so every page shows "The serving database is not published yet".
+The app reads the serving database that the last stage of every run, `publish.serving`, fills. Before the first run has published, every page shows "The serving database is not published yet". Stop the app with Ctrl+C. If the data is not in `data/` of this checkout, read [Publishing from another folder](docs/runbook.md#publishing-from-another-folder) first.
 
 ## How it works
 
@@ -73,11 +81,12 @@ Every command, what it prints, how long it takes and what to do when it fails: [
 
 ## Results
 
-The acceptance report (task D2) is not written yet; it will be `docs/acceptance-report.md`. Measured so far:
+Every acceptance criterion, its number and whether it is met: [docs/acceptance-report.md](docs/acceptance-report.md) (a draft until both engineers have checked each other's rows). Among them:
 
 - 99.61% of formulary drug mentions in FAERS resolve to an ingredient ([S2](docs/results/S2.md)).
 - A daily run takes 79 s and a weekly run 130 s on the full data ([C3](docs/results/C3.md)).
-- 100% of 4,800 measured page requests finish under one second ([A5](docs/results/A5.md)).
+- 100% of 4,800 measured page requests finish under one second on the real published database ([A5](docs/results/A5.md)).
+- The top 50 drug pairs of the interaction ranking are not confirmed by labels more often than random pairs (0 of 50): criterion 12 is not met ([V5](docs/results/V5.md)).
 
 ## Limits
 
