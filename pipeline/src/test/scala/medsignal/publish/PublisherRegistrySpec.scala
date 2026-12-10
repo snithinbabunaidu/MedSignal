@@ -8,19 +8,19 @@ class PublisherRegistrySpec extends AnyFlatSpec with should.Matchers {
   behavior of "PublisherRegistry"
 
   it should "find the nine publishers this task ships, ordered by table" in {
-    PublisherRegistry.load().map(_.map(_.table)) shouldBe Right(
-      Seq(
-        "adverse_event_stat",
-        "change_event",
-        "check_result",
-        "drug",
-        "extraction_score",
-        "labeled_reaction",
-        "recall",
-        "run_metrics",
-        "signal"
-      )
+    val shipped = Seq(
+      "adverse_event_stat",
+      "change_event",
+      "check_result",
+      "drug",
+      "extraction_score",
+      "labeled_reaction",
+      "recall",
+      "run_metrics",
+      "signal"
     )
+    // later tasks register publishers of their own; they are not this task's
+    PublisherRegistry.load().map(_.map(_.table).filter(shipped.contains)) shouldBe Right(shipped)
   }
 
   it should "find a publisher in a sub-folder" in {
