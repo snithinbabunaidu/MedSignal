@@ -20,6 +20,8 @@ object Routes:
     DrugsRoutes,
     RecallsRoutes,
     HealthRoutes,
+    exposure.ExposureRoutes,
+    trials.TrialsRoutes,
     TriageRoutes
     // later tasks add one line each here
   )

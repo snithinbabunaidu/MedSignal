@@ -1,0 +1,6 @@
+{"setId":"set-a","version":1,"rxcui":"100","effectiveDate":"2020-01-01","isBrand":false,"isSingleIngredient":true,"isReference":true}
+{"setId":"set-a","version":2,"rxcui":"100","effectiveDate":"2023-01-01","isBrand":false,"isSingleIngredient":true,"isReference":true}
+{"setId":"set-b","version":1,"rxcui":"200","effectiveDate":"2022-01-01","isBrand":false,"isSingleIngredient":true,"isReference":true}
+{"setId":"set-c","version":1,"rxcui":"300","effectiveDate":"2022-01-01","isBrand":false,"isSingleIngredient":true,"isReference":true}
+{"setId":"set-w","version":1,"rxcui":"400","effectiveDate":"2022-01-01","isBrand":false,"isSingleIngredient":true,"isReference":true}
+{"setId":"set-w-brand","version":1,"rxcui":"400","effectiveDate":"2024-01-01","isBrand":true,"isSingleIngredient":true,"isReference":false}

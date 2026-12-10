@@ -33,10 +33,12 @@
     <th scope="col">Drug</th><th scope="col">Class</th><th scope="col">Reaction</th>
     <th scope="col" class="num">Cases</th><th scope="col" class="num">PRR</th><th scope="col" class="num">ROR low</th>
     <th scope="col" class="num">Serious</th><th scope="col" class="num">Growth</th><th scope="col" class="num">Score</th>
+    <th scope="col" class="num" id="rate-head" hidden><button type="button" class="sort" id="rate-sort">Reports per 100,000 Part D claims</button></th>
     <th scope="col">Label</th><th scope="col">Triage</th><th scope="col">Flags</th><th scope="col">Decide</th>
   </tr></thead>
   <tbody><tr><td colspan="13" class="muted">Loading…</td></tr></tbody>
 </table></div>
+<p class="muted small" id="rate-note" hidden>Reports per 100,000 Part D claims is a rough scale, not a risk: Part D covers Medicare patients only, FAERS has no count of patients exposed, and drugs given in hospital or bought without a prescription have too few claims for the rate to mean anything. Select the heading to sort by it, highest first, then lowest first, then back to the order by score. <button type="button" id="rate-reset" hidden>Back to the order by score</button></p>
 </main>
 <script src="js/common.js"></script>
 <script src="js/highlight.js"></script>

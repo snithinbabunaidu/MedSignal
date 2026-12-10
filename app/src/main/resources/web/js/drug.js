@@ -57,12 +57,36 @@
     barChart(document.getElementById("chart"), rows);
   }
 
+  // trial evidence for the selected reaction (V7); the endpoint answers 404 before it is published, and the panel stays hidden
+  async function trials_(s) {
+    const panel = document.getElementById("trials");
+    const box = M.clear(document.getElementById("trials-body"));
+    panel.hidden = true;
+    let rows;
+    try {
+      rows = await M.getJson(`/api/drugs/${encodeURIComponent(rxcui)}/trials?${new URLSearchParams({ term: s.term })}`);
+    } catch (e) { return; /* not available */ }
+    if (selected !== s || !Array.isArray(rows)) return;
+    if (rows.length === 0) {
+      box.append(el("p", { class: "empty", text: "Not reported under this exact term in the posted trial results we have. Trial terms are matched exactly, so a differently worded term is missed." }));
+    } else {
+      box.append(el("ul", { class: "plain" }, rows.map(t => el("li", {}, [
+        `${t.affected} of ${t.atRisk} participants affected in ${t.trials} ${t.trials === 1 ? "trial" : "trials"}`,
+        t.seriousTrials > 0 ? ` (serious in ${t.seriousTrials})` : "",
+        " · example ",
+        el("a", { href: t.trialUrl, target: "_blank", rel: "noopener", text: t.exampleNctId }),
+      ]))));
+    }
+    panel.hidden = false;
+  }
+
   function select(s) {
     selected = s;
     for (const b of list.querySelectorAll("button.item")) b.setAttribute("aria-selected", String(b.dataset.term === s.term));
     components_(s);
     evidence_(s);
     chart_(s);
+    trials_(s);
     triageStatus.textContent = "";
     history.replaceState(null, "", `drug.html?${new URLSearchParams({ rxcui, term: s.term })}`);
   }
@@ -101,16 +125,4 @@
   const first = detail.signals.find(s => s.term === wantedTerm) || detail.signals[0];
   if (first) select(first);
 
-  // trial evidence arrives with V7; until then the endpoint answers 404 and the panel stays hidden
-  try {
-    const trials = await M.getJson(`/api/drugs/${encodeURIComponent(rxcui)}/trials`);
-    if (Array.isArray(trials) && trials.length > 0) {
-      const box = document.getElementById("trials-body");
-      box.append(el("ul", { class: "plain" }, trials.map(t => el("li", {}, [
-        el("a", { href: `https://clinicaltrials.gov/study/${encodeURIComponent(t.nctId)}`, target: "_blank", rel: "noopener", text: t.nctId }),
-        ` · ${t.term ?? ""} · ${t.numAffected ?? "?"} of ${t.numAtRisk ?? "?"} affected`,
-      ]))));
-      document.getElementById("trials").hidden = false;
-    }
-  } catch (e) { /* not available */ }
 })();

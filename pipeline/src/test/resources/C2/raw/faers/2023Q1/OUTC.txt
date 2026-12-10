@@ -1,0 +1,5 @@
+primaryid$caseid$outc_cod
+1011$101$HO
+1021$102$DE
+1021$102$HO
+1041$104$OT

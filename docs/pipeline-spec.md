@@ -58,7 +58,7 @@ ROR = (a * d) / (b * c),  95% interval = exp(ln(ROR) ± 1.96 * sqrt(1/a + 1/b + 
 
 Three aggregations and one join give every 2x2 table; there is no cross join. Background counts use all of FAERS. Only formulary drugs are kept after the join, with the formulary broadcast.
 
-Screen: PRR ≥ 2, chi-square ≥ 4, a ≥ 3. Score: lower bound of the odds ratio interval, raised by the share of serious outcomes and by growth over the last four quarters. Each component is stored so the app can show why a signal ranks where it does.
+Screen: PRR ≥ 2, chi-square ≥ 4, a ≥ 3. Score: the lower bound of the information component (IC025), a shrinkage measure that G4 chose over the lower bound of the odds ratio because it puts more known FDA warnings at the top. The share of serious outcomes and the growth over the last four quarters are stored with each signal and can be added to the score by weight; both weights are 0 by default. Each component is stored so the app can show why a signal ranks where it does.
 
 Flags: `indicationFlag` when the reaction is also a recorded reason for taking the drug; `spikeFlag` on a sharp quarter-over-quarter jump.
 

@@ -15,7 +15,7 @@ final class CaseStage extends Stage {
 
   val name: String = CaseStage.Name
 
-  val cadences: Set[Cadence] = Set(Cadence.Quarterly, Cadence.Full)
+  val cadences: Set[Cadence] = Set(Cadence.Full)
 
   def run(ctx: RunContext): StageResult = {
     implicit val spark: SparkSession = ctx.spark

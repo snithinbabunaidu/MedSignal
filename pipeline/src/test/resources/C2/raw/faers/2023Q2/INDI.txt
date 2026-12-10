@@ -1,0 +1,2 @@
+primaryid$caseid$indi_drug_seq$indi_pt
+2081$208$2$Type 2 diabetes mellitus
