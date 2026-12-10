@@ -112,6 +112,9 @@ object DailyMedDownloader:
         foldEither(todo, begun)(label(http, folder, options, row)).map { end =>
           val versions = end.summary.versionsListed - state.summary.versionsListed
           val downloaded = end.summary.downloaded - state.summary.downloaded
+          // the choice can be read before anything is downloaded
+          if options.listOnly then
+            todo.foreach(r => log(s"  ${r.setId} v${r.currentVersion} ${r.publishedDate} ${r.title}"))
           log(
             s"${row.ingredient}: labels found $found, new set ids ${todo.size}, " +
               s"versions $versions, downloaded $downloaded"
@@ -119,23 +122,36 @@ object DailyMedDownloader:
           end
         }
 
-  /** The number of labels found, and the ones to download. */
+  /** The number of labels found, and the ones to download. The labels are looked up by the RxNorm id; the
+    * name is used only when the id finds none, because a name search misses labels (valproate by name gives
+    * the injections and no Depakote).
+    */
   private def chooseLabels(
       http: Http,
       row: FormularyRow,
       options: Options
   ): Either[String, (Int, Seq[SplRef])] =
+    val byId: Int => String = DailyMedApi.rxcuiListUrl(row.rxcui, _)
+    val byName: Int => String = DailyMedApi.listUrl(row.ingredient, _)
     for
-      refs <- allPages(http, DailyMedApi.listUrl(row.ingredient, _))
+      found <- allPages(http, byId)
+      refs <- if found.nonEmpty then Right(found) else allPages(http, byName)
+      search = if found.nonEmpty then byId else byName
       brands <-
         if options.perIngredient <= 0 || refs.size <= options.perIngredient then Right(Seq.empty[SplRef])
         else
           foldEither(DailyMedApi.brandCategories, Seq.empty[SplRef])((done, category) =>
-            allPages(http, DailyMedApi.brandListUrl(row.ingredient, category, _)).map(done ++ _)
+            allPages(http, page => DailyMedApi.brandListUrl(search(page), category)).map(done ++ _)
           )
     yield (
       refs.size,
-      LabelChoice.choose(row.ingredient, brands.map(_.setId).toSet, refs, options.perIngredient)
+      LabelChoice.choose(
+        row.ingredient,
+        brands.map(_.setId).toSet,
+        refs,
+        options.perIngredient,
+        sameIngredient = found.nonEmpty
+      )
     )
 
   private def allPages(http: Http, url: Int => String): Either[String, Seq[SplRef]] =

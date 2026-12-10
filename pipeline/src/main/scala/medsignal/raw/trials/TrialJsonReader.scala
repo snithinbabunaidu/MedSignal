@@ -186,10 +186,27 @@ object TrialJsonReader {
     of(s.serious, serious = true) ++ of(s.other, serious = false)
   }
 
-  /** The ingredients named in an arm title, smallest rxcui first. */
-  private def matching(title: String, candidates: Seq[(String, String)]): Seq[String] = {
+  /** The ingredients an arm title names as whole words, longest name first, then smallest rxcui. A name
+    * inside a longer word does not count: an escitalopram arm is not a citalopram arm, nor esomeprazole
+    * omeprazole, nor levofloxacin ofloxacin.
+    */
+  private[trials] def matching(title: String, candidates: Seq[(String, String)]): Seq[String] = {
     val lower = title.toLowerCase
-    candidates.collect { case (rxcui, name) if lower.contains(name) => rxcui }.sortBy(rxcuiOrder)
+    candidates
+      .filter { case (_, name) => namesWhole(lower, name) }
+      .sortBy { case (rxcui, name) => (-name.length, rxcuiOrder(rxcui)) }
+      .map(_._1)
+  }
+
+  /** True when `name` stands in `text` with no letter directly before or after it. A digit may follow, as in
+    * "citalopram20mg".
+    */
+  private[trials] def namesWhole(text: String, name: String): Boolean = {
+    def edge(i: Int): Boolean = i < 0 || i >= text.length || !Character.isLetter(text.charAt(i))
+    name.nonEmpty && Iterator
+      .iterate(text.indexOf(name))(i => text.indexOf(name, i + 1))
+      .takeWhile(_ >= 0)
+      .exists(i => edge(i - 1) && edge(i + name.length))
   }
 
   /** Orders identifiers as numbers. */
