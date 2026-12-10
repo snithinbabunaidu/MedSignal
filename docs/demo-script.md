@@ -1,12 +1,13 @@
 # Demo script
 
-> **Draft, not rehearsed.** Nithin's blocks (0 to 1, 10 to 13, 15 to 19), his answers and the Docker fallback were written on 2026-12-10 from the results notes on `main`, where publish (A1), Docker Compose (A6), the optimization log (C6) and the backtest (V2) now are; every number in them is in `docs/acceptance-report.md` or the results note named beside it. Zenish's blocks were written before those four existed: their numbers come from the stand-in serving database used for A3 and A5, so check each one against `docs/acceptance-report.md`. Commands are copied from `docs/runbook.md`.
+> **Draft, not rehearsed.** Nithin's blocks (0 to 1, 10 to 13, 15 to 19), his answers and the Docker fallback were written on 2026-12-10 from the results notes on `main`, where publish (A1), Docker Compose (A6), the optimization log (C6) and the backtest (V2) now are; every number in them is in `docs/acceptance-report.md` or the results note named beside it. Zenish's blocks were checked on 2026-12-10 against the published serving database on Zenish's machine (run `20261209-201900-0a5d45`). The rehearsal is with both presenters, on the Docker Compose stack ([A6](results/A6.md)). Commands are copied from `docs/runbook.md`.
 
 Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization, backtest), **Z** = Zenish (labels, extraction, recalls, change feed, app).
 
 **Example drug:** empagliflozin, `rxcui` 1545653, an SGLT2 inhibitor. The FDA warned about ketoacidosis for the class in 2015.
-- **Labeled signal:** DIABETIC KETOACIDOSIS, passage from section "5.1 Diabetic Ketoacidosis in Patients with Type 1 Diabetes Mellitus and Other Ketoacidosis".
-- **Unlabeled signal:** EUGLYCAEMIC DIABETIC KETOACIDOSIS. It ranks first for the drug. It is unlabeled because the dictionary does not yet map the euglycaemic term to the label's wording (synonym file L2). Say this aloud; it is a real limit of the rule-based reader.
+- **Labeled signal:** DIABETIC KETOACIDOSIS, 4,245 reports, passage from section "5.1 Diabetic Ketoacidosis in Patients with Type 1 Diabetes Mellitus and Other Ketoacidosis".
+- **Unlabeled signal:** EUGLYCAEMIC DIABETIC KETOACIDOSIS, 2,205 reports, score 841. It is unlabeled because the dictionary does not yet map the euglycaemic term to the label's wording (synonym file L2). Say this aloud; it is a real limit of the rule-based reader.
+- **The drill-down opens on the drug's top-scored reaction**, unless the address names a `term`. For empagliflozin that is FILARIASIS LYMPHATIC (9 reports, score 1,449, unlabeled), which is not the story. Open the drill-down from the Signals page row (its link carries the term), or with `drug.html?rxcui=1545653&term=EUGLYCAEMIC+DIABETIC+KETOACIDOSIS`, or click EUGLYCAEMIC DIABETIC KETOACIDOSIS in the drug's reaction list. Do not open empagliflozin from the Recalls page: that link has no term.
 
 ## Setup before the demo
 
@@ -14,20 +15,20 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
    - `git clone https://github.com/snithinbabunaidu/MedSignal && cd MedSignal`
    - `. ~/tools/medsignal-env.sh` (JDK 21, sbt)
    - `sbt test` once, so the build is compiled and warm.
-2. **Data state:** the full data under `data/`; the last `run daily` and `run weekly` succeeded and were published (**needs A1**). The demo machine must be the one that holds the label, recall and change tables. Nithin's laptop has none of them: there the Today and Recalls pages and the default Signals view are empty ([A6](results/A6.md)).
+2. **Data state:** the full data under `data/`; the last `run daily` and `run weekly` succeeded and were published (`publish.serving` is the last stage of each). The demo machine must be the one that holds the label, recall and change tables. Nithin's laptop has none of them: there the Today and Recalls pages and the default Signals view are empty ([A6](results/A6.md)). If the data folder is not `data/` of the demo checkout, set the serving URL too ([runbook, Publishing from another folder](runbook.md#publishing-from-another-folder)).
 3. **Prepared label version:** hold back one new label version of a formulary drug, so that `scripts/run-labels.sh` fetches exactly that one live. Write its `setId`, version and drug here at rehearsal.
 4. **Prepared failing check:** the setting `medsignal.quality.rejects.maxShare=-1`, passed as `JAVA_TOOL_OPTIONS`. `run / fork := true` means a plain `sbt -D...` does not reach the run. It makes the `rejects` check fail for every stage that read rows and has no limit of its own, whatever the data. The run publishes nothing; it does append its rows to `data/ops/run_metrics` and `data/ops/check_result`. Keep a second terminal in the repository folder with the command of block 15 to 16 typed and not yet run.
 5. **App:** `sbt app/run` in its own terminal, started before the audience arrives.
 6. **Browser tabs, in order:**
    - `http://localhost:8080/`
    - `http://localhost:8080/signals.html`
-   - `http://localhost:8080/drug.html?rxcui=1545653&term=EUGLYCAEMIC%20DIABETIC%20KETOACIDOSIS`
-   - `http://localhost:8080/drug.html?rxcui=1545653&term=DIABETIC%20KETOACIDOSIS`
+   - `http://localhost:8080/drug.html?rxcui=1545653&term=EUGLYCAEMIC+DIABETIC+KETOACIDOSIS`
+   - `http://localhost:8080/drug.html?rxcui=1545653&term=DIABETIC+KETOACIDOSIS`
    - `http://localhost:8080/recalls.html`
    - `http://localhost:8080/health.html`
    - on GitHub, in this order: `docs/architecture-note.md`, `data/reference/drug_overrides.csv`, `docs/results/S2.md`, `docs/optimization-log.md`, `docs/results/V2.md`
 7. **Terminal:** font size 20 or larger, in the repository folder, with the history cleared.
-8. **Reset after a rehearsal:** for triage, note the signal dismissed in block 5 and set it back to open. For the label version, remove it again, so the next run fetches it again. Write down the exact command at rehearsal.
+8. **Reset after a rehearsal:** for triage, note the signal dismissed in block 5 and set it back to open. The published database already holds one triage decision (2026-12-10); check it before the demo so the audience does not see a stray one. For the label version, remove it again, so the next run fetches it again. Write down the exact command at rehearsal.
 
 ## Outline
 
@@ -61,34 +62,36 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 ### 1 to 3 · What changed since yesterday (Z)
 
 - **Click:** Today (`/`). Read the change list, then the freshness per source.
-- **Say:** "These are the change events since yesterday's run: new recalls, new label versions and signals that crossed the threshold. FAERS is published quarterly, so 'since yesterday' is mostly recalls and labels; the page says so. Freshness shows the newest data of each source and when it was last loaded; the limits per source are enforced by the freshness check."
-- **The audience sees:** change events with their dates, and freshness per source.
+- **Say:** "These are the change events since the last run. Here they are new label versions, and signals that became labeled because a new label version now names the reaction. A new recall or a newly opened signal shows up here the same way. FAERS is published quarterly, so 'since yesterday' is mostly labels and recalls; the page says so. Freshness shows the newest data of each source and when it was last loaded; the limits per source are enforced by the freshness check."
+- **The audience sees:** change events with their dates, and freshness per source. In the published database of 2026-12-09: 6 `label_updated` and 36 `signal_labeled` events for that day (7 and 44 on 2026-12-07), and no recall event. Re-read at rehearsal and say what is on the page.
 
 ### 3 to 6 · Reported but not on the label (Z)
 
 - **Click:**
   - Signals, then set the labeled filter to unlabeled. Find empagliflozin, EUGLYCAEMIC DIABETIC KETOACIDOSIS.
-  - Open it (tab 3).
-  - Then open DIABETIC KETOACIDOSIS for the same drug (tab 4).
+  - Open it from that row, so the drill-down opens on that reaction (tab 3 is the same page). If the page shows FILARIASIS LYMPHATIC instead, it was opened without the term: click EUGLYCAEMIC DIABETIC KETOACIDOSIS in the reaction list.
+  - Then click DIABETIC KETOACIDOSIS in the same list (tab 4 is the same page).
 - **Say:**
   - "Every signal is ranked by a score, with all its parts shown: the 2 by 2 counts, PRR, chi-square and the lower bound of the odds ratio.
   - This one is unlabeled. The drill-down lists the sections we searched, so she can check that we looked.
   - The same drug's DIABETIC KETOACIDOSIS is labeled. Here is the passage from section 5.1, highlighted.
   - The euglycaemic form is a real gap of our reader: the word 'euglycaemic' is not yet mapped to the label's wording. The hand-written synonym list closes it.
   - **Reports are not proof of cause.** A signal tells her what to read next, not what the drug does."
-- **The audience sees:** counts by quarter, the score parts, the list of sections searched, then a highlighted passage.
+- **The audience sees:** counts by quarter, the score parts (2,205 reports for the euglycaemic term), the list of sections searched, then a highlighted passage (4,245 reports for DIABETIC KETOACIDOSIS). The trial evidence panel (V7) shows DIABETIC KETOACIDOSIS in 60 of 19,237 trial participants in 13 trials ([V7](results/V7.md)). The serving database on Zenish's machine (2026-12-09) has no `trial_evidence` table yet, so check at rehearsal that the demo database has it; without it the panel says the term is not reported.
 
 ### 6 to 8 · Active recalls (Z)
 
-- **Click:** Recalls, filter to ongoing, open a Class I recall, then follow its link to the FDA source.
-- **Say:** "Recalls come from openFDA's enforcement reports and are refreshed weekly. Each one is matched to the formulary drug by name and RxNorm. Class I is the most serious. The link goes to the FDA record, so she never has to trust our copy."
+- **Click:** Recalls (it lists open recalls only). Pick a row with the red Class I badge, then follow its link to the FDA source.
+- **Say:** "Recalls come from openFDA's enforcement reports and are refreshed weekly. Each one is matched to the formulary drug by name and RxNorm. Class I is the most serious; 19 are ongoing for formulary drugs. The link goes to the FDA record, so she never has to trust our copy. The checkbox shows recalls we could not match to a formulary drug, so nothing is hidden."
+- Numbers from the published database of 2026-12-09: on the formulary, 19 Class I, 542 Class II and 47 Class III recalls are ongoing. Re-read at rehearsal.
 - **The audience sees:** a recall with its drug name, class, status and source link.
 
 ### 8 to 10 · Triage (Z)
 
-- **Click:** on the drill-down of one signal, type a note, then press Dismiss.
+- **Click:** on the drill-down of one signal (not one of the two empagliflozin examples), type a note, then press Dismiss. The other two buttons are Review and Escalate.
 - Reload the page; then find the same signal on the Signals page.
 - **Say:** "Triage is hers. A dismissed signal stays dismissed after reload, and after the next pipeline run, because decisions are appended to their own table and never overwritten by a run."
+- Decisions are appended to `triage_event` in the serving database; the next run's `triage.merge` and `triage.status` carry them into the signals, and a rebuild keeps them ([A4](results/A4.md)). At rehearsal, run once after a dismissal and check it is still dismissed.
 - **The audience sees:** the status change, kept after reload, with her note.
 
 ### 10 to 11 · Layers (N)
@@ -129,7 +132,8 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 - **Say:**
   - "The label download fetched one new version, the one we held back.
   - The daily run extracts only that version. Look at `labeltext.extract`: one version in.
-  - `changes.events` wrote one new `label_updated` event, and it is on the Today page now."
+  - `changes.events` wrote one new `label_updated` event, `quality.checks` passed, and `publish.serving` put it on the Today page. Reload it."
+- The daily plan has 11 stages, the last `publish.serving`. The run took 70 to 80 s with no new label (runbook section 3); allow longer for sbt's start in front of an audience.
 - **Then run** `sbt "pipeline/runMain medsignal.run.Main run daily"` again. It ends with: `No new data: nothing to do.`
 - **The audience sees:** the stage lines with small `in=` counts; one new event on Today; a second run that does nothing.
 
@@ -179,7 +183,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 
 - **Show:** the Summary of `docs/acceptance-report.md`.
 - **Say:**
-  - "Here are the criteria we met and the ones we did not, with the numbers.
+  - "Here are the criteria we met and the ones we did not, with the numbers. Two of mine are honest misses: the interaction ranking's top 50 pairs are not named in any label, 0 against 3.1% for random pairs, because they are report clusters rather than interactions; and extraction precision and recall are not measured yet, because the 50-label checked set is not annotated. Pages answer in 70 ms at the 95th percentile on the real data.
   - We left out any LLM step. Every labeled or unlabeled decision has to be traceable to a passage or a list of sections, and checked against a hand-annotated set. A rule-based reader gives that; it misses wording it does not know, as you saw with euglycaemic ketoacidosis."
 
 ## Fallbacks
@@ -190,6 +194,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 | `run-labels.sh` or `run daily` fails or is slow | Show the saved terminal log of the rehearsal run and move on |
 | Failing check does not fail | Show the real failure in `docs/runbook.md` section 9 (rejects of `labeltext.extract`, 1.98%) |
 | Demo machine fails | On the other laptop: `MEDSIGNAL_DATA_DIR=<data folder> docker compose up --build`, then `docker/smoke.sh`. Start it before the demo: the first start takes 106 s, of which about 71 s is the publish, and later starts 54 s ([A6](results/A6.md)). The data folder must already hold the result tables; there is no sample data set. On Nithin's laptop the stack serves the signals only (no labels, recalls or change events there), and Docker Desktop needs two folders renamed after each restart (A6, last section). Not yet run on Zenish's laptop |
+| Drill-down opens on FILARIASIS LYMPHATIC | It was opened without `term`: click EUGLYCAEMIC DIABETIC KETOACIDOSIS in the reaction list |
 
 ## Questions to prepare
 
@@ -201,8 +206,8 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 | How do you know the incremental result equals a full rebuild? | A two-way row comparison found no differing row in any of the seven clean and result tables: 47 quarters loaded the full way and two loaded incrementally, against a full rebuild of all 49 (C2); a test does the same with three fixture quarters loaded one by one. One caveat: a drug name is resolved once, when it first appears, so against a rebuild that resolves every name in one go 5,391 of 159,788 signal rows differ. A full rebuild removes that difference. | N |
 | What share of drug names did not resolve, and what happens to them? | 5.69% of the FAERS drug rows (4,622,797 of 81,180,606) carry a name that does not resolve; for formulary drugs it is 0.39% of mentions (S2). An unresolved name stays in `drug_xref` with the method `none` and is counted. A suspect drug with such a name is left out of the counts: 967,357 rows, which leaves 159,227 cases (0.96%) with no suspect drug (S3). | N |
 | How is a case counted once when FAERS sends follow-ups? | Only the highest version of each case is kept: 2,795,556 of 19,422,742 DEMO rows are older versions and are removed (S1). The case stays in the quarter in which it was first received, so a follow-up does not move it. The 94,739 cases on the FDA's deleted lists are removed as well. | N |
-| What is the extraction precision and recall, and on how many labels? | **Fill in from L7** (target: precision at least 90%, recall at least 75%, on 50 checked labels). Until L6 and L7 are done, say "not measured" and why. | Z |
+| What is the extraction precision and recall, and on how many labels? | Not measured yet (criterion 5). The 50 labels of the checked set are selected (L6), but not yet annotated by hand, so the evaluator (L7) has nothing to score against; the target is precision at least 90% and recall at least 75%. Every result already stores its sentence, so it can be checked by eye. | Z |
 | How long does a full rebuild take, and what was the biggest speed-up? | A full rebuild has not been timed end to end. The nine FAERS stages take 24.0 minutes for 47 quarters on a laptop with 16 logical cores, each started by itself; one new quarter takes about 3.7 minutes (C2), and a daily run 94 to 108 s on an Apple M4 with 10 cores (C3). The biggest speed-up was writing raw as Delta tables by quarter and reading only the columns needed: 198.0 s to 59.9 s on 8 quarters (C6). | N |
-| Why three modules and two Scala versions? What did TableParser and XmlDoc each do? | Spark 4 needs Scala 2.13, so the pipeline is 2.13. The label reader and the app are Scala 3. **Fill in the TableParser and XmlDoc roles in one line each.** | Z |
-| Which criteria were not met, and why? | **Read from the acceptance report summary** at demo time. | Z |
+| Why three modules and two Scala versions? What did TableParser and XmlDoc each do? | Spark 4 needs Scala 2.13, so the pipeline is 2.13; XmlDoc is published for Scala 3 only, so the label reader is Scala 3, and the modules exchange files and tables, not classes. TableParser parses the delimited files into case classes in the pipeline: FAERS quarters, RxNorm, Part D, the formulary and the FDA warning list. XmlDoc reads the DailyMed label XML into sections and plain text in the `labels` module. | Z |
+| Which criteria were not met, and why? | 12 (interactions) is not met: the top pairs are report clusters, not interactions (V5). 5 (extraction) is not measured: the checked set is not annotated. **Read Nithin's rows from the acceptance report summary** at demo time. | Z |
 | What would you do with another month? | Write the full synonym list and re-run extraction; publish to PostgreSQL rather than H2; add a second disproportionality method to compare rankings. **Agree the list together.** | Z |
