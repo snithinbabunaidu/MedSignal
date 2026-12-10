@@ -6,8 +6,14 @@ import scala.util.Try
 import cats.syntax.all._
 import com.typesafe.config.{Config, ConfigUtil}
 
-/** A table may shrink by `maxDropShare` or grow by `maxGrowthShare` of its previous row count. */
-final case class RowCountLimits(maxDropShare: Double, maxGrowthShare: Double)
+/** A table may shrink by `maxDropShare` or grow by `maxGrowthShare` of its previous row count. A table named
+  * in `appendOnly` is a log that only gains rows: it may grow by any amount and may not lose a row.
+  */
+final case class RowCountLimits(
+    maxDropShare: Double,
+    maxGrowthShare: Double,
+    appendOnly: Set[String] = Set.empty
+)
 
 /** The share of the rows a stage read that it may reject; `perStage` overrides `maxShare` for one stage. */
 final case class RejectLimits(maxShare: Double, perStage: Map[String, Double]) {
@@ -37,7 +43,10 @@ object QualitySettings {
       rowCount <- attempt(
         RowCountLimits(
           quality.getDouble("rowCount.maxDropShare"),
-          quality.getDouble("rowCount.maxGrowthShare")
+          quality.getDouble("rowCount.maxGrowthShare"),
+          if (quality.hasPath("rowCount.appendOnly"))
+            quality.getStringList("rowCount.appendOnly").asScala.toSet
+          else Set.empty[String]
         )
       )
       rejects <- attempt(
