@@ -111,4 +111,119 @@ class ReferenceLabelSpec extends AnyFlatSpec with should.Matchers {
     ) shouldBe
       false
   }
+
+  private def brand(
+      id: String,
+      date: String,
+      generic: Boolean = false,
+      later: Boolean = false,
+      modified: Boolean = false,
+      versions: Int = 1
+  ): SetSummary =
+    SetSummary(
+      id,
+      "36437",
+      true,
+      true,
+      versions,
+      Date.valueOf(date),
+      false,
+      generic,
+      later,
+      modified,
+      versions
+    )
+
+  behavior of "ReferenceLabel.choose among brand labels"
+
+  it should "take a trade-named brand over a newer NDA label sold under the generic name" in {
+    ReferenceLabel.choose(
+      Seq(brand("capsules", "2026-10-02", generic = true), brand("zoloft", "2023-08-15"))
+    ) shouldBe
+      Some("zoloft")
+  }
+
+  it should "take the first biological product over a newer biosimilar" in {
+    ReferenceLabel.choose(
+      Seq(brand("amjevita", "2026-11-17", later = true), brand("humira", "2025-12-23"))
+    ) shouldBe
+      Some("humira")
+  }
+
+  it should "on the same date take the immediate-release form, then the longer history" in {
+    ReferenceLabel.choose(
+      Seq(brand("a-cr", "2025-02-07", modified = true), brand("b-ir", "2025-02-07"))
+    ) shouldBe
+      Some("b-ir")
+    ReferenceLabel.choose(
+      Seq(brand("a", "2025-12-23", versions = 4), brand("b", "2025-12-23", versions = 69))
+    ) shouldBe
+      Some("b")
+  }
+
+  it should "still take a newer extended-release label over an old immediate-release one" in {
+    ReferenceLabel.choose(
+      Seq(brand("old-ir", "2012-09-18"), brand("new-cr", "2025-02-07", modified = true))
+    ) shouldBe
+      Some("new-cr")
+  }
+
+  it should "not take a trade-named brand label far older than the newest brand label" in {
+    ReferenceLabel.choose(
+      Seq(brand("avelox-2009", "2009-10-25"), brand("injection", "2026-11-02", generic = true))
+    ) shouldBe
+      Some("injection")
+  }
+
+  it should "keep the most recent generic when there is no brand at all" in {
+    val g = (id: String, d: String) => SetSummary(id, "1", false, true, 1, Date.valueOf(d))
+    ReferenceLabel.choose(Seq(g("g1", "2021-01-01"), g("g2", "2023-06-01"))) shouldBe Some("g2")
+  }
+
+  behavior of "Title"
+
+  private val zoloft =
+    "These highlights do not include all the information needed to use ZOLOFT safely and " +
+      "effectively. See full prescribing information for ZOLOFT.\nZOLOFT (sertraline hydrochloride) tablets, for " +
+      "oral use\nInitial U.S. Approval: 1991"
+  private val capsules = "These highlights do not include all the information needed to use SERTRALINE " +
+    "HYDROCHLORIDE CAPSULES safely and effectively.\nSERTRALINE HYDROCHLORIDE capsules, for oral use\nInitial " +
+    "U.S. Approval: 1991"
+  private val amjevita =
+    "These highlights do not include all the information needed to use AMJEVITA safely and " +
+      "effectively.\nAMJEVITA® (adalimumab-atto) injection, for subcutaneous use\nInitial U.S. Approval: 2016"
+  private val ryvk =
+    "These highlights do not include all the information needed to use ADALIMUMAB-RYVK safely " +
+      "and effectively.\nADALIMUMAB-RYVKinjection, for subcutaneous use\nInitial U.S. Approval: 2024"
+  private val humira =
+    "These highlights do not include all the information needed to use HUMIRA safely and " +
+      "effectively.\nHUMIRA ® (adalimumab) injection, for subcutaneous use\nInitial U.S. Approval: 2002"
+  private val ambienCr = "These highlights do not include all the information needed to use AMBIEN CR safely " +
+    "and effectively.\nAMBIEN CR ®(zolpidem tartrate) extended-release tablets, for oral use, C-IV\nInitial " +
+    "U.S. Approval: 1992"
+  private val ambien =
+    "These highlights do not include all the information needed to use AMBIEN safely and " +
+      "effectively.\nAMBIEN ®(zolpidem tartrate) tablets, for oral use, C-IV\nInitial U.S. Approval: 1992"
+  private val old = "ZOLOFT®\n(sertraline hydrochloride)\nTablets and Oral Concentrate"
+
+  it should "read the product name and tell one named after the ingredient" in {
+    Seq(zoloft, capsules, amjevita, ryvk, old, "Tegretol", null).map(Title.product) shouldBe
+      Seq("ZOLOFT", "SERTRALINE", "AMJEVITA", "ADALIMUMAB", "ZOLOFT", "TEGRETOL", "")
+    Title.isGenericNamed("SERTRALINE", "sertraline") shouldBe true
+    Title.isGenericNamed("ADALIMUMAB", "adalimumab") shouldBe true
+    Seq("ZOLOFT", "DIVALPROEX", "TEGRETOL", "").filter(Title.isGenericNamed(_, "sertraline")) shouldBe empty
+    Title.isGenericNamed("RISPERDAL", "risperidone") shouldBe false
+    Title.isGenericNamed("DIVALPROEX", "valproate") shouldBe false
+  }
+
+  it should "find later biological products" in {
+    Seq(amjevita, ryvk).filterNot(Title.isLaterBiologic) shouldBe empty
+    Seq(humira, zoloft, ambienCr, null).filter(Title.isLaterBiologic) shouldBe empty
+  }
+
+  it should "find extended-release forms but not delayed-release ones" in {
+    Title.isModifiedRelease(ambienCr) shouldBe true
+    Seq(ambien, zoloft, "DEPAKOTE (divalproex sodium) delayed-release tablets", null)
+      .filter(Title.isModifiedRelease) shouldBe empty
+  }
 }
