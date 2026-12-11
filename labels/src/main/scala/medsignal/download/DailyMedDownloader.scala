@@ -94,7 +94,8 @@ object DailyMedDownloader:
       state: State,
       row: FormularyRow
   ): Either[String, State] =
-    chooseLabels(http, row, options) match
+    val held = state.manifest.valuesIterator.filter(_.rxcui == row.rxcui).map(_.setId).toSet
+    chooseLabels(http, row, options, held) match
       case Left(reason)           => Right(state.fail(row.ingredient, reason))
       case Right((found, chosen)) =>
         val fresh = chosen.filterNot(r => state.seen(r.setId))
@@ -129,7 +130,8 @@ object DailyMedDownloader:
   private def chooseLabels(
       http: Http,
       row: FormularyRow,
-      options: Options
+      options: Options,
+      held: Set[String]
   ): Either[String, (Int, Seq[SplRef])] =
     val byId: Int => String = DailyMedApi.rxcuiListUrl(row.rxcui, _)
     val byName: Int => String = DailyMedApi.listUrl(row.ingredient, _)
@@ -150,7 +152,8 @@ object DailyMedDownloader:
         brands.map(_.setId).toSet,
         refs,
         options.perIngredient,
-        sameIngredient = found.nonEmpty
+        sameIngredient = found.nonEmpty,
+        held = held
       )
     )
 
