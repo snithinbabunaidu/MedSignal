@@ -139,10 +139,14 @@ object LabelVersions {
 
   private def numeric(rxcui: String): (Long, String) = (Try(rxcui.toLong).getOrElse(Long.MaxValue), rxcui)
 
-  /** Every version checked, with the reference flag set. */
-  def build(sections: Dataset[LabelSection], formulary: Set[String], runId: String)(implicit
-      spark: SparkSession
-  ): (Dataset[LabelVersion], Dataset[Reject]) = {
+  /** Every version checked, with the reference flag set. `names` maps a formulary `rxcui` to its ingredient.
+    */
+  def build(
+      sections: Dataset[LabelSection],
+      formulary: Set[String],
+      runId: String,
+      names: Map[String, String] = Map.empty
+  )(implicit spark: SparkSession): (Dataset[LabelVersion], Dataset[Reject]) = {
     import spark.implicits._
     val m = meta(sections)
     val found = ingredients(m)
@@ -151,6 +155,6 @@ object LabelVersions {
       .joinWith(found, m("setId") === found("setId") && m("version") === found("version"))
       .map { case (meta, ingredients) => check(meta, ingredients, listed.value, runId) }
     val rows = checked.flatMap(_.row)
-    (ReferenceLabel.mark(rows, ReferenceLabel.routes(sections)), checked.flatMap(_.reject))
+    (ReferenceLabel.mark(rows, ReferenceLabel.routes(sections), names), checked.flatMap(_.reject))
   }
 }
