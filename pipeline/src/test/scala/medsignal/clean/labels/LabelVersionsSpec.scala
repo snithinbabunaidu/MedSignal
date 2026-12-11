@@ -90,6 +90,19 @@ class LabelVersionsSpec extends AnyFlatSpec with should.Matchers with SparkTestS
     refs shouldBe Map(metformin -> Seq("set-brand"), canagliflozin -> Seq("set-cana-new"))
   }
 
+  it should "choose a systemic label over a newer local one, and a local one when there is nothing else" in {
+    seeded
+    val routed = spark.read
+      .schema(Encoders.product[LabelSection].schema)
+      .json(resource("S4/label_section_route.jsonl"))
+      .as[LabelSection]
+    val (rows, _) = LabelVersions.build(routed, formulary.map(_.rxcui).toSet, "run-1")
+    rows.collect().filter(_.isReference).map(r => r.rxcui -> r.setId).toMap shouldBe Map(
+      canagliflozin -> "route-brand-tablet",
+      sitagliptin -> "route-only-eye"
+    )
+  }
+
   it should "reject an unresolved label, not drop it" in {
     rows("set-unknown") shouldBe empty
     built._2.filter(_.raw == "set-unknown:1").map(_.reason).toSeq shouldBe Seq(LabelVersions.Unresolved)

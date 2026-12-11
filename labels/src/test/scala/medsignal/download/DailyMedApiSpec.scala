@@ -51,6 +51,20 @@ class DailyMedApiSpec extends AnyFlatSpec with Matchers with EitherValues:
     DailyMedApi.listUrl("insulin glargine", 2) should endWith("page=2")
   }
 
+  it should "search by the RxNorm id with the same filters as by name" in {
+    DailyMedApi.rxcuiListUrl("40254", 3) should endWith(
+      "/spls.json?rxcui=40254&doctype=34391-3&pagesize=100&page=3"
+    )
+    DailyMedApi.listUrl("valproate", 3) should endWith(
+      "/spls.json?drug_name=valproate&doctype=34391-3&pagesize=100&page=3"
+    )
+  }
+
+  it should "add the marketing category to either search" in {
+    DailyMedApi.brandListUrl(DailyMedApi.rxcuiListUrl("40254", 1), "C73594") should
+      endWith("rxcui=40254&doctype=34391-3&pagesize=100&page=1&marketing_category_code=C73594")
+  }
+
   behavior of "Http"
 
   private def counted(answers: Seq[Try[(Int, Array[Byte])]]): (Iterator[Try[(Int, Array[Byte])]], Http) =
