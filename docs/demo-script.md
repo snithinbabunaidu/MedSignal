@@ -26,7 +26,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
    - `http://localhost:8080/drug.html?rxcui=1545653&term=DIABETIC+KETOACIDOSIS`
    - `http://localhost:8080/recalls.html`
    - `http://localhost:8080/health.html`
-   - on GitHub, in this order: `docs/architecture-note.md`, `data/reference/drug_overrides.csv`, `docs/results/S2.md`, `docs/optimization-log.md`, `docs/results/V2.md`
+   - on GitHub, in this order: `docs/architecture-note.md`, `data/reference/drug_overrides.csv`, `docs/results/S2.md`, `docs/optimization-log.md`, `docs/results/V2.md` (the version of pull request 27 until it is on `main`)
 7. **Terminal:** font size 20 or larger, in the repository folder, with the history cleared.
 8. **Reset after a rehearsal:** for triage, note the signal dismissed in block 5 and set it back to open. The published database already holds one triage decision (2026-12-10); check it before the demo so the audience does not see a stray one. For the label version, remove it again, so the next run fetches it again. Write down the exact command at rehearsal.
 
@@ -168,16 +168,15 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 
 ### 17 to 19 · Backtest (N)
 
-- **Show:** `docs/results/V2.md` on GitHub: the table under "Criterion 10 is not measured yet", then "What the counts alone say", then the row `2015-sglt2-ketoacidosis` in "Per warning", then "Limits".
+- **Show:** `docs/results/V2.md` on GitHub, in the version of pull request 27 until it is on `main`: the table under "Measured with labels", then the row `2015-sglt2-ketoacidosis` in the table below it, then "Limits".
 - **Say:**
   - "The question: would MedSignal have flagged known FDA warnings before the FDA issued them? We took 22 warnings from 2015 to 2025 and rebuilt the signals as they stood at the end of each of the 49 quarters.
-  - This criterion is not measured. A warning counts as flagged early when the pair passes the statistical screen and is not on the label at that time. The backtest ran on a machine without the label tables, so by the rule the answer is 0 of 22. That zero says the label comparison did not run, not that the method fails.
-  - What we can show is the statistical half. 18 of 22 passed the screen at least one quarter before the warning, with a median lead of 14 quarters. That is an upper bound and a loose one: for 13 of the 20 matched warnings the first quarter is 2014Q3, which is where our data starts.
-  - The example is the one from the app: SGLT2 inhibitors and ketoacidosis. The FDA warned in 2015Q2. A matching pair passes the screen in 2014Q3, three quarters earlier, but that is our first quarter.
-  - Two warnings never pass the screen: naproxen with oligohydramnios and lamotrigine with arrhythmia. And 22 warnings is a small sample: one warning is 4.5 points.
-  - To measure the criterion, the history has to be rebuilt on the machine that has the labels."
-- **The audience sees:** 0 of 22 against the 60% target, marked not measured; 18 of 22 marked as an upper bound; the limits.
-- **Numbers from:** [V2](results/V2.md). If the history has been rebuilt with labels before the demo, replace this block's numbers with the new ones from V2 and the acceptance report.
+  - A warning counts as flagged early when the pair passes the statistical screen and is not on the label at that time, at least one quarter before the FDA's warning. 17 of the 22 were: 77.3%, against a target of 60%. The median lead over those 17 is 16 quarters, against a target of 2.
+  - Read that lead with care. For 9 of the 17 the first flag is 2014Q3, which is where our data starts. Their lead is the distance from the start of the data to the warning, not the moment the signal could first have been seen.
+  - The example is the one from the app: SGLT2 inhibitors and ketoacidosis. The FDA warned in 2015Q2. Canagliflozin with diabetic ketoacidosis is flagged and not on the label in 2014Q3, three quarters earlier, and that is our first quarter.
+  - Five were not flagged before the FDA. Two were already on the label when they first passed the screen. Two never pass the screen: naproxen with oligohydramnios and lamotrigine with arrhythmia. One, canagliflozin with amputation, was first flagged in the quarter of the warning itself. And 22 warnings is a small sample: one warning is 4.5 points."
+- **The audience sees:** 17 of 22 against the 60% target; the median lead of 16 quarters; the nine that start in 2014Q3; the limits.
+- **Numbers from:** V2 as on [pull request 27](https://github.com/snithinbabunaidu/MedSignal/pull/27), measured on Zenish's machine, which has the label tables. `results/V2.md` on this branch is still the run without labels.
 
 ### 19 to 20 · Close (Z)
 
