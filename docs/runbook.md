@@ -58,7 +58,7 @@ quality.checks               ran      in=46 out=58 rejected=0 40.1s
 total: in=182964 out=49010 rejected=10
 ```
 
-The 10 rejects are infliximab label versions ([data issues](data-issues.md), row 17). That run was on `main` before the change feed (C4) and publish (A1) were merged. The daily plan now has 11 stages: `changes.events` runs before `quality.checks`, and `publish.serving` runs last ([section 3](#3-daily-run-labels)).
+The 10 rejects are infliximab label versions ([data issues](data-issues.md), row 17). That run was on `main` before the change feed (C4) and publish (A1) were merged. The daily plan now has 13 stages: the triage write-back (`triage.merge`, `triage.status`) and `changes.events` run before `quality.checks`, and `publish.serving` runs last ([section 3](#3-daily-run-labels)).
 
 ### Confirming a run
 
@@ -85,7 +85,7 @@ The 10 rejects are infliximab label versions ([data issues](data-issues.md), row
    sbt "pipeline/runMain medsignal.run.Main run full"
    ```
 
-`run full` runs 34 stages (`run full --dry-run` on 2026-12-10), the last of them `publish.serving`. RxNorm, recalls and trials are fetched by their own stages (`raw.rxnorm`, `raw.recalls`, `raw.trials`). Medicare Part D files are placed by hand in `data/raw/partd`, because their link changes with each release; without them `raw.partd` loads nothing.
+`run full` runs 37 stages (`run full --dry-run` on 2026-12-10), the last of them `publish.serving`. RxNorm, recalls and trials are fetched by their own stages (`raw.rxnorm`, `raw.recalls`, `raw.trials`). Medicare Part D files are placed by hand in `data/raw/partd`, because their link changes with each release; without them `raw.partd` loads nothing.
 
 **Duration.** A full run has not been timed end to end. The slowest stages, timed one at a time on an Apple M4 with 16 GB, are `raw.faers` 663 s, `raw.trials` 136 s and `raw.rxnorm` 116 s.
 
@@ -111,9 +111,11 @@ sbt "pipeline/runMain medsignal.run.Main run daily"
 6. `labeltext.eval`
 7. `labeltext.status`
 8. `results.label`
-9. `changes.events`
-10. `quality.checks`
-11. `publish.serving`
+9. `triage.merge`
+10. `triage.status`
+11. `changes.events`
+12. `quality.checks`
+13. `publish.serving`
 
 **A good run:** 70 to 80 s on the full data (70 s on 2026-12-07, section 1; 79 s in [C3](results/C3.md)). When there is no new label version, `raw.labels` and `labeltext.extract` load nothing (`in=0 out=0`).
 
@@ -139,9 +141,11 @@ sbt "pipeline/runMain medsignal.run.Main run weekly"
 5. `incremental.recalls`
 6. `clean.recall`
 7. `results.recall`
-8. `changes.events`
-9. `quality.checks`
-10. `publish.serving`
+8. `triage.merge`
+9. `triage.status`
+10. `changes.events`
+11. `quality.checks`
+12. `publish.serving`
 
 `raw.recalls` fetches recalls reported since the last run. `incremental.recalls` re-fetches every recall still open, by number, so a recall that closes without a new report date is seen too.
 
@@ -171,10 +175,13 @@ To fetch one quarter only, add `--only 2026Q3` to the downloader.
 4. `incremental.faers`
 5. `advanced.exposure`
 6. `labeltext.status`
-7. `changes.events`
+7. `advanced.classeffect`
 8. `results.drug`
-9. `quality.checks`
-10. `publish.serving`
+9. `triage.merge`
+10. `triage.status`
+11. `changes.events`
+12. `quality.checks`
+13. `publish.serving`
 
 `incremental.faers` loads, oldest first, each downloaded quarter that the run manifest does not have: it merges the quarter's cases into the clean tables, applies its deleted-case list, and updates counts and signals ([C2](results/C2.md)). The FAERS stages of the full plan (`raw.faers`, `clean.case` and the others) run on the full cadence only. RxNorm is refreshed here (there is no monthly run). Labels are not read again: `labeltext.status` joins the stored labeled reactions to the new signals.
 
@@ -249,7 +256,7 @@ Then open `http://localhost:8080`. The five pages are:
 | `medsignal.serving.password` | `MEDSIGNAL_SERVING_PASSWORD` | empty for H2 |
 | `medsignal.app.port` | `MEDSIGNAL_APP_PORT` | `8080` |
 
-While it runs, the app holds one connection to an H2 file database open. `AUTO_SERVER=TRUE` lets the publish stage write to the same file from another process at the same time. Triage decisions are appended to `triage_event` in the serving database.
+While it runs, the app holds one connection to an H2 file database open. `AUTO_SERVER=TRUE` lets the publish stage write to the same file from another process at the same time. Triage decisions are appended to `triage_event` in the serving database. The next run's `triage.merge` copies them into the pipeline and `triage.status` applies the latest decision to each signal, so a decision survives every run and rebuild ([A4](results/A4.md)).
 
 ## 8. Docker Compose
 

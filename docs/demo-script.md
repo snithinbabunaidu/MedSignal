@@ -133,7 +133,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
   - "The label download fetched one new version, the one we held back.
   - The daily run extracts only that version. Look at `labeltext.extract`: one version in.
   - `changes.events` wrote one new `label_updated` event, `quality.checks` passed, and `publish.serving` put it on the Today page. Reload it."
-- The daily plan has 11 stages, the last `publish.serving`. The run took 70 to 80 s with no new label (runbook section 3); allow longer for sbt's start in front of an audience.
+- The daily plan has 13 stages, the last `publish.serving`. The run took 70 to 80 s with no new label (runbook section 3); allow longer for sbt's start in front of an audience.
 - **Then run** `sbt "pipeline/runMain medsignal.run.Main run daily"` again. It ends with: `No new data: nothing to do.`
 - **The audience sees:** the stage lines with small `in=` counts; one new event on Today; a second run that does nothing.
 
