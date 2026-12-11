@@ -143,4 +143,20 @@ class LabelVersionsSpec extends AnyFlatSpec with should.Matchers with SparkTestS
     table.select("setId", "version").distinct().count() shouldBe 8L
     LabelVersionStage.missing(formulary.toDS(), table) shouldBe Seq(s"sitagliptin ($sitagliptin)")
   }
+
+  behavior of "LabelVersions.drugIngredients"
+
+  it should "leave out the alcohol pads and diluents of a kit" in {
+    LabelVersions.drugIngredients(Seq("ADALIMUMAB", "ISOPROPYL ALCOHOL")) shouldBe Seq("ADALIMUMAB")
+    LabelVersions.drugIngredients(Seq("Insulin lispro", "water")) shouldBe Seq("Insulin lispro")
+    LabelVersions.drugIngredients(Seq("MEROPENEM", "SODIUM CHLORIDE")) shouldBe Seq("MEROPENEM")
+    LabelVersions.drugIngredients(Seq("ETANERCEPT", "BENZYL ALCOHOL")) shouldBe Seq("ETANERCEPT")
+  }
+
+  it should "keep a real combination and a label of a kit part alone" in {
+    LabelVersions.drugIngredients(Seq("SITAGLIPTIN PHOSPHATE", "METFORMIN HYDROCHLORIDE")) shouldBe
+      Seq("SITAGLIPTIN PHOSPHATE", "METFORMIN HYDROCHLORIDE")
+    LabelVersions.drugIngredients(Seq("SODIUM CHLORIDE")) shouldBe Seq("SODIUM CHLORIDE")
+    LabelVersions.drugIngredients(Seq.empty) shouldBe empty
+  }
 }
