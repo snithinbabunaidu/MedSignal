@@ -29,6 +29,33 @@ class LabelChoiceSpec extends AnyFlatSpec with Matchers:
       Seq("b20", "b19", "b18", "b17", "b16", "b15", "b14", "g5", "g4", "g3")
   }
 
+  it should "keep the generics it already holds when newer ones are published" in {
+    val held = Set("g2", "g4", "g6")
+    LabelChoice.choose("gabapentin", Set.empty, generics(9), 3, held = held).map(_.setId) shouldBe
+      Seq("g6", "g4", "g2")
+  }
+
+  it should "fill the free places with new labels when too few are held" in {
+    LabelChoice.choose("gabapentin", Set.empty, generics(9), 3, held = Set("g2")).map(_.setId) shouldBe
+      Seq("g2", "g9", "g8")
+  }
+
+  it should "keep the held brand labels, and still take a new first trade-named label" in {
+    val trade =
+      (1 to 9).map(i => ref(s"t$i", "NEURONTIN (GABAPENTIN) CAPSULE [Y]", 1, f"Mar $i%02d, 2025"))
+    val held = Set("t1", "t2", "t3", "t4", "t5", "t6", "t7", "g1", "g2", "g3")
+    LabelChoice
+      .choose("gabapentin", trade.map(_.setId).toSet, trade ++ generics(5), 10, held = held)
+      .map(_.setId) shouldBe Seq("t9", "t7", "t6", "t5", "t4", "t3", "t2", "g3", "g2", "g1")
+  }
+
+  it should "choose the same labels on a later day once they are held" in {
+    val day1 = generics(5)
+    val first = LabelChoice.choose("gabapentin", Set.empty, day1, 3).map(_.setId)
+    val day2 = day1 ++ (6 to 8).map(i => ref(s"g$i", "GABAPENTIN CAPSULE [X]", date = f"Feb $i%02d, 2024"))
+    LabelChoice.choose("gabapentin", Set.empty, day2, 3, held = first.toSet).map(_.setId) shouldBe first
+  }
+
   it should "take trade-named brand labels newest first, whatever their version number" in {
     val trade =
       (1 to 9).map(i => ref(s"t$i", "NEURONTIN (GABAPENTIN) CAPSULE [Y]", 10 - i, f"Mar $i%02d, 2025"))
