@@ -31,7 +31,8 @@ final class LabelVersionStage extends Stage {
     import spark.implicits._
     val sections = Delta.read[LabelSection](Tables.raw("label_section"))
     val formulary = Delta.read[FormularyDrug](Tables.raw("formulary"))
-    val (rows, rejects) = LabelVersions.build(sections, formulary.map(_.rxcui).collect().toSet, ctx.runId)
+    val names = formulary.map(f => (f.rxcui, f.ingredient)).collect().toMap
+    val (rows, rejects) = LabelVersions.build(sections, names.keySet, ctx.runId, names)
     Delta.overwrite(rows, LabelVersionStage.path)
     val rejected = rejects.count()
     if (rejected > 0L) Rejects.write(rejects)

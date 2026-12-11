@@ -23,13 +23,16 @@ final class TrialEvidenceStage extends Stage {
     log.info(
       s"$Name: ${TrialEvidenceBuilder.withoutRxcui(events)} of $rowsIn rows have no rxcui and are left out"
     )
-    Delta.overwrite(TrialEvidenceBuilder.build(events).coalesce(1), Path)
+    val signalTable = Tables.results("Signal")
+    val known =
+      if (Delta.exists(signalTable)) Some(Delta.read[Signal](signalTable).select("term").as[String]) else None
+    Delta.overwrite(TrialEvidenceBuilder.build(events, known).coalesce(1), Path)
     val stored = Delta.read[TrialEvidence](Path)
-    if (Delta.exists(Tables.results("Signal"))) {
+    if (Delta.exists(signalTable)) {
       val m = TrialEvidenceBuilder.matchRate(stored, Delta.read[Signal](Tables.results("Signal")))
       log.info(
         s"$Name: ${m.signalsWithEvidence} of ${m.signals} signals have trial evidence; " +
-          s"${m.termsMatched} of ${m.terms} trial terms equal a FAERS term (exact match only)"
+          s"${m.termsMatched} of ${m.terms} trial terms equal a FAERS term (after British spelling)"
       )
     }
     StageResult(rowsIn, stored.count(), 0L)
