@@ -1,13 +1,13 @@
 # Demo script
 
-> **Draft, not rehearsed.** Nithin's blocks (0 to 1, 10 to 13, 15 to 19), his answers and the Docker fallback were written on 2026-12-10 from the results notes on `main`, where publish (A1), Docker Compose (A6), the optimization log (C6) and the backtest (V2) now are; every number in them is in `docs/acceptance-report.md` or the results note named beside it. Zenish's blocks were checked on 2026-12-10 against the published serving database on Zenish's machine (run `20261209-201900-0a5d45`). The rehearsal is with both presenters, on the Docker Compose stack ([A6](results/A6.md)). Commands are copied from `docs/runbook.md`.
+> **Draft, not rehearsed.** Nithin's blocks (0 to 1, 10 to 13, 15 to 19), his answers and the Docker fallback were written on 2026-12-10 from the results notes on `main`, where publish (A1), Docker Compose (A6), the optimization log (C6) and the backtest (V2) now are; every number in them is in `docs/acceptance-report.md` or the results note named beside it. Zenish's blocks were checked on 2026-12-11 against the published serving database on Zenish's machine (daily run `20261211-005142-edd9e3`, after the label reload of PRs #23 and #25). The rehearsal is with both presenters, on the Docker Compose stack ([A6](results/A6.md)). Commands are copied from `docs/runbook.md`.
 
 Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization, backtest), **Z** = Zenish (labels, extraction, recalls, change feed, app).
 
 **Example drug:** empagliflozin, `rxcui` 1545653, an SGLT2 inhibitor. The FDA warned about ketoacidosis for the class in 2015.
 - **Labeled signal:** DIABETIC KETOACIDOSIS, 4,245 reports, passage from section "5.1 Diabetic Ketoacidosis in Patients with Type 1 Diabetes Mellitus and Other Ketoacidosis".
-- **Unlabeled signal:** EUGLYCAEMIC DIABETIC KETOACIDOSIS, 2,205 reports, score 841. It is unlabeled because the dictionary does not yet map the euglycaemic term to the label's wording (synonym file L2). Say this aloud; it is a real limit of the rule-based reader.
-- **The drill-down opens on the drug's top-scored reaction**, unless the address names a `term`. For empagliflozin that is FILARIASIS LYMPHATIC (9 reports, score 1,449, unlabeled), which is not the story. Open the drill-down from the Signals page row (its link carries the term), or with `drug.html?rxcui=1545653&term=EUGLYCAEMIC+DIABETIC+KETOACIDOSIS`, or click EUGLYCAEMIC DIABETIC KETOACIDOSIS in the drug's reaction list. Do not open empagliflozin from the Recalls page: that link has no term.
+- **Unlabeled signal:** EUGLYCAEMIC DIABETIC KETOACIDOSIS, 2,205 reports, score 7.51, empagliflozin's top signal. It is unlabeled because the dictionary does not yet map the euglycaemic term to the label's wording (synonym file L2). Say this aloud; it is a real limit of the rule-based reader.
+- **The drill-down opens on the drug's top-scored reaction**, unless the address names a `term`. Since the score is IC025-based, that is EUGLYCAEMIC DIABETIC KETOACIDOSIS itself, so any link to empagliflozin opens on the story; the tabs below still name the term.
 
 ## Setup before the demo
 
@@ -63,13 +63,13 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 
 - **Click:** Today (`/`). Read the change list, then the freshness per source.
 - **Say:** "These are the change events since the last run. Here they are new label versions, and signals that became labeled because a new label version now names the reaction. A new recall or a newly opened signal shows up here the same way. FAERS is published quarterly, so 'since yesterday' is mostly labels and recalls; the page says so. Freshness shows the newest data of each source and when it was last loaded; the limits per source are enforced by the freshness check."
-- **The audience sees:** change events with their dates, and freshness per source. In the published database of 2026-12-09: 6 `label_updated` and 36 `signal_labeled` events for that day (7 and 44 on 2026-12-07), and no recall event. Re-read at rehearsal and say what is on the page.
+- **The audience sees:** change events with their dates, and freshness per source. In the published database of 2026-12-11: 249 `signal_labeled` events (reactions found on the new reference labels after the label reload) and 2 `recall_opened` events for that day. Re-read at rehearsal and say what is on the page.
 
 ### 3 to 6 · Reported but not on the label (Z)
 
 - **Click:**
   - Signals, then set the labeled filter to unlabeled. Find empagliflozin, EUGLYCAEMIC DIABETIC KETOACIDOSIS.
-  - Open it from that row, so the drill-down opens on that reaction (tab 3 is the same page). If the page shows FILARIASIS LYMPHATIC instead, it was opened without the term: click EUGLYCAEMIC DIABETIC KETOACIDOSIS in the reaction list.
+  - Open it from that row (tab 3 is the same page). It is the drug's top signal, so the drill-down opens on it.
   - Then click DIABETIC KETOACIDOSIS in the same list (tab 4 is the same page).
 - **Say:**
   - "Every signal is ranked by a score, with all its parts shown: the 2 by 2 counts, PRR, chi-square and the lower bound of the odds ratio.
@@ -77,13 +77,13 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
   - The same drug's DIABETIC KETOACIDOSIS is labeled. Here is the passage from section 5.1, highlighted.
   - The euglycaemic form is a real gap of our reader: the word 'euglycaemic' is not yet mapped to the label's wording. The hand-written synonym list closes it.
   - **Reports are not proof of cause.** A signal tells her what to read next, not what the drug does."
-- **The audience sees:** counts by quarter, the score parts (2,205 reports for the euglycaemic term), the list of sections searched, then a highlighted passage (4,245 reports for DIABETIC KETOACIDOSIS). The trial evidence panel (V7) shows DIABETIC KETOACIDOSIS in 60 of 19,237 trial participants in 13 trials ([V7](results/V7.md)). The serving database on Zenish's machine (2026-12-09) has no `trial_evidence` table yet, so check at rehearsal that the demo database has it; without it the panel says the term is not reported.
+- **The audience sees:** counts by quarter, the score parts (2,205 reports for the euglycaemic term), the list of sections searched, then a highlighted passage (4,245 reports for DIABETIC KETOACIDOSIS). The trial evidence panel (V7) shows DIABETIC KETOACIDOSIS in 60 of 20,662 trial participants in 13 trials, example NCT02414958 ([V7](results/V7.md)). The label evidence is section 5.1 of the reference label, version 14.
 
 ### 6 to 8 · Active recalls (Z)
 
 - **Click:** Recalls (it lists open recalls only). Pick a row with the red Class I badge, then follow its link to the FDA source.
-- **Say:** "Recalls come from openFDA's enforcement reports and are refreshed weekly. Each one is matched to the formulary drug by name and RxNorm. Class I is the most serious; 19 are ongoing for formulary drugs. The link goes to the FDA record, so she never has to trust our copy. The checkbox shows recalls we could not match to a formulary drug, so nothing is hidden."
-- Numbers from the published database of 2026-12-09: on the formulary, 19 Class I, 542 Class II and 47 Class III recalls are ongoing. Re-read at rehearsal.
+- **Say:** "Recalls come from openFDA's enforcement reports and are refreshed weekly. Each one is matched to the formulary drug by name and RxNorm. Class I is the most serious; 20 are ongoing for formulary drugs. The link goes to the FDA record, so she never has to trust our copy. The checkbox shows recalls we could not match to a formulary drug, so nothing is hidden."
+- Numbers from the published database of 2026-12-11: on the formulary, 20 Class I, 543 Class II and 47 Class III recalls are ongoing. Re-read at rehearsal.
 - **The audience sees:** a recall with its drug name, class, status and source link.
 
 ### 8 to 10 · Triage (Z)
@@ -91,7 +91,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 - **Click:** on the drill-down of one signal (not one of the two empagliflozin examples), type a note, then press Dismiss. The other two buttons are Review and Escalate.
 - Reload the page; then find the same signal on the Signals page.
 - **Say:** "Triage is hers. A dismissed signal stays dismissed after reload, and after the next pipeline run, because decisions are appended to their own table and never overwritten by a run."
-- Decisions are appended to `triage_event` in the serving database; the next run's `triage.merge` and `triage.status` carry them into the signals, and a rebuild keeps them ([A4](results/A4.md)). At rehearsal, run once after a dismissal and check it is still dismissed.
+- Decisions are appended to `triage_event` in the serving database; the next run's `triage.merge` and `triage.status` carry them into the signals, and a rebuild keeps them ([A4](results/A4.md)). At rehearsal, run once after a dismissal and check it is still dismissed: on Zenish's machine no decision has gone through a run yet (2026-12-11: `results.TriageDecision` does not exist, and its checks are skipped), so this claim is not yet seen on real data.
 - **The audience sees:** the status change, kept after reload, with her note.
 
 ### 10 to 11 · Layers (N)
@@ -194,7 +194,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 | `run-labels.sh` or `run daily` fails or is slow | Show the saved terminal log of the rehearsal run and move on |
 | Failing check does not fail | Show the real failure in `docs/runbook.md` section 9 (rejects of `labeltext.extract`, 1.98%) |
 | Demo machine fails | On the other laptop: `MEDSIGNAL_DATA_DIR=<data folder> docker compose up --build`, then `docker/smoke.sh`. Start it before the demo: the first start takes 106 s, of which about 71 s is the publish, and later starts 54 s ([A6](results/A6.md)). The data folder must already hold the result tables; there is no sample data set. On Nithin's laptop the stack serves the signals only (no labels, recalls or change events there), and Docker Desktop needs two folders renamed after each restart (A6, last section). Not yet run on Zenish's laptop |
-| Drill-down opens on FILARIASIS LYMPHATIC | It was opened without `term`: click EUGLYCAEMIC DIABETIC KETOACIDOSIS in the reaction list |
+| Drill-down opens on another reaction | It was opened without `term` and the scores have moved: click EUGLYCAEMIC DIABETIC KETOACIDOSIS in the reaction list |
 
 ## Questions to prepare
 
