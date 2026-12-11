@@ -43,6 +43,15 @@ class ScorerSpec extends AnyFlatSpec with should.Matchers {
     (c.truePositives, c.falsePositives, c.falseNegatives) shouldBe ((0L, 1L, 1L))
   }
 
+  it should "split the misses into false positives and false negatives, whatever the flags" in {
+    val (fp, fn) = Scorer.misses(
+      Set(item("A"), item("B"), item("C", negated = true)),
+      Set(item("A", negated = true), item("C"), item("D"))
+    )
+    fp shouldBe Set(item("D"))
+    fn shouldBe Set(item("B"))
+  }
+
   it should "list the most frequent terms" in {
     Scorer.topTerms(Set(item("A"), item("A").copy(version = 2), item("B")), 1) shouldBe Seq(("A", 2))
   }
