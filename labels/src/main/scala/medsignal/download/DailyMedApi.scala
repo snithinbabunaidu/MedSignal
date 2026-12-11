@@ -25,12 +25,22 @@ object DailyMedApi:
   private val site = "https://dailymed.nlm.nih.gov/dailymed"
   private val services = s"$site/services/v2"
 
-  def listUrl(ingredient: String, page: Int): String =
-    s"$services/spls.json?drug_name=${URLEncoder.encode(ingredient, StandardCharsets.UTF_8)}" +
-      s"&doctype=$prescriptionCode&pagesize=100&page=$page"
+  /** The labels of an ingredient by its RxNorm id. This is the search to use: it finds the labels whose
+    * generic name is not the ingredient's (Depakote, divalproex sodium, for valproate).
+    */
+  def rxcuiListUrl(rxcui: String, page: Int): String =
+    list(s"rxcui=${URLEncoder.encode(rxcui, StandardCharsets.UTF_8)}", page)
 
-  def brandListUrl(ingredient: String, category: String, page: Int): String =
-    s"${listUrl(ingredient, page)}&marketing_category_code=$category"
+  /** The labels found by a name. Only for an ingredient whose RxNorm id finds nothing. */
+  def listUrl(ingredient: String, page: Int): String =
+    list(s"drug_name=${URLEncoder.encode(ingredient, StandardCharsets.UTF_8)}", page)
+
+  private def list(query: String, page: Int): String =
+    s"$services/spls.json?$query&doctype=$prescriptionCode&pagesize=100&page=$page"
+
+  /** A list call restricted to one marketing category. */
+  def brandListUrl(listUrl: String, category: String): String =
+    s"$listUrl&marketing_category_code=$category"
 
   def historyUrl(setId: String): String = s"$services/spls/$setId/history.json"
 

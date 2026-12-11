@@ -27,11 +27,14 @@ class DailyMedDownloaderSpec extends AnyFlatSpec with Matchers with EitherValues
 
   private val noLabels = """{"data": [], "metadata": {"total_pages": 0}}""".getBytes(StandardCharsets.UTF_8)
 
+  private val sitagliptin = "593411"
+  private val metformin = "6809"
+
   /** Sitagliptin has a, b, c and d over two pages; metformin has the first page, so a and b again. */
   private val site: Map[String, Array[Byte]] = Map(
-    DailyMedApi.listUrl("sitagliptin", 1) -> Fixtures.bytes("spls_page1.json"),
-    DailyMedApi.listUrl("sitagliptin", 2) -> Fixtures.bytes("spls_page2.json"),
-    DailyMedApi.listUrl("metformin", 1) -> Fixtures
+    DailyMedApi.rxcuiListUrl(sitagliptin, 1) -> Fixtures.bytes("spls_page1.json"),
+    DailyMedApi.rxcuiListUrl(sitagliptin, 2) -> Fixtures.bytes("spls_page2.json"),
+    DailyMedApi.rxcuiListUrl(metformin, 1) -> Fixtures
       .text("spls_page1.json")
       .replace("\"total_pages\": 2", "\"total_pages\": 1")
       .getBytes(StandardCharsets.UTF_8),
@@ -165,8 +168,8 @@ class DailyMedDownloaderSpec extends AnyFlatSpec with Matchers with EitherValues
   }
 
   it should "list an ingredient that has no prescription label" in {
-    run(newDataDir(), site.updated(DailyMedApi.listUrl("metformin", 1), noLabels)).noLabel shouldBe
-      Seq("metformin")
+    val nothing = Seq(DailyMedApi.rxcuiListUrl(metformin, 1), DailyMedApi.listUrl("metformin", 1))
+    run(newDataDir(), site ++ nothing.map(_ -> noLabels)).noLabel shouldBe Seq("metformin")
   }
 
   it should "stop at --max-setids and take one ingredient" in {
@@ -175,12 +178,73 @@ class DailyMedDownloaderSpec extends AnyFlatSpec with Matchers with EitherValues
   }
 
   it should "limit the labels of an ingredient" in {
-    val pages =
-      DailyMedApi.brandCategories.map(k => DailyMedApi.brandListUrl("sitagliptin", k, 1) -> noLabels)
+    val pages = DailyMedApi.brandCategories.map(k =>
+      DailyMedApi.brandListUrl(DailyMedApi.rxcuiListUrl(sitagliptin, 1), k) -> noLabels
+    )
     val change = (o: Options) => o.copy(perIngredient = 1, ingredient = Some("sitagliptin"))
     val dir = newDataDir()
     run(dir, site ++ pages, change).labelsFound shouldBe 4
     manifest(dir).map(_.setId).distinct shouldBe Seq(idB)
+  }
+
+  private val depakote = "08a65cf4-7749-4ceb-6895-8f4805e2b01f"
+  private val injection = "5f949b81-ad41-60b3-e063-6394a90a638c"
+
+  private def list(labels: (String, String)*): Array[Byte] =
+    val items = labels.map { case (id, title) =>
+      s"""{"spl_version": 1, "published_date": "Apr 14, 2026", "title": "$title", "setid": "$id"}"""
+    }
+    s"""{"data": [${items.mkString(",")}], "metadata": {"total_pages": 1}}""".getBytes(StandardCharsets.UTF_8)
+
+  /** What DailyMed answers for valproate: by name the injections only, by RxNorm id Depakote as well. */
+  private val valproate: Map[String, Array[Byte]] = Map(
+    DailyMedApi.rxcuiListUrl("40254", 1) -> list(
+      depakote -> "DEPAKOTE (DIVALPROEX SODIUM) TABLET, DELAYED RELEASE [ABBVIE INC.]",
+      injection -> "VALPROATE SODIUM INJECTION, SOLUTION [SAGENT PHARMACEUTICALS]"
+    ),
+    DailyMedApi.listUrl("valproate", 1) -> list(
+      injection -> "VALPROATE SODIUM INJECTION, SOLUTION [SAGENT PHARMACEUTICALS]"
+    ),
+    DailyMedApi.historyUrl(depakote) -> history(1),
+    DailyMedApi.historyUrl(injection) -> history(1),
+    DailyMedApi.versionUrl(depakote, 1) -> xml(depakote, 1),
+    DailyMedApi.versionUrl(injection, 1) -> xml(injection, 1)
+  )
+
+  private def valproateDataDir(): Path =
+    val dir = Files.createTempDirectory("i4")
+    Files.createDirectories(dir.resolve("reference"))
+    Files.writeString(
+      dir.resolve("reference").resolve("formulary.csv"),
+      "rxcui,ingredient,drugClass,reason\n40254,valproate,Hospital common,Anticonvulsant\n"
+    )
+    dir
+
+  it should "search by the RxNorm id, so that a label under another generic name is found" in {
+    val dir = valproateDataDir()
+    val summary = run(dir, valproate - DailyMedApi.listUrl("valproate", 1))
+    summary.failed shouldBe empty
+    summary.labelsFound shouldBe 2
+    manifest(dir).map(r => (r.setId, r.rxcui, r.ingredient)).toSet shouldBe
+      Set((depakote, "40254", "valproate"), (injection, "40254", "valproate"))
+  }
+
+  it should "fall back to the name when the RxNorm id finds no label" in {
+    val dir = valproateDataDir()
+    val summary = run(dir, valproate.updated(DailyMedApi.rxcuiListUrl("40254", 1), noLabels))
+    summary.failed shouldBe empty
+    summary.labelsFound shouldBe 1
+    manifest(dir).map(_.setId) shouldBe Seq(injection)
+  }
+
+  it should "ask for the brand labels with the search that found the labels" in {
+    val brands = DailyMedApi.brandCategories.map(k =>
+      DailyMedApi.brandListUrl(DailyMedApi.rxcuiListUrl("40254", 1), k) ->
+        list(depakote -> "DEPAKOTE (DIVALPROEX SODIUM) TABLET, DELAYED RELEASE [ABBVIE INC.]")
+    )
+    val dir = valproateDataDir()
+    run(dir, valproate ++ brands, _.copy(perIngredient = 1)).failed shouldBe empty
+    manifest(dir).map(_.setId) shouldBe Seq(depakote)
   }
 
   it should "read its options and refuse unknown ones" in {
