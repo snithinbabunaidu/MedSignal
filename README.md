@@ -36,7 +36,7 @@ sbt test
 
 `sbt test` ends with one `All tests passed.` per module; `app` reports one test canceled, the latency test, which runs only against a running app.
 
-Load the data and build every table. There is no small or sample run: the first load fetches every source. FAERS alone is about 2 GB zipped; after the first load `data/` held 31 GB on disk (FAERS 18 GB, DailyMed labels 2.9 GB, trials, RxNorm and recalls under 1 GB together). See [the runbook](docs/runbook.md#2-first-load):
+Load the data and build every table. There is no small or sample run: the first load fetches every source. FAERS alone is 2.9 GB zipped ([I1](docs/results/I1.md)); after the first load `data/` held 31 GB on disk (FAERS 18 GB, DailyMed labels 2.9 GB, trials, RxNorm and recalls under 1 GB together). See [the runbook](docs/runbook.md#2-first-load):
 
 ```sh
 sbt "pipeline/runMain medsignal.download.faers.FaersDownloader"
@@ -84,7 +84,7 @@ Every command, what it prints, how long it takes and what to do when it fails: [
 Every acceptance criterion, its number and whether it is met: [docs/acceptance-report.md](docs/acceptance-report.md) (a draft until both engineers have checked each other's rows). Among them:
 
 - 99.61% of formulary drug mentions in FAERS resolve to an ingredient ([S2](docs/results/S2.md)).
-- A daily run takes 79 s and a weekly run 130 s on the full data ([C3](docs/results/C3.md)).
+- A daily run takes 94 to 108 s and a weekly run 130 s on the full data ([C3](docs/results/C3.md)).
 - 100% of 4,800 measured page requests finish under one second on the real published database ([A5](docs/results/A5.md)).
 - The top 50 drug pairs of the interaction ranking are not confirmed by labels more often than random pairs (0 of 50): criterion 12 is not met ([V5](docs/results/V5.md)).
 
@@ -118,4 +118,4 @@ Branches, commit messages, pull requests and the definition of done: [CONTRIBUTI
 
 ## Team
 
-Two engineers. Nithin Naidu owns FAERS, drug identity, signals, the backtest and the models. Zenish owns labels, recalls, the change feed, the API and the web pages. Build, the formulary, the checked set and delivery are shared.
+Two engineers. Nithin Naidu owns FAERS, drug identity, signals, the backtest, the ranking model, the run orchestrator, the quality checks, the publish job and deployment. Zenish owns labels, recalls, the change feed, the API, the web pages, CI and the setup guide. The formulary, the FDA warning list, the checked set and delivery are shared.

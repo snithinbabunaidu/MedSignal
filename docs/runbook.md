@@ -21,7 +21,7 @@ sbt "pipeline/runMain medsignal.run.Main run <daily|weekly|quarterly|full> [--as
 |---|---|
 | `--dry-run` | Prints the ordered stage list and runs nothing |
 | `--force` | Runs every stage of the plan even when its upstream stages found nothing new |
-| `--as-of 2024Q3` | Passed to every stage as the as-of quarter. No stage reads it yet; it is for the backtest (phase 6) |
+| `--as-of 2024Q3` | Passed to every stage as the as-of quarter. `incremental.faers` reads it and loads no quarter after it; the phase 6 stages `backtest.asof`, `backtest.scoring` and `advanced.classeffect` read it too |
 
 The same entry point works under `spark-submit` with the jar built by `sbt pipeline/assembly`. This needs a Spark 4.0 installation on the machine (`spark-submit` on the path); sbt alone does not provide one. The jar leaves Spark and the Scala library out, because the installation supplies them:
 
@@ -67,7 +67,7 @@ The 10 rejects are infliximab label versions ([data issues](data-issues.md), row
 
 ## 2. First load
 
-1. Download FAERS, every quarter since 2014Q3, into `data/raw/faers`. The download is about 2 GB zipped, and running it again downloads nothing new:
+1. Download FAERS, every quarter since 2014Q3, into `data/raw/faers`. The download is 2.9 GB zipped and 15.9 GB unpacked ([I1](results/I1.md)), and running it again downloads nothing new:
 
    ```sh
    sbt "pipeline/runMain medsignal.download.faers.FaersDownloader"
@@ -117,7 +117,7 @@ sbt "pipeline/runMain medsignal.run.Main run daily"
 12. `quality.checks`
 13. `publish.serving`
 
-**A good run:** 70 to 80 s on the full data (70 s on 2026-12-07, section 1; 79 s in [C3](results/C3.md)). When there is no new label version, `raw.labels` and `labeltext.extract` load nothing (`in=0 out=0`).
+**A good run:** 108 s on the full data with no new label version, of which `publish.serving` 24 s ([C3](results/C3.md)). Before the publish stage it was 70 to 79 s (70 s on 2026-12-07, section 1). When there is no new label version, `raw.labels` and `labeltext.extract` load nothing (`in=0 out=0`).
 
 **Confirm:**
 - The `run_metrics` rows for `raw.labels` and `labeltext.extract`.
@@ -279,7 +279,7 @@ Every setting, other pipeline runs in the container and how to look inside the d
 **What you see when a check fails:**
 - The run stops with exit code 2.
 - The console shows `quality.checks failed <check> <target>: <message>`, then `Run stopped at quality.checks. Later stages were not run.`
-- Every check result of the run, passed and failed, is in `data/ops/check_result` and on the Pipeline health page, failures first.
+- Every check result of the run, passed and failed, is in `data/ops/check_result`. The Pipeline health page reads the serving database and shows the checks of the newest published run, failures first. A run that stopped here published nothing, so its checks are not on the page (read from the code of the page and the publish stage; not tried on a failed run).
 - Nothing was published, so the app still serves the previous run.
 
 A real failure, from the first daily run with new labels (2026-12-07, after `scripts/run-labels.sh` fetched 459 new label versions):
@@ -320,7 +320,7 @@ The 34 rejects are label sections with empty text or a second copy of a section 
 | The FAERS download stops halfway | Network error or FDA site timeout | Run the downloader again. A quarter is recorded in `data/raw/faers/manifest.tsv` only when it is complete, so it fetches only what is missing |
 | `scripts/run-labels.sh` exits non-zero | DailyMed download or conversion failed | Read the step it names; run it again. Do not run `run daily` before it succeeds |
 | `raw.faers` rejects many rows, or fails, after a new quarter | The FDA changed a file's header | The reader finds columns by header name. Read the reasons in `data/ops/rejects` for that `file`, map the new column name in the FAERS reader (a `[Fix]` by its owner), then run `quarterly --force` |
-| `Database may be already in use` from H2 | Two processes opened the serving file, one of them without `AUTO_SERVER=TRUE` | Use the same URL, with `AUTO_SERVER=TRUE`, in the app and the publish stage, or stop the app during the publish |
+| `Database may be already in use` from H2 | Two processes opened the serving file, one of them without `AUTO_SERVER=TRUE`. The publish stage adds that setting to an H2 file URL by itself, so it is the app's URL or a third program | Give the app the same file URL with `AUTO_SERVER=TRUE` (its default has it), or stop the app during the publish |
 | `unknown cadence` with exit code 1 | A cadence other than daily, weekly, quarterly or full | There is no monthly run; RxNorm is refreshed by the quarterly and full runs |
 | A stage name in a warning, "not a registered stage; ignored" | An `after` list names a stage that is not built yet | Harmless; the orchestrator orders by the stages that exist |
 
