@@ -123,6 +123,40 @@ class ChecksSpec extends AnyFlatSpec with should.Matchers with SparkTestSession 
     Checks.rowCount(run, "clean.widget", 10L, Some(0.0), rowLimits).head.status shouldBe CheckResult.Pass
   }
 
+  // the daily run of docs/results/C3.md: 42 new events on a change log of 51 rows
+  private val logLimits = rowLimits.copy(appendOnly = Set("results.ChangeEvent"))
+
+  it should "let an append-only table grow by any amount" in {
+    val result = only(Checks.rowCount(run, "results.ChangeEvent", 93L, Some(51.0), logLimits))
+    result.status shouldBe CheckResult.Pass
+    result.observed shouldBe Some(93.0)
+    result.threshold shouldBe Some(51.0)
+    result.message shouldBe "93 rows, previous 51 (append-only table, no growth limit)"
+    Checks.rowCount(run, "results.ChangeEvent", 51L, Some(51.0), logLimits).head.status shouldBe
+      CheckResult.Pass
+    Checks.rowCount(run, "results.ChangeEvent", 5100L, Some(51.0), logLimits).head.status shouldBe
+      CheckResult.Pass
+  }
+
+  it should "fail an append-only table that lost a row, however small the share" in {
+    // 1.08% is inside the 5% another table may drop
+    val result = only(Checks.rowCount(run, "results.ChangeEvent", 92L, Some(93.0), logLimits))
+    result.status shouldBe CheckResult.Fail
+    result.observed shouldBe Some(92.0)
+    result.threshold shouldBe Some(93.0)
+    result.line shouldBe
+      "row_count results.ChangeEvent: 92 rows, 1.08% fewer than the previous 93 " +
+      "(append-only table, no drop allowed)"
+  }
+
+  it should "keep the growth limit for a table that is not append-only" in {
+    val result = only(Checks.rowCount(run, "results.Signal", 93L, Some(51.0), logLimits))
+    result.status shouldBe CheckResult.Fail
+    result.threshold shouldBe Some(76.5)
+    result.line shouldBe
+      "row_count results.Signal: 93 rows, 82.35% more than the previous 51 (allowed growth 50%)"
+  }
+
   behavior of "Checks.previousRowCounts"
 
   it should "take the newest row count of an earlier run for each table" in {

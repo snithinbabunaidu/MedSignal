@@ -83,7 +83,8 @@ object Checks {
 
   /** Passes when `previous * (1 - maxDropShare) <= now <= previous * (1 + maxGrowthShare)`. `observed` is the
     * row count, which is what the next run reads back as its previous value. With no previous count, or a
-    * previous count of zero, there is nothing to compare and the check passes.
+    * previous count of zero, there is nothing to compare and the check passes. A table in `limits.appendOnly`
+    * passes when `previous <= now`: it has no growth limit, and one lost row fails it.
     */
   def rowCount(
       run: CheckRun,
@@ -97,6 +98,24 @@ object Checks {
       case None => run.pass(RowCount, table, observed, None, s"${plural(now, "row")}, no previous count")
       case Some(before) if before <= 0.0 =>
         run.pass(RowCount, table, observed, None, s"${plural(now, "row")}, the previous count was 0")
+      case Some(before) if limits.appendOnly.contains(table) =>
+        if (now < before)
+          run.fail(
+            RowCount,
+            table,
+            observed,
+            Some(before),
+            s"${plural(now, "row")}, ${percent((before - now) / before)} fewer than the previous " +
+              s"${number(before)} (append-only table, no drop allowed)"
+          )
+        else
+          run.pass(
+            RowCount,
+            table,
+            observed,
+            Some(before),
+            s"${plural(now, "row")}, previous ${number(before)} (append-only table, no growth limit)"
+          )
       case Some(before) =>
         val lowest = before * (1.0 - limits.maxDropShare)
         val highest = before * (1.0 + limits.maxGrowthShare)

@@ -151,6 +151,6 @@ object LabelVersions {
       .joinWith(found, m("setId") === found("setId") && m("version") === found("version"))
       .map { case (meta, ingredients) => check(meta, ingredients, listed.value, runId) }
     val rows = checked.flatMap(_.row)
-    (ReferenceLabel.mark(rows), checked.flatMap(_.reject))
+    (ReferenceLabel.mark(rows, ReferenceLabel.routes(sections)), checked.flatMap(_.reject))
   }
 }

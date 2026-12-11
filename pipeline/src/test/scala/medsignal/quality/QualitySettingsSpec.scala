@@ -17,7 +17,11 @@ class QualitySettingsSpec extends AnyFlatSpec with should.Matchers with EitherVa
 
   it should "read the shipped defaults of conf.d/C5.conf" in {
     val settings = QualitySettings.fromConfig(Settings.config).value
-    settings.rowCount shouldBe RowCountLimits(maxDropShare = 0.05, maxGrowthShare = 0.50)
+    settings.rowCount shouldBe RowCountLimits(
+      maxDropShare = 0.05,
+      maxGrowthShare = 0.50,
+      appendOnly = Set("results.ChangeEvent")
+    )
     settings.rejects shouldBe RejectLimits(
       maxShare = 0.01,
       perStage = Map("labeltext.extract" -> 0.03, "clean.case_drug" -> 0.03)
@@ -66,6 +70,17 @@ class QualitySettingsSpec extends AnyFlatSpec with should.Matchers with EitherVa
     val config = withOverrides("medsignal.quality.rejects.perStage.raw.faers = 0.02")
     // the override is added to the limits the configuration ships with
     QualitySettings.fromConfig(config).value.rejects.perStage.get("raw.faers") shouldBe Some(0.02)
+  }
+
+  it should "read the append-only tables, and none when the list is left out" in {
+    val listed =
+      withOverrides("""medsignal.quality.rowCount.appendOnly = ["results.ChangeEvent", "ops.log"]""")
+    QualitySettings.fromConfig(listed).value.rowCount.appendOnly shouldBe Set(
+      "results.ChangeEvent",
+      "ops.log"
+    )
+    val leftOut = Settings.config.withoutPath("medsignal.quality.rowCount.appendOnly")
+    QualitySettings.fromConfig(leftOut).value.rowCount.appendOnly shouldBe empty
   }
 
   it should "name the key when a value is missing or of the wrong type" in {
