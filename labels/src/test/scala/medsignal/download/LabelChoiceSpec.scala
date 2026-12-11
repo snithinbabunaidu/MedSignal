@@ -351,6 +351,36 @@ class LabelChoiceSpec extends AnyFlatSpec with Matchers:
     chosen shouldBe Seq("7aab4449", "93ed9f70", "c677b35c", "s6", "s5", "s4", "s3", "s2", "s1", "o6")
   }
 
+  it should "still fetch the tablets of ofloxacin when only eye and ear solutions are held" in {
+    val brand = ref("7aab4449", "OCUFLOX (OFLOXACIN) SOLUTION/ DROPS [ALLERGAN, INC.]", 13, "Jan 09, 2025")
+    val tablets = Seq(
+      ref("93ed9f70", "OFLOXACIN TABLET, FILM COATED [MODAVAR PHARMACEUTICALS LLC]", 3, "Jun 23, 2026"),
+      ref("c677b35c", "OFLOXACIN TABLET, FILM COATED [CADILA PHARMACEUTICALS LIMITED]", 15, "Sep 20, 2024")
+    )
+    val solutions =
+      (1 to 6).map(i => ref(s"s$i", "OFLOXACIN SOLUTION [REPACKAGER]", date = f"Nov $i%02d, 2026"))
+    val otic =
+      (1 to 6).map(i => ref(s"o$i", "OFLOXACIN (OFLOXACIN OTIC) SOLUTION [X]", date = f"Dec $i%02d, 2026"))
+    // what a data folder held before the route was looked at: the brand and nine solutions, no tablet
+    val held = Set("7aab4449", "s4", "s5", "s6") ++ otic.map(_.setId)
+    val chosen =
+      LabelChoice
+        .choose("ofloxacin", Set(brand.setId), otic ++ solutions ++ tablets :+ brand, 10, true, held)
+        .map(_.setId)
+    // being held does not outrank the route: the tablets come in, and held solutions lead their own group
+    chosen shouldBe Seq("7aab4449", "93ed9f70", "c677b35c", "s6", "s5", "s4", "s3", "s2", "s1", "o6")
+  }
+
+  it should "put a held label before a newer one of the same route, and not before a better route" in {
+    val tablets =
+      (1 to 4).map(i => ref(s"t$i", "OFLOXACIN TABLET [X]", date = f"Mar $i%02d, 2026"))
+    val drops =
+      (1 to 4).map(i => ref(s"d$i", "OFLOXACIN (OFLOXACIN OTIC) SOLUTION [X]", date = f"Apr $i%02d, 2026"))
+    LabelChoice
+      .choose("ofloxacin", Set.empty, drops ++ tablets, 3, true, Set("t1", "d1", "d2", "d3"))
+      .map(_.setId) shouldBe Seq("t1", "t4", "t3")
+  }
+
   it should "keep the first biological product among many later ones" in {
     val later =
       (1 to 12).map(i => ref(s"l$i", "AMJEVITA (ADALIMUMAB-ATTO) INJECTION [AMGEN]", 5, f"Nov $i%02d, 2026"))
