@@ -21,9 +21,9 @@ final case class NegationCounts(negatedCorrect: Int, negated: Int, plainCorrect:
   * `sbt "pipeline/runMain medsignal.labeltext.eval.HoldoutReport"`. Writes nothing.
   *
   *   1. The extractor against `data/reference/fresh_labels/`, with the scorer of `labeltext.eval`.
-  *   1. The negation rules against `data/reference/negation_challenge/`, on the annotator's own words, so that
-  *      the result does not depend on the dictionary. Sentences with an even id were never used to write a
-  *      rule; those with an odd id were.
+  *   1. The negation rules against `data/reference/negation_challenge/`, on the annotator's own words, so
+  *      that the result does not depend on the dictionary. Sentences with an even id were never used to write
+  *      a rule; those with an odd id were.
   */
 object HoldoutReport {
 
@@ -33,7 +33,8 @@ object HoldoutReport {
     * out.
     */
   def mentions(sentences: Path, annotations: Path): Seq[ChallengeMention] = {
-    def rows(p: Path) = Files.readAllLines(p, UTF_8).asScala.toVector.filter(_.trim.nonEmpty).map(json.readTree)
+    def rows(p: Path) =
+      Files.readAllLines(p, UTF_8).asScala.toVector.filter(_.trim.nonEmpty).map(json.readTree)
     val texts = rows(sentences).map(n => n.get("id").asInt -> n.get("sentence").asText).toMap
     for {
       row <- rows(annotations)

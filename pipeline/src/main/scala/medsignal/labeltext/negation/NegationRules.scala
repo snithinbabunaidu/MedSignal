@@ -98,7 +98,22 @@ object NegationRules {
     * between the trigger and the mention shows that the sentence has left the list.
     */
   val listBreakers: Set[String] =
-    Set("is", "are", "was", "were", "has", "have", "had", "with", "who", "which", "that", "when", "may", "can")
+    Set(
+      "is",
+      "are",
+      "was",
+      "were",
+      "has",
+      "have",
+      "had",
+      "with",
+      "who",
+      "which",
+      "that",
+      "when",
+      "may",
+      "can"
+    )
 
   /** End the scope of a trigger. */
   val terminators: Set[String] = Set("but", "however", "although", "though", "except", ";")

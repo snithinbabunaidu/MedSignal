@@ -261,7 +261,8 @@ object Refinement {
       "complications of"
     ).map(_.split(' ').toSeq)
 
-    /** At most this many words between a cue and the condition ("patients with moderate to severe asthma"). */
+    /** At most this many words between a cue and the condition ("patients with moderate to severe asthma").
+      */
     private val Reach = 3
 
     private def cued(words: Words, m: TokenMatch): Boolean =

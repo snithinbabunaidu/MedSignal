@@ -61,7 +61,9 @@ object Negation {
 
       val pre = phrases.collect {
         case p
-            if p.kind == NegationRules.Pre && p.last < m1 && (m1 - p.last - 1 <= Window || listed(p.last + 1)) &&
+            if p.kind == NegationRules.Pre && p.last < m1 && (m1 - p.last - 1 <= Window || listed(
+              p.last + 1
+            )) &&
               !terminated(p.last + 1, m1 - 1) && !enclosed(p) =>
           (m1 - p.last - 1, 0, NegationHit(p.text, NegationRules.Pre))
       }
