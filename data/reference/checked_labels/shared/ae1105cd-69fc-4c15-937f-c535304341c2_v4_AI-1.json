@@ -1,0 +1,335 @@
+{
+  "setId": "ae1105cd-69fc-4c15-937f-c535304341c2",
+  "version": 4,
+  "annotator": "AI-1",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "IMMUNOSUPPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERADRENOCORTICISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ADRENAL SUPPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BONE DENSITY DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GROWTH DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLAUCOMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CATARACT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EOSINOPHILIC GRANULOMATOSIS WITH POLYANGIITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL CONGESTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RHINITIS ALLERGIC",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VIRAL UPPER RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROENTERITIS VIRAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OTITIS MEDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ORAL CANDIDIASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BACK PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NECK PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SYNCOPE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ABDOMINAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WEIGHT INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FRACTURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERTONIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MIGRAINE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ECCHYMOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INSOMNIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSGEUSIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPHONIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INFLUENZA LIKE ILLNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPEPSIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROENTERITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASTHENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARTHRALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COUGH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RHINITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TYPE I HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TYPE IV HYPERSENSITIVITY REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHOSPASM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DERMATITIS CONTACT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WHEEZING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ADRENAL INSUFFICIENCY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INTRAOCULAR PRESSURE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PSYCHOTIC DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AGGRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "IRRITABILITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NERVOUSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESTLESSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANXIETY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROAT IRRITATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONTUSION",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

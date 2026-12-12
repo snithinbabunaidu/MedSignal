@@ -1,0 +1,80 @@
+{
+  "setId": "7074cb65-77b3-45d2-8e8d-da8dc0f70bfd",
+  "version": 39,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ABNORMAL DREAMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ABNORMAL SLEEP-RELATED EVENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPNAGOGIC HALLUCINATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPNOPOMPIC HALLUCINATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LETHARGY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NIGHTMARE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PALPITATIONS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SLEEP PARALYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SLUGGISHNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SUICIDAL IDEATION",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "setId": "4c2a1403-3862-1efd-0a91-444989222b37",
+  "version": 6,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "AGITATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRAIN OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONFUSIONAL STATE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPEPSIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC ENZYME INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERKALAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LETHARGY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "METABOLIC ACIDOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PROTEINURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RENAL FAILURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RENAL IMPAIRMENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RENAL PAPILLARY NECROSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESPIRATORY ALKALOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "REYE'S SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SEIZURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TUBULOINTERSTITIAL NEPHRITIS",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

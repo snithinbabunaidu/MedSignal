@@ -1,0 +1,686 @@
+{
+  "setId": "a23e99c7-fb76-46d2-95af-e03d5a4d1f2c",
+  "version": 5,
+  "annotator": "AI-1",
+  "sectionsAnnotated": [
+    "34066-1",
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "DEATH",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "DEATH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "POST-INJECTION DELIRIUM SEDATION SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CEREBROVASCULAR ACCIDENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NEUROLEPTIC MALIGNANT SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRUG REACTION WITH EOSINOPHILIA AND SYSTEMIC SYMPTOMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "METABOLIC DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TARDIVE DYSKINESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ORTHOSTATIC HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FALL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LEUKOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NEUTROPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AGRANULOCYTOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPHAGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SEIZURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COGNITIVE DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MOTOR DYSFUNCTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TEMPERATURE REGULATION DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANTICHOLINERGIC EFFECT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERPROLACTINAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WEIGHT INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WAIST CIRCUMFERENCE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONSTIPATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPEPSIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TOOTHACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INCREASED APPETITE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COUGH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANXIETY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD PROLACTIN INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE ABSCESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE BRUISING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE DISCHARGE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE ERYTHEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE HAEMATOMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE INDURATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE INFLAMMATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE INJURY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE IRRITATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE NODULE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE PUSTULE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE SWELLING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE ULCER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AKATHISIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PSYCHOMOTOR HYPERACTIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESTLESSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSKINESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE TWITCHING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSTONIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE SPASMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHILLS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FACE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHOTOSENSITIVITY REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SUICIDE ATTEMPT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HANGOVER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SUDDEN DEATH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VASODILATATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ABDOMINAL DISTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TONGUE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ILEUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INTESTINAL OBSTRUCTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC STEATOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROMBOCYTOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD ALKALINE PHOSPHATASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERBILIRUBINAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOPROTEINAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OSTEOPOROSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ATAXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSARTHRIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LIBIDO DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "STUPOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EPISTAXIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PULMONARY OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ALOPECIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ACCOMMODATION DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY EYE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYDRIASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AMENORRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BREAST PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOMENORRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ERECTILE DYSFUNCTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MENORRHAGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "METRORRHAGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "POLYURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "POLLAKIURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY RETENTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MICTURITION URGENCY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MICTURITION DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TACHYCARDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRADYCARDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ALANINE AMINOTRANSFERASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GAMMA-GLUTAMYLTRANSFERASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC FAILURE",
+      "loinc": "34084-4",
+      "negated": true
+    },
+    {
+      "term": "EOSINOPHIL COUNT INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CREATINE PHOSPHOKINASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD URIC ACID INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEART RATE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTOID REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHOLESTATIC LIVER INJURY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MIXED LIVER INJURY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIABETIC COMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIABETIC KETOACIDOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRUG WITHDRAWAL SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERHIDROSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "JAUNDICE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PANCREATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRIAPISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESTLESS LEGS SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RHABDOMYOLYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SALIVARY HYPERSECRETION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPHEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PULMONARY EMBOLISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEEP VEIN THROMBOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CHOLESTEROL INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD TRIGLYCERIDES INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

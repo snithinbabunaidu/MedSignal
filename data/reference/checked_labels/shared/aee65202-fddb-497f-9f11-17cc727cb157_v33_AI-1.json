@@ -1,0 +1,160 @@
+{
+  "setId": "aee65202-fddb-497f-9f11-17cc727cb157",
+  "version": 33,
+  "annotator": "AI-1",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ARTHRALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHEST PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONJUNCTIVITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONSTIPATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FLATULENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERTONIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INSOMNIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LYMPHADENOPATHY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MALAISE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NECK PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NUCHAL RIGIDITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NERVOUSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VAGINAL INFLAMMATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ALANINE AMINOTRANSFERASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "JAUNDICE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TRANSAMINASES INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERBILIRUBINAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": true
+    },
+    {
+      "term": "WHITE BLOOD CELL COUNT DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SLEEP DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ABNORMAL BEHAVIOUR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

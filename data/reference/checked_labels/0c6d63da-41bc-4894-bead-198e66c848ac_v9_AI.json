@@ -1,0 +1,155 @@
+{
+  "setId": "0c6d63da-41bc-4894-bead-198e66c848ac",
+  "version": 9,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ADRENAL SUPPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASTHMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHOSPASM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CATARACT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHEST PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COLITIS ULCERATIVE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COUGH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPNOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ENDOMETRIOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROENTERITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLAUCOMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GROWTH DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMOPTYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERCORTICOIDISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "IMMUNOSUPPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INFLUENZA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LARGE INTESTINE POLYP",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ORAL CANDIDIASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VISION BLURRED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WHEEZING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

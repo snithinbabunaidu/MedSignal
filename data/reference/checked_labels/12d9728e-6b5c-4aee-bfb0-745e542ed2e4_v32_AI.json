@@ -1,0 +1,366 @@
+{
+  "setId": "12d9728e-6b5c-4aee-bfb0-745e542ed2e4",
+  "version": 32,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34066-1",
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "DEATH",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "HOSPITALISATION",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANXIETY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARRHYTHMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARTHRALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASTHMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ATRIAL FIBRILLATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BONE PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHOSPASM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHOSPASM PARADOXICAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHOKING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONJUNCTIVITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COUGH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEATH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DENTAL DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DERMATITIS CONTACT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPEPSIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EAR DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ECZEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EXTRASYSTOLES",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROINTESTINAL DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROINTESTINAL INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC ENZYME INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HOSPITALISATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INFLUENZA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "KERATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LARYNGEAL OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LARYNGOSPASM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MIGRAINE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE RIGIDITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE SPASMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCULOSKELETAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL CONGESTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NERVOUSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OROPHARYNGEAL CANDIDIASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OROPHARYNGEAL DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PALLOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PALPITATIONS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PARAESTHESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHOTOSENSITIVITY REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESPIRATORY TRACT INFECTION VIRAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RHINITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SALIVARY HYPOSECRETION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUS CONGESTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUS HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SLEEP DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "STRIDOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SUPRAVENTRICULAR TACHYCARDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TACHYCARDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROAT IRRITATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TRACHEITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TREMOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "UPPER RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

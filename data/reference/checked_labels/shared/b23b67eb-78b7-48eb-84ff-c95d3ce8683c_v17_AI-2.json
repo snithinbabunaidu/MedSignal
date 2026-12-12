@@ -1,0 +1,536 @@
+{
+  "setId": "b23b67eb-78b7-48eb-84ff-c95d3ce8683c",
+  "version": 17,
+  "annotator": "AI-2",
+  "sectionsAnnotated": [
+    "34066-1",
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "DEATH",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "CARDIAC FAILURE",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "SUDDEN DEATH",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "PNEUMONIA",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AMENORRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VISION BLURRED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SKIN REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "JAUNDICE CHOLESTATIC",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INFLUENZA LIKE ILLNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC STEATOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LEUKOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AGRANULOCYTOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OROPHARYNGEAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESTLESSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AGITATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FEELING JITTERY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INSOMNIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSTONIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE SPASMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROAT TIGHTNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPHAGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPNOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TONGUE MOVEMENT DISTURBANCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PARKINSONISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MASKED FACIES",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DROOLING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TREMOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PARKINSONIAN REST TREMOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COGWHEEL RIGIDITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PARKINSONIAN GAIT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TARDIVE DYSKINESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OPISTHOTONUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OCULOGYRIC CRISIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERREFLEXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AKATHISIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSKINESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GENERALISED TONIC-CLONIC SEIZURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PETIT MAL EPILEPSY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CSF PROTEIN ABNORMAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRAIN OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRUG EFFECT INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRUG EFFECT PROLONGED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL CONGESTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONSTIPATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ILEUS PARALYTIC",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EJACULATION DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ERECTILE DYSFUNCTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRIAPISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INTESTINAL ATONY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY RETENTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MIOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYDRIASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PSYCHOTIC DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CATATONIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CARDIAC ARREST",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PANCYTOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROMBOCYTOPENIC PURPURA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EOSINOPHILIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMOLYTIC ANAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "APLASTIC ANAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "JAUNDICE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHOLESTASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLYCOSURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GALACTORRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GYNAECOMASTIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MENSTRUATION IRREGULAR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PREGNANCY TEST FALSE POSITIVE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHOTOSENSITIVITY REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ERYTHEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ECZEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DERMATITIS EXFOLIATIVE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASTHMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LARYNGEAL OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTOID REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OEDEMA PERIPHERAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PARADOXICAL PRESSOR RESPONSE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERPYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INCREASED APPETITE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WEIGHT INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LUPUS-LIKE SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ACQUIRED PIGMENTED RETINOPATHY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SKIN HYPERPIGMENTATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CORNEAL EPITHELIOPATHY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LENS DISORDER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CORNEAL DEPOSITS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ELECTROCARDIOGRAM Q WAVE ABNORMAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ELECTROCARDIOGRAM T WAVE ABNORMAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRUG DEPENDENCE",
+      "loinc": "34084-4",
+      "negated": true
+    },
+    {
+      "term": "DRUG WITHDRAWAL SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SUDDEN DEATH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASPHYXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COUGH DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

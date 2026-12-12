@@ -1,0 +1,140 @@
+{
+  "setId": "d45fc842-2563-4421-86af-a55b3191e19b",
+  "version": 3,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ABDOMINAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CREATINE PHOSPHOKINASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CREATININE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FACE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FRACTURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROENTERITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "IMMUNE THROMBOCYTOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LYMPHOCYTE COUNT DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LYMPHOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OEDEMA PERIPHERAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PANCREATITIS ACUTE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SALMONELLA SEPSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SKIN EXFOLIATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TUBERCULOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "UPPER RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

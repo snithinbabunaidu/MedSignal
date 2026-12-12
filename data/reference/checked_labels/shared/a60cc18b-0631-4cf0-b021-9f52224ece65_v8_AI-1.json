@@ -1,0 +1,325 @@
+{
+  "setId": "a60cc18b-0631-4cf0-b021-9f52224ece65",
+  "version": 8,
+  "annotator": "AI-1",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "MYOPATHY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RHABDOMYOLYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "IMMUNE-MEDIATED NECROTISING MYOPATHY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC FUNCTION ABNORMAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLYCOSYLATED HAEMOGLOBIN INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD GLUCOSE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIARRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ALANINE AMINOTRANSFERASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC ENZYME INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARTHRALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PAIN IN EXTREMITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPEPSIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCULOSKELETAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE SPASMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INSOMNIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OROPHARYNGEAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MALAISE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ABDOMINAL DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ERUCTATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FLATULENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHOLESTASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NECK PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "JOINT SWELLING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TRANSAMINASES INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LIVER FUNCTION TEST ABNORMAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD ALKALINE PHOSPHATASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CREATINE PHOSPHOKINASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NIGHTMARE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EPISTAXIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VISION BLURRED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TINNITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WHITE BLOOD CELLS URINE POSITIVE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "JAUNDICE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIABETES MELLITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMORRHAGIC STROKE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PANCREATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC FAILURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TENDON RUPTURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYOSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NEUROPATHY PERIPHERAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AMNESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MEMORY IMPAIRMENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONFUSIONAL STATE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYASTHENIA GRAVIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OCULAR MYASTHENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INTERSTITIAL LUNG DISEASE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ERYTHEMA MULTIFORME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "STEVENS-JOHNSON SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TOXIC EPIDERMAL NECROLYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}
