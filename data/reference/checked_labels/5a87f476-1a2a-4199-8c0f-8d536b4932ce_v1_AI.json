@@ -1,0 +1,85 @@
+{
+  "setId": "5a87f476-1a2a-4199-8c0f-8d536b4932ce",
+  "version": 1,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ACUTE GENERALISED EXANTHEMATOUS PUSTULOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONVULSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ELECTROCARDIOGRAM QT PROLONGED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FIXED DRUG ERUPTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HALLUCINATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESPIRATORY DEPRESSION",
+      "loinc": "34084-4",
+      "negated": true
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TORSADE DE POINTES",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TREMOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

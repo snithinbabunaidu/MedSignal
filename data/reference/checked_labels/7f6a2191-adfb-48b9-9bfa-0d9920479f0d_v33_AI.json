@@ -1,0 +1,431 @@
+{
+  "setId": "7f6a2191-adfb-48b9-9bfa-0d9920479f0d",
+  "version": 33,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34066-1",
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "BRONCHOSPASM",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "HYPOTENSION",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "SYNCOPE",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34066-1",
+      "negated": false
+    },
+    {
+      "term": "ABDOMINAL PAIN UPPER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ALOPECIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGINA UNSTABLE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANXIETY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARTHRALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARTHRITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARTHROPOD BITE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASTHMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHOSPASM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHEST DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COUGH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEATH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DERMATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPNOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EAR PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EOSINOPHILIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EPISTAXIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FRACTURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FUNGAL INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROENTERITIS VIRAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION RELATED REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE BRUISING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE ERYTHEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE HAEMORRHAGE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE HYPOAESTHESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE INDURATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE INFLAMMATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE MASS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE SWELLING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE WARMTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ISCHAEMIC STROKE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LYMPHADENOPATHY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MIGRAINE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCULOSKELETAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MYOCARDIAL INFARCTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NEOPLASM MALIGNANT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OEDEMA PERIPHERAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OROPHARYNGEAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OTITIS MEDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PAIN IN EXTREMITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHARYNGITIS STREPTOCOCCAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PULMONARY EMBOLISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PULMONARY HYPERTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SERUM SICKNESS-LIKE REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUS HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SYNCOPE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROMBOCYTOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TOOTHACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TRANSIENT ISCHAEMIC ATTACK",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "UPPER RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VENOUS THROMBOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VIRAL INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VIRAL UPPER RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

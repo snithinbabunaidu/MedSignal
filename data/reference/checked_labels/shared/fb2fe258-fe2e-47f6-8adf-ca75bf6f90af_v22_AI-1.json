@@ -1,0 +1,175 @@
+{
+  "setId": "fb2fe258-fe2e-47f6-8adf-ca75bf6f90af",
+  "version": 22,
+  "annotator": "AI-1",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ANGINA PECTORIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TACHYCARDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARRHYTHMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NERVOUSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TREMOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MUSCLE SPASMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PALPITATIONS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MALAISE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INSOMNIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOKALAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "METABOLIC ACIDOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIARRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FACE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LIP OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TONGUE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EYE OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHARYNGEAL OEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OEDEMA MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BRONCHOSPASM",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

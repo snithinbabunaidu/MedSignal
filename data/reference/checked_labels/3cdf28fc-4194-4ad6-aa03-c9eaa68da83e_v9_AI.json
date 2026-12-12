@@ -1,0 +1,260 @@
+{
+  "setId": "3cdf28fc-4194-4ad6-aa03-c9eaa68da83e",
+  "version": 9,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "BALANOPOSTHITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CREATININE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CYSTITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEATH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEHYDRATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DERMATITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIABETIC KETOACIDOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS POSTURAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FEMUR FRACTURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FOURNIER'S GANGRENE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FRACTURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GENITAL INFECTION FUNGAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GENITOURINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLOMERULAR FILTRATION RATE DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMATOCRIT INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMOGLOBIN INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HIP FRACTURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOVOLAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "KETOACIDOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LIMB AMPUTATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LOW DENSITY LIPOPROTEIN INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MICTURITION URGENCY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NITRITE URINE PRESENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NOCTURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ORTHOSTATIC HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHIMOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "POLLAKIURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "POLYDIPSIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "POLYURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRESYNCOPE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS GENITAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYELONEPHRITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SEPSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SEPTIC SHOCK",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "STREPTOCOCCAL URINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THIRST",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TINEA CRURIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "UROSEPSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VAGINAL INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VERTIGO",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VERTIGO POSITIONAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VULVOVAGINAL CANDIDIASIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VULVOVAGINAL MYCOTIC INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VULVOVAGINAL PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

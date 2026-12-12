@@ -1,0 +1,230 @@
+{
+  "setId": "eede8a0c-5ae6-4166-84b3-12081405f08e",
+  "version": 36,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ADRENAL HAEMORRHAGE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ADRENOCORTICAL INSUFFICIENCY ACUTE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ALANINE AMINOTRANSFERASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ALOPECIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTOID REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTOID SHOCK",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ASTHMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD ALDOSTERONE DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BURNING SENSATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHILLS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COAGULATION TIME PROLONGED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONTUSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CYANOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GASTROINTESTINAL HAEMORRHAGE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMORRHAGE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMORRHAGE URINARY TRACT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPARIN RESISTANCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPARIN-INDUCED THROMBOCYTOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERKALAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERLIPIDAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE ERYTHEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE NECROSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INJECTION SITE ULCER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LACRIMATION INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OSTEOPOROSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OVARIAN HAEMORRHAGE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PAIN IN EXTREMITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PERIPHERAL ISCHAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRIAPISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYREXIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RETROPERITONEAL HAEMORRHAGE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RHINITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SKIN NECROSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROMBOCYTOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROMBOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VASOSPASM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

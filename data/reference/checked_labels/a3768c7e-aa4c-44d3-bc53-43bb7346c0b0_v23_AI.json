@@ -1,0 +1,150 @@
+{
+  "setId": "a3768c7e-aa4c-44d3-bc53-43bb7346c0b0",
+  "version": 23,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ACUTE HEPATIC FAILURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ARTHRALGIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CREATININE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CARDIAC FAILURE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHRONIC KIDNEY DISEASE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONSTIPATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CREATININE RENAL CLEARANCE DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIARRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLOMERULAR FILTRATION RATE DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEPATIC ENZYME INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ILEUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PANCREATITIS ACUTE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PEMPHIGOID",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RENAL IMPAIRMENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RHABDOMYOLYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "STEVENS-JOHNSON SYNDROME",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TUBULOINTERSTITIAL NEPHRITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "UPPER RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

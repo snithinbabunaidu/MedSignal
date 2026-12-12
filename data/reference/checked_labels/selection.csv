@@ -1,32 +1,32 @@
 setId,version,rxcui,ingredient,drugClass,assignedTo
 5777b8a8-ada6-4950-8548-43a1de11f075,14,1545653,empagliflozin,SGLT2 inhibitor,A
 39253ddd-0245-43b1-ad28-d5923983afb4,27,593411,sitagliptin,DPP-4 inhibitor,B
-6067b2ee-2171-49bb-aa07-1d401ebf4f2e,4,139462,moxifloxacin,Fluoroquinolone,A
+888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0,32,2551,ciprofloxacin,Fluoroquinolone,A
 3a2d1503-b816-40c9-9fac-7e03c5a3bcef,13,2591497,daridorexant,Sleep drug,B
 97935fd9-1d4a-43b6-a5d9-de994591187b,49,25480,gabapentin,Gabapentinoid,A
 44fcea33-8cfa-3a5c-e063-6394a90aafb2,3,41126,fluticasone,Asthma and allergy,B
 5d378add-f13d-40f2-99dc-0f2340ab44b7,19,10582,levothyroxine,Hospital common,A
 5f76e16f-0c24-454a-81af-4080b312c940,15,1373458,canagliflozin,SGLT2 inhibitor,B
 dfe327e8-f6ab-41e5-bdef-d520118cd83a,13,1100699,linagliptin,DPP-4 inhibitor,A
-888dc7f9-ad9c-4c00-8d50-8ddfd9bd27c0,32,2551,ciprofloxacin,Fluoroquinolone,B
-2d934da3-bd77-4470-e063-6294a90a64f5,1,39993,zolpidem,Sleep drug,A
+fb77637a-88d9-4aea-958f-e270030ce30d,21,1927663,delafloxacin,Fluoroquinolone,B
+747949c5-2c91-4909-8a07-71b6826f8e97,1,39993,zolpidem,Sleep drug,A
 d4734e7d-5079-455e-8ff5-8f4539c998a9,19,187832,pregabalin,Gabapentinoid,B
 5a87f476-1a2a-4199-8c0f-8d536b4932ce,1,5553,hydroxyzine,Asthma and allergy,A
 42bdd912-2393-44c4-b7e0-47672ca28991,1,1991302,semaglutide,Hospital common,B
 1a46614e-05f6-421a-b6f4-d6f8760d643a,13,2638675,sotagliflozin,SGLT2 inhibitor,A
 a3768c7e-aa4c-44d3-bc53-43bb7346c0b0,23,1368001,alogliptin,DPP-4 inhibitor,B
-fb77637a-88d9-4aea-958f-e270030ce30d,21,1927663,delafloxacin,Fluoroquinolone,A
+15a80e60-5d8b-4085-ba4c-7616af1ac96b,5,82122,levofloxacin,Fluoroquinolone,A
 a1e3b4bf-22e9-430a-a768-4d86ae886c9e,23,4077,estazolam,Sleep drug,B
 6cf8da77-4272-4f88-9e5c-e83cfd80e9e9,1,87636,fexofenadine,Asthma and allergy,A
 08a65cf4-7749-4ceb-6895-8f4805e2b01f,1621,40254,valproate,Hospital common,B
 ef9e9c8c-5460-4193-952a-0c249dd071bd,3,1488564,dapagliflozin,SGLT2 inhibitor,A
 d45fc842-2563-4421-86af-a55b3191e19b,3,857974,saxagliptin,DPP-4 inhibitor,B
-93ed9f70-b44f-496b-bdfc-c1bd5f1c260b,3,7623,ofloxacin,Fluoroquinolone,A
+222e661d-e956-441a-a02b-b70e0f05c328,6,139462,moxifloxacin,Fluoroquinolone,A
 43ac81cb-1e3f-4d44-86bd-13db2721d060,2,74667,zaleplon,Sleep drug,B
 482dcc92-b47f-4ea6-854a-f5ac2aea7842,6,88249,montelukast,Asthma and allergy,A
 eede8a0c-5ae6-4166-84b3-12081405f08e,36,5224,heparin,Hospital common,B
 e6f3e718-bb99-48f1-ab94-b9f0af05fed6,17,1992672,ertugliflozin,SGLT2 inhibitor,A
-139f86a4-75c5-4304-894c-8f8b8a396c78,2,82122,levofloxacin,Fluoroquinolone,B
+93ed9f70-b44f-496b-bdfc-c1bd5f1c260b,3,7623,ofloxacin,Fluoroquinolone,B
 7074cb65-77b3-45d2-8e8d-da8dc0f70bfd,39,2272403,lemborexant,Sleep drug,A
 573770f6-b76e-f6ba-e063-6294a90aa54d,5,20610,cetirizine,Asthma and allergy,B
 37241e87-4af4-4dc3-a1aa-ea6f20d8dc40,51,68149,mycophenolate mofetil,Hospital common,A
@@ -46,12 +46,12 @@ e5b72731-1acb-45b7-9c13-290ad12d3951,22,1547099,suvorexant,Sleep drug,A
 483bd97f-c4d0-4e23-aaa8-6334f4471e0c,34,32937,paroxetine,Hospital common,A
 9de82310-70e8-47b9-b1fc-6c6848b99455,20,596205,ramelteon,Sleep drug,B
 0c6d63da-41bc-4894-bead-198e66c848ac,9,108118,mometasone,Asthma and allergy,A
-581c288f-8015-40ef-a4c3-683c96db193d,10,612865,tocilizumab,Hospital common,B
+f4853677-1622-4037-688b-fdf533a11d96,74,283742,esomeprazole,Hospital common,B
 f8ca4773-e201-4cb9-8869-5ee07ba1d0bf,11,10767,triazolam,Sleep drug,A
 7f6a2191-adfb-48b9-9bfa-0d9920479f0d,33,302379,omalizumab,Asthma and allergy,B
-f4853677-1622-4037-688b-fdf533a11d96,74,283742,esomeprazole,Hospital common,shared
-aee65202-fddb-497f-9f11-17cc727cb157,33,40575,zileuton,Asthma and allergy,shared
 a23e99c7-fb76-46d2-95af-e03d5a4d1f2c,5,61381,olanzapine,Hospital common,shared
+aee65202-fddb-497f-9f11-17cc727cb157,33,40575,zileuton,Asthma and allergy,shared
+2e5365ff-cb2a-4b16-b2c7-e35c6bf2de13,53,612865,tocilizumab,Hospital common,shared
 cada897a-264e-450d-ae00-36e7fe747080,17,1347,beclomethasone,Asthma and allergy,shared
 a60cc18b-0631-4cf0-b021-9f52224ece65,8,83367,atorvastatin,Hospital common,shared
 fb2fe258-fe2e-47f6-8adf-ca75bf6f90af,22,25255,formoterol,Asthma and allergy,shared

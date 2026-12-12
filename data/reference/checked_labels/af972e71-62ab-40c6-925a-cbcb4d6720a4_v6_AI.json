@@ -1,0 +1,260 @@
+{
+  "setId": "af972e71-62ab-40c6-925a-cbcb4d6720a4",
+  "version": 6,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ABDOMINAL DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "AGRANULOCYTOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC SHOCK",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHEST DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CHILLS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONFUSIONAL STATE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONSTIPATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CONVULSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COORDINATION ABNORMAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DECREASED APPETITE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIARRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIPLOPIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY THROAT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EUPHORIC MOOD",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EXTRASYSTOLES",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HAEMOLYTIC ANAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERHIDROSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOTENSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INSOMNIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "IRRITABILITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LABYRINTHITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MENSTRUATION IRREGULAR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL CONGESTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL DRYNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NERVOUSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NEURITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PALPITATIONS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PARAESTHESIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHOTOSENSITIVITY REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "POLLAKIURIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RESTLESSNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SEDATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TACHYCARDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "THROMBOCYTOPENIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TINNITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TREMOR",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY RETENTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VERTIGO",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VISION BLURRED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WHEEZING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

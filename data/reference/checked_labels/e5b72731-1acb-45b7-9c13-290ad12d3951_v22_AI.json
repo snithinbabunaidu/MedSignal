@@ -1,0 +1,125 @@
+{
+  "setId": "e5b72731-1acb-45b7-9c13-290ad12d3951",
+  "version": 22,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ABNORMAL DREAMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ABNORMAL SLEEP-RELATED EVENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANXIETY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BLOOD CHOLESTEROL INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "COUGH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIARRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DRY MOUTH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FALL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPNAGOGIC HALLUCINATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPNOPOMPIC HALLUCINATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PALPITATIONS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PSYCHOMOTOR HYPERACTIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SLEEP PARALYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SUICIDAL IDEATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TACHYCARDIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "UPPER RESPIRATORY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

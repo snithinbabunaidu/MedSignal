@@ -1,0 +1,165 @@
+{
+  "setId": "44fcea33-8cfa-3a5c-e063-6394a90aafb2",
+  "version": 3,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ABDOMINAL DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ACUTE SINUSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ADRENAL SUPPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANAPHYLACTIC REACTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "BONE DENSITY DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CATARACT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CENTRAL SEROUS CHORIORETINOPATHY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DYSPHONIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "EPISTAXIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLAUCOMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERCORTICOIDISM",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "IMMUNOSUPPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "INTRAOCULAR PRESSURE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL CONGESTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL DRYNESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL MUCOSAL EROSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL MUCOSAL ULCER",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASAL SEPTUM ULCERATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NASOPHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "OROPHARYNGEAL PAIN",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PHARYNGITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PRURITUS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SINUSITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TOOTHACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "WEIGHT INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

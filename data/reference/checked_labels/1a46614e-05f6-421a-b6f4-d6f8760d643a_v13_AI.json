@@ -1,0 +1,75 @@
+{
+  "setId": "1a46614e-05f6-421a-b6f4-d6f8760d643a",
+  "version": 13,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "BLOOD CREATININE INCREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIABETIC KETOACIDOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIARRHOEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FOURNIER'S GANGRENE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GENITAL INFECTION FUNGAL",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "GLOMERULAR FILTRATION RATE DECREASED",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOGLYCAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPOVOLAEMIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "KETOACIDOSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PYELONEPHRITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URINARY TRACT INFECTION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "UROSEPSIS",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}

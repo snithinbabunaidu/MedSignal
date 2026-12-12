@@ -1,0 +1,155 @@
+{
+  "setId": "3a2d1503-b816-40c9-9fac-7e03c5a3bcef",
+  "version": 13,
+  "annotator": "AI",
+  "sectionsAnnotated": [
+    "34084-4"
+  ],
+  "reactions": [
+    {
+      "term": "ABNORMAL DREAMS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ABNORMAL SLEEP-RELATED EVENT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "ANGIOEDEMA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "CATAPLEXY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DEPRESSION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "DIZZINESS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "FATIGUE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEAD DISCOMFORT",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSENSITIVITY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPERSOMNIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPNAGOGIC HALLUCINATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "HYPNOPOMPIC HALLUCINATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LABYRINTHITIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "LETHARGY",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MIGRAINE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "MIGRAINE WITH AURA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "NIGHTMARE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "PROCEDURAL NAUSEA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "RASH",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SEDATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SLEEP PARALYSIS",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SOMNOLENCE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "SUICIDAL IDEATION",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "TENSION HEADACHE",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "URTICARIA",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VERTIGO",
+      "loinc": "34084-4",
+      "negated": false
+    },
+    {
+      "term": "VOMITING",
+      "loinc": "34084-4",
+      "negated": false
+    }
+  ]
+}
