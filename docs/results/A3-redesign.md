@@ -9,7 +9,7 @@ Checked on 2026-12-11 in a Chromium browser at 1280 × 900 and 390 × 844, again
 - Palette: plum `#372F36`, linen `#F2ECE5`, rust `#9F553C` (the one accent), maple `#B29762`, cement `#8D8C7D`, avocado `#C0C26B`.
 - Chart series: rust `#9F553C`, olive `#948A1C`, violet `#5F5A9E`, checked for colour-vision deficiency and 3:1 contrast.
 - Type: Poppins 400 to 700, bundled in `web/fonts/` (SIL Open Font License, `fonts/LICENSE.txt`). Columns of figures use a system face, because Poppins has no equal-width digits.
-- Shape: cut corners on cards, buttons and status tags.
+- Shape: rounded corners on cards and controls, pill-shaped status tags.
 - Motion: cross-fade between pages, staggered entry, bars and lines that grow in. All of it is off when the reader asks for reduced motion.
 - Every status is written as text as well as coloured. Empty tables and panels say why they are empty.
 
