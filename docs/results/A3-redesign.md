@@ -11,6 +11,7 @@ Checked on 2026-12-11 in a Chromium browser at 1280 × 900 and 390 × 844, again
 - Type: Poppins 400 to 700, bundled in `web/fonts/` (SIL Open Font License, `fonts/LICENSE.txt`). Columns of figures use a system face, because Poppins has no equal-width digits.
 - Shape: rounded corners on cards and controls, pill-shaped status tags.
 - Motion: cross-fade between pages, staggered entry, bars and lines that grow in. All of it is off when the reader asks for reduced motion.
+- Icon: `web/icons/medsignal.png`, the browser tab icon and the header logo.
 - Every status is written as text as well as coloured. Empty tables and panels say why they are empty.
 
 The page file names and the existing API calls are unchanged.
