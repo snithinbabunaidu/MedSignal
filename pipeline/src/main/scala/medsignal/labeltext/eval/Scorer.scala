@@ -47,6 +47,13 @@ object Scorer {
     )
   }
 
+  /** The false positives (extracted only) and the false negatives (checked only), compared on the key. */
+  def misses(checked: Set[Item], extracted: Set[Item]): (Set[Item], Set[Item]) = {
+    val c = checked.map(_.key)
+    val e = extracted.map(_.key)
+    (extracted.filterNot(i => c(i.key)), checked.filterNot(i => e(i.key)))
+  }
+
   /** 0.0 when the denominator is zero. */
   def ratio(n: Long, d: Long): Double = if (d == 0L) 0.0 else n.toDouble / d.toDouble
 
