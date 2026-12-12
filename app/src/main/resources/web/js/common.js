@@ -180,7 +180,7 @@ const MedSignal = (() => {
     const nav = el("nav", { "aria-label": "Main" },
       NAV.map(([href, label]) => el("a", { href, "aria-current": href === active ? "page" : null, text: label })));
     const brand = el("a", { class: "brand", href: "index.html", "aria-label": "MedSignal, medication safety signals: Today" }, [
-      el("span", { class: "logo" }, icon("pulse")),
+      el("img", { class: "logo", src: "icons/medsignal.png", alt: "", width: "38", height: "38" }),
       el("span", {}, [el("span", { class: "name", text: "MedSignal" }), el("small", { text: "Medication safety signals" })]),
     ]);
     const top = el("header", { class: "top" }, [brand, nav, el("div", { class: "user", id: "user-box" })]);

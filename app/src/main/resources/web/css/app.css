@@ -152,17 +152,15 @@ header.top .brand {
   font-size: 1.1rem;
 }
 header.top .brand:hover { color: var(--linen); }
-header.top .brand .logo { border-radius: 10px;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  background: var(--avocado);
-  color: var(--plum);
+header.top .brand .logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  /* the icon's own plum matches the bar, so a light edge keeps its shape visible */
+  box-shadow: 0 0 0 1px rgba(242, 236, 229, 0.3);
   transition: transform var(--slow) var(--ease);
 }
 header.top .brand:hover .logo { transform: scale(1.08); }
-header.top .brand .logo svg { width: 20px; height: 20px; }
 header.top .brand small { display: block; font-size: 0.6875rem; font-weight: 400; color: #c9bfc7; line-height: 1.2; }
 header.top .brand span.name { display: block; line-height: 1.15; }
 header.top nav { display: flex; gap: var(--s-1); align-items: center; }
