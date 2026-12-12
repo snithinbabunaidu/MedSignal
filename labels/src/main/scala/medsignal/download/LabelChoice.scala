@@ -26,13 +26,21 @@ object LabelChoice:
     *   the labels were found by the ingredient's RxNorm id, so a title that does not name the ingredient is
     *   still a label of it (Depakote names divalproex sodium, not valproate). Found by name, such a title is
     *   another drug (esomeprazole for omeprazole) and goes last.
+    * @param held
+    *   set ids of this ingredient already downloaded. Within each group, among labels that are equal on the
+    *   ingredient and on the route, they come before labels not yet held, so the choice does not move from
+    *   day to day as new copies are published: a daily run then fetches only new versions of the labels it
+    *   has. Being held never outranks the ingredient or the route: a data folder that holds only ear drops of
+    *   ofloxacin still fetches the tablets. The first trade-named label also keeps its place, so a new brand
+    *   label still reaches the reference choice.
     */
   def choose(
       ingredient: String,
       brandIds: Set[String],
       refs: Seq[SplRef],
       limit: Int,
-      sameIngredient: Boolean = false
+      sameIngredient: Boolean = false,
+      held: Set[String] = Set.empty
   ): Seq[SplRef] =
     if limit <= 0 || refs.size <= limit then refs
     else
@@ -44,10 +52,15 @@ object LabelChoice:
       // tablet. Among labels under the ingredient's name, a tablet also comes before a bare SOLUTION.
       val local = (r: SplRef) => if localUse(r.title) then 1 else 0
       val use = (r: SplRef) => form(r.title)
-      val rankedBrands =
-        trade.sortBy(r => (rank(r), local(r), later(r), -day(r), r.setId)) ++
-          plain.sortBy(r => (rank(r), use(r), -r.currentVersion, -day(r), r.setId))
-      val rankedGenerics = generics.sortBy(r => (rank(r), use(r), -day(r), r.setId))
+      // held comes after the ingredient and the route, and before the date
+      val notHeld = (r: SplRef) => if held(r.setId) then 0 else 1
+      val rankedTrade = trade.sortBy(r => (rank(r), local(r), later(r), -day(r), r.setId))
+      val otherTrade =
+        rankedTrade.drop(1).sortBy(r => (rank(r), local(r), notHeld(r), later(r), -day(r), r.setId))
+      val rankedPlain =
+        plain.sortBy(r => (rank(r), use(r), notHeld(r), -r.currentVersion, -day(r), r.setId))
+      val rankedBrands = rankedTrade.take(1) ++ otherTrade ++ rankedPlain
+      val rankedGenerics = generics.sortBy(r => (rank(r), use(r), notHeld(r), -day(r), r.setId))
       val genericCount = math.min(rankedGenerics.size, math.max(genericPlaces(limit), limit - brands.size))
       rankedBrands.take(limit - genericCount) ++ rankedGenerics.take(genericCount)
 

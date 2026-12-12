@@ -122,4 +122,66 @@ class TrialEvidenceBuilderSpec extends AnyFlatSpec with should.Matchers with Spa
     m shouldBe MatchRate(signals = 3, signalsWithEvidence = 1, terms = 2, termsMatched = 1)
     m.signalShare.get shouldBe (1.0 / 3) +- 1e-9
   }
+
+  it should "write American trial terms the British way when that is a known FAERS term" in {
+    val known = Seq("DIARRHOEA", "ANAEMIA", "NAUSEA").toDS()
+    val e = TrialEvidenceBuilder
+      .build(
+        Seq(
+          row("NCT01", "arm 1", "Diarrhea", 5, 100),
+          row("NCT02", "arm 1", "DIARRHOEA", 2, 50),
+          row("NCT01", "arm 1", "Anemia", 1, 100),
+          row("NCT01", "arm 1", "Hematoma", 1, 100)
+        ).toDS(),
+        Some(known)
+      )
+      .collect()
+      .map(e => e.term -> e)
+      .toMap
+    e.keySet shouldBe Set("DIARRHOEA", "ANAEMIA", "HEMATOMA")
+    e("DIARRHOEA").trials shouldBe 2L
+    e("DIARRHOEA").affected shouldBe 7L
+  }
+
+  it should "keep the exact terms without known terms" in {
+    build(row("NCT01", "arm 1", "Diarrhea", 5, 100)).keySet shouldBe Set((Drug, "DIARRHEA"))
+  }
+
+  behavior of "Spelling.british"
+
+  it should "write the common American spellings the British way" in {
+    Seq(
+      "DIARRHEA" -> "DIARRHOEA",
+      "ANEMIA" -> "ANAEMIA",
+      "DYSPNEA" -> "DYSPNOEA",
+      "HYPERGLYCEMIA" -> "HYPERGLYCAEMIA",
+      "HYPOKALEMIA" -> "HYPOKALAEMIA",
+      "PARESTHESIA" -> "PARAESTHESIA",
+      "HEMATURIA" -> "HAEMATURIA",
+      "GASTROESOPHAGEAL REFLUX DISEASE" -> "GASTROOESOPHAGEAL REFLUX DISEASE",
+      "EDEMA PERIPHERAL" -> "OEDEMA PERIPHERAL",
+      "MYOCARDIAL ISCHEMIA" -> "MYOCARDIAL ISCHAEMIA",
+      "SLEEP APNEA SYNDROME" -> "SLEEP APNOEA SYNDROME",
+      "ESOPHAGITIS" -> "OESOPHAGITIS",
+      "GASTROINTESTINAL HEMORRHAGE" -> "GASTROINTESTINAL HAEMORRHAGE",
+      "HYPOHEMOGLOBINEMIA" -> "HYPOHAEMOGLOBINAEMIA"
+    ).foreach { case (us, gb) => Spelling.british(us) shouldBe gb }
+  }
+
+  it should "leave British spellings and other words alone" in {
+    Seq(
+      "DIARRHOEA",
+      "ANAEMIA",
+      "OEDEMA",
+      "OESOPHAGITIS",
+      "HAEMORRHAGE",
+      "NAUSEA",
+      "FEVER",
+      "CHEMOTHERAPY",
+      "GASTROOESOPHAGEAL REFLUX DISEASE",
+      "LYMPHOEDEMA"
+    )
+      .foreach(t => Spelling.british(t) shouldBe t)
+    Spelling.british(null) shouldBe null
+  }
 }
