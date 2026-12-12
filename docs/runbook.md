@@ -87,7 +87,7 @@ The 10 rejects are infliximab label versions ([data issues](data-issues.md), row
 
 `run full` runs 37 stages (`run full --dry-run` on 2026-12-10), the last of them `publish.serving`. RxNorm, recalls and trials are fetched by their own stages (`raw.rxnorm`, `raw.recalls`, `raw.trials`). Medicare Part D files are placed by hand in `data/raw/partd`, because their link changes with each release; without them `raw.partd` loads nothing.
 
-**Duration.** A full run has not been timed end to end. The slowest stages, timed one at a time on an Apple M4 with 16 GB, are `raw.faers` 663 s, `raw.trials` 136 s and `raw.rxnorm` 116 s.
+**Duration.** About 22 minutes on an Apple M4 with 16 GB, with the FAERS and label files already on disk (21 min 57 s on 2026-12-11, [C1](results/C1.md#full-run-timed-end-to-end-2026-12-11)). The slowest stages are `raw.faers` 648 s, `raw.trials` 127 s and `raw.rxnorm` 114 s.
 
 ## 3. Daily run (labels)
 
