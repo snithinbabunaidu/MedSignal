@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drug · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body data-page="drug.html">
 <main>
-<h1 id="title">Drug</h1>
-<p class="lead" id="subtitle"></p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow"><a href="signals.html">Signals</a> / Drug</p>
+    <h1 id="title">Drug</h1>
+    <p class="lead" id="subtitle"></p>
+  </div>
+</div>
 <div id="disclaimer"></div>
 <div class="grid two">
   <section class="panel" aria-labelledby="list-h">
@@ -25,10 +31,10 @@
     <h2 id="evidence-h">Label evidence</h2>
     <div id="evidence"><p class="muted">Select a signal.</p></div>
     <h3>Triage</h3>
-    <div id="triage-box">
-      <label for="note" class="small muted">Note (optional)</label><br>
-      <textarea id="note" rows="2" cols="50"></textarea>
-      <div class="triage" style="margin-top:0.4rem">
+    <div id="triage-box" class="triage-box">
+      <label for="note">Note (optional)</label>
+      <textarea id="note" rows="2"></textarea>
+      <div class="triage">
         <button type="button" data-decision="review">Review</button>
         <button type="button" data-decision="escalate">Escalate</button>
         <button type="button" data-decision="dismiss">Dismiss</button>

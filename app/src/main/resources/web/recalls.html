@@ -4,15 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recalls · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body data-page="recalls.html">
 <main>
-<h1>Recalls</h1>
-<p class="lead">Open recalls of formulary drugs, newest report first.</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">FDA enforcement</p>
+    <h1>Recalls</h1>
+    <p class="lead">Open recalls of formulary drugs, newest report first.</p>
+  </div>
+</div>
 <form class="filters" onsubmit="return false">
-  <label for="unresolved" style="flex-direction:row;align-items:center;gap:0.4rem;color:var(--ink)"><input type="checkbox" id="unresolved"> Show recalls no formulary drug was found for</label>
-  <span class="muted small" id="count" aria-live="polite"></span>
+  <label for="unresolved" class="check"><input type="checkbox" id="unresolved"> Show recalls no formulary drug was found for</label>
+  <span class="count" id="count" aria-live="polite"></span>
 </form>
 <div class="table-wrap"><table id="recalls">
   <thead><tr><th scope="col">Drug</th><th scope="col">Class</th><th scope="col">Status</th><th scope="col">Reason</th><th scope="col">Product</th><th scope="col">Firm</th><th scope="col">Initiated</th><th scope="col">FDA record</th></tr></thead>
