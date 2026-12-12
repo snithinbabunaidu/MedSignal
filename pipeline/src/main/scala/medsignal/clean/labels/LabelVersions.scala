@@ -85,10 +85,23 @@ object LabelVersions {
       .dropDuplicates("setId", "version", "effectiveDate", "activeIngredients", "isBrand")
   }
 
-  /** The resolved ingredients of each version, through `DrugIdentity.ensureResolved`. */
+  /** Ingredients a kit lists next to the drug that are not part of it: the alcohol prep pads of an injection
+    * kit (HUMIRA lists ADALIMUMAB and ISOPROPYL ALCOHOL) and a diluent (water, sodium chloride, the benzyl
+    * alcohol of bacteriostatic water). Counted as ingredients, they make the drug's own label a combination,
+    * and it can never be the reference label.
+    */
+  val KitParts: Set[String] = Set("ISOPROPYL ALCOHOL", "WATER", "SODIUM CHLORIDE", "BENZYL ALCOHOL")
+
+  /** The ingredients that count: without the kit parts, unless nothing else is left. */
+  def drugIngredients(names: Seq[String]): Seq[String] = {
+    val drugs = names.filterNot(n => KitParts(n.trim.toUpperCase))
+    if (drugs.nonEmpty) drugs else names
+  }
+
+  /** The resolved ingredients of each version, through `DrugIdentity.ensureResolved`, without kit parts. */
   def ingredients(meta: Dataset[VersionMeta])(implicit spark: SparkSession): Dataset[VersionIngredients] = {
     import spark.implicits._
-    val names = meta.flatMap(_.activeIngredients)
+    val names = meta.flatMap(m => drugIngredients(m.activeIngredients))
     val xref = DrugIdentity
       .ensureResolved(names.distinct())
       .filter(col("rxcui").isNotNull)
@@ -99,7 +112,8 @@ object LabelVersions {
       .toMap
     val resolved = spark.sparkContext.broadcast(xref)
     meta.map { m =>
-      val found = m.activeIngredients.map(n => resolved.value.getOrElse(DrugNames.key(n), Seq.empty))
+      val found =
+        drugIngredients(m.activeIngredients).map(n => resolved.value.getOrElse(DrugNames.key(n), Seq.empty))
       VersionIngredients(
         m.setId,
         m.version,
@@ -139,10 +153,14 @@ object LabelVersions {
 
   private def numeric(rxcui: String): (Long, String) = (Try(rxcui.toLong).getOrElse(Long.MaxValue), rxcui)
 
-  /** Every version checked, with the reference flag set. */
-  def build(sections: Dataset[LabelSection], formulary: Set[String], runId: String)(implicit
-      spark: SparkSession
-  ): (Dataset[LabelVersion], Dataset[Reject]) = {
+  /** Every version checked, with the reference flag set. `names` maps a formulary `rxcui` to its ingredient.
+    */
+  def build(
+      sections: Dataset[LabelSection],
+      formulary: Set[String],
+      runId: String,
+      names: Map[String, String] = Map.empty
+  )(implicit spark: SparkSession): (Dataset[LabelVersion], Dataset[Reject]) = {
     import spark.implicits._
     val m = meta(sections)
     val found = ingredients(m)
@@ -151,6 +169,6 @@ object LabelVersions {
       .joinWith(found, m("setId") === found("setId") && m("version") === found("version"))
       .map { case (meta, ingredients) => check(meta, ingredients, listed.value, runId) }
     val rows = checked.flatMap(_.row)
-    (ReferenceLabel.mark(rows, ReferenceLabel.routes(sections)), checked.flatMap(_.reject))
+    (ReferenceLabel.mark(rows, ReferenceLabel.routes(sections), names), checked.flatMap(_.reject))
   }
 }
