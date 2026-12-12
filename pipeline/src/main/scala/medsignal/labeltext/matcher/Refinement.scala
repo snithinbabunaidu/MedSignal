@@ -176,8 +176,20 @@ object Refinement {
         overlaps(m, f) && (m.firstToken < f.firstToken || m.lastToken > f.lastToken)
 
       val open = found.filterNot(f => matches.exists(says(_, f)))
+      /* The word right after the measurement, in the same clause, outranks an earlier one: "weight loss and
+       * weight gain".
+       */
+      def next(f: TokenMatch): Option[Boolean] = {
+        val i = f.lastToken + 1
+        if (i >= words.tokens.length || words.gap(f.lastToken).exists(c => ",;:.".indexOf(c.toInt) >= 0)) None
+        else if (Up(words.surface(i))) Some(true)
+        else if (Down(words.surface(i))) Some(false)
+        else None
+      }
+
       val resolved = open.flatMap { f =>
-        val up = direction(words, f.firstToken - 1, -1, measured)
+        val up = next(f)
+          .orElse(direction(words, f.firstToken - 1, -1, measured))
           .orElse(direction(words, f.lastToken + 1, 1, measured))
         up.flatMap(u => trie.lookup(Normalizer.key(s"${f.term} ${if (u) "increased" else "decreased"}")))
           .orElse(
@@ -194,8 +206,25 @@ object Refinement {
   object ClauseBounds extends MatchRule {
     val name = "clause punctuation"
 
+    private val Marks = ",;:()[]"
+
     def apply(trie: Trie, words: Words, matches: Seq[TokenMatch]): Seq[TokenMatch] =
-      matches.filterNot(m => words.punctuated(m.firstToken, m.lastToken, ",;:()[]"))
+      matches.flatMap { m =>
+        if (!words.punctuated(m.firstToken, m.lastToken, Marks)) Seq(m) else within(trie, words, m)
+      }
+
+    /** The matches inside each clause of a match that crosses one, so that its words are not lost. */
+    private def within(trie: Trie, words: Words, m: TokenMatch): Seq[TokenMatch] = {
+      val starts = m.firstToken +:
+        (m.firstToken until m.lastToken)
+          .filter(i => words.punctuated(i, i + 1, Marks))
+          .map(_ + 1)
+      starts.zip(starts.drop(1) :+ (m.lastToken + 1)).flatMap { case (from, until) =>
+        Matcher
+          .matchTokens(trie, words.tokens.slice(from, until).map(_.norm))
+          .map(t => TokenMatch(t.firstToken + from, t.lastToken + from, t.term))
+      }
+    }
   }
 
   /** A condition that describes who was treated, or why, is not a reaction: "patients with asthma". */
@@ -296,7 +325,20 @@ object Refinement {
     }
   }
 
-  val all: Seq[MatchRule] = Seq(Headings, Measurements, ClauseBounds, Population, Comparator, Definitions)
+  /** A line that only points to the indications ("Acute sinusitis [see Indications and Usage (1.12)]") names
+    * what the drug treats.
+    */
+  object IndicationPointers extends MatchRule {
+    val name = "indication pointers"
+
+    private val Pointer = Pattern.compile("see\\s+indications(\\s+and\\s+usage)?", Pattern.CASE_INSENSITIVE)
+
+    def apply(trie: Trie, words: Words, matches: Seq[TokenMatch]): Seq[TokenMatch] =
+      if (Pointer.matcher(words.text).find()) Seq.empty else matches
+  }
+
+  val all: Seq[MatchRule] =
+    Seq(Headings, Measurements, ClauseBounds, Population, Comparator, Definitions, IndicationPointers)
 
   def apply(rules: Seq[MatchRule], trie: Trie, words: Words, matches: Seq[TokenMatch]): Seq[TokenMatch] =
     rules.foldLeft(matches)((acc, rule) => rule.apply(trie, words, acc))
