@@ -18,7 +18,7 @@
   function components_(s) {
     M.clear(components);
     const facts = [
-      ["Cases (a)", s.a], ["PRR", M.fmt(s.prr, 2)], ["Chi-square", M.fmt(s.chiSquare, 1)],
+      ["Cases (a)", M.int(s.a)], ["PRR", M.fmt(s.prr, 2)], ["Chi-square", M.fmt(s.chiSquare, 1)],
       ["ROR (95% CI)", `${M.fmt(s.ror, 2)} (${M.fmt(s.rorLower, 2)} to ${M.fmt(s.rorUpper, 2)})`],
       ["Serious share", M.percent(s.seriousShare)], ["Growth, 4 quarters", M.fmt(s.growth4q, 2)],
       ["Score", M.fmt(s.score, 3)], ["First flagged", s.firstFlaggedQuarter ?? "–"],
@@ -47,7 +47,8 @@
       evidence.append(el("ul", {}, s.sectionsSearched.map(code => el("li", { text: M.sectionName(code) }))));
       if (s.decidingSetId) evidence.append(el("p", { class: "small muted", text: `Reference label ${s.decidingSetId}, version ${s.decidingVersion}` }));
     } else {
-      evidence.append(el("p", { text: "No reference label was found for this drug, so the label could not be searched." }));
+      evidence.append(M.empty("No reference label was found for this drug.",
+        "The label could not be searched, so this signal is neither on nor off the label."));
     }
   }
 
@@ -68,7 +69,8 @@
     } catch (e) { return; /* not available */ }
     if (selected !== s || !Array.isArray(rows)) return;
     if (rows.length === 0) {
-      box.append(el("p", { class: "empty", text: "Not reported under this exact term in the posted trial results we have. Trial terms are matched exactly, so a differently worded term is missed." }));
+      box.append(M.empty("Not reported under this exact term in the posted trial results we have.",
+        "Trial terms are matched exactly, so a differently worded term is missed."));
     } else {
       box.append(el("ul", { class: "plain" }, rows.map(t => el("li", {}, [
         `${t.affected} of ${t.atRisk} participants affected in ${t.trials} ${t.trials === 1 ? "trial" : "trials"}`,
@@ -99,7 +101,7 @@
         const stored = await M.triage(selected.rxcui, selected.term, button.dataset.decision, document.getElementById("note").value);
         if (stored) {
           selected.triageStatus = stored.decision;
-          triageStatus.textContent = `Recorded: ${stored.decision} by ${stored.user}`;
+          triageStatus.textContent = `Recorded: ${M.statusText(stored.decision)} by ${stored.user}`;
           evidence_(selected);
         }
       } catch (e) { M.showError(e); } finally { button.disabled = false; }
@@ -113,9 +115,11 @@
   document.title = `${detail.drug.name} · MedSignal`;
   document.getElementById("title").textContent = detail.drug.name;
   document.getElementById("subtitle").textContent =
-    `${detail.drug.drugClass ?? "No class"} · RxCUI ${detail.drug.rxcui} · ${detail.signals.length} signals`;
+    `${detail.drug.drugClass ?? "No class"} · RxCUI ${detail.drug.rxcui} · ${M.int(detail.signals.length)} signal${detail.signals.length === 1 ? "" : "s"}`;
   M.clear(list);
-  if (detail.signals.length === 0) list.append(el("p", { class: "empty", text: "No signals for this drug." }));
+  if (detail.signals.length === 0) {
+    list.append(M.empty("No signals for this drug.", "No reaction is reported for it more often than expected."));
+  }
   for (const s of detail.signals) {
     list.append(el("button", { type: "button", class: "item", role: "option", "data-term": s.term, onclick: () => select(s) }, [
       el("span", { text: s.term }),

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="insights.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">At a glance</p>
+    <h1>Insights</h1>
+    <p class="lead">What the monitored drugs, their signals and the pipeline look like right now. Every figure is counted in the serving database when the page loads.</p>
+  </div>
+</div>
+<div id="disclaimer"></div>
+<section class="tiles" id="tiles" aria-label="Headline figures"></section>
+
+<div class="grid wide-narrow">
+  <section class="panel" id="p-flagged" aria-labelledby="h-flagged">
+    <div class="panel-head"><div><h2 id="h-flagged">New signals by the quarter they were first flagged</h2><p>How many of today's signals first passed the screen in each quarter.</p></div><div class="actions"></div></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+  <section class="panel" id="p-labeled" aria-labelledby="h-labeled">
+    <div class="panel-head"><div><h2 id="h-labeled">Signals by label status</h2><p>Whether the drug's reference label already mentions the reaction.</p></div></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+</div>
+
+<div class="grid halves section-gap">
+  <section class="panel" id="p-classes" aria-labelledby="h-classes">
+    <div class="panel-head"><div><h2 id="h-classes">Signals by drug class</h2><p>The number of signals in each class of the formulary.</p></div><div class="actions"></div></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+  <section class="panel" id="p-drugs" aria-labelledby="h-drugs">
+    <div class="panel-head"><div><h2 id="h-drugs">Drugs with the most signals</h2><p>The ten drugs with the most signalled reactions. Select a drug to open it.</p></div><div class="actions"></div></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+</div>
+
+<div class="stack section-gap">
+  <section class="panel" id="p-strongest" aria-labelledby="h-strongest">
+    <div class="panel-head"><div><h2 id="h-strongest">Strongest signals right now</h2><p>The ten signals with the highest score, with the share of their reports that were serious.</p></div><a class="panel-link" href="signals.html">All signals</a></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+  <section class="panel" id="p-growing" aria-labelledby="h-growing">
+    <div class="panel-head"><div><h2 id="h-growing">Fastest growing signals</h2><p>The largest rise in cases over the last four quarters against the four before, among signals with at least 50 cases.</p></div></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+</div>
+
+<div class="grid wide-narrow section-gap">
+  <section class="panel" id="p-quarters" aria-labelledby="h-quarters">
+    <div class="panel-head"><div><h2 id="h-quarters">Cases behind the signals by quarter</h2><p>All cases, those with a serious outcome and those with a death. A report that names several signalled reactions is counted once for each.</p></div><div class="actions"></div></div>
+    <div class="body"><p class="muted">Loading… this one adds up every quarter and takes a few seconds.</p></div>
+  </section>
+  <section class="panel" id="p-serious" aria-labelledby="h-serious">
+    <div class="panel-head"><div><h2 id="h-serious">Signals by share of serious reports</h2><p>How many signals fall in each band of the share of reports with a serious outcome.</p></div><div class="actions"></div></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+</div>
+
+<div class="grid thirds section-gap">
+  <section class="panel" id="p-reactions" aria-labelledby="h-reactions">
+    <div class="panel-head"><div><h2 id="h-reactions">Reactions signalled for the most drugs</h2><p>The ten reaction terms that are a signal for the largest number of drugs.</p></div><div class="actions"></div></div>
+    <div class="body"><p class="muted">Loading…</p></div>
+  </section>
+  <div class="stack">
+    <section class="panel" id="p-triage" aria-labelledby="h-triage">
+      <div class="panel-head"><div><h2 id="h-triage">Triage progress</h2><p>Where the signals stand in review, including decisions made today.</p></div><a class="panel-link" href="signals.html">Signals</a></div>
+      <div class="body"><p class="muted">Loading…</p></div>
+    </section>
+    <section class="panel" id="p-flags" aria-labelledby="h-flags">
+      <div class="panel-head"><div><h2 id="h-flags">Signals carrying a flag</h2><p>Flags that tell a reviewer to read a signal with care.</p></div></div>
+      <div class="body"><p class="muted">Loading…</p></div>
+    </section>
+  </div>
+  <div class="stack">
+    <section class="panel" id="p-recalls" aria-labelledby="h-recalls">
+      <div class="panel-head"><div><h2 id="h-recalls">Open recalls by classification</h2><p>Open recalls of formulary drugs. Class I is the most serious.</p></div><a class="panel-link" href="recalls.html">Recalls</a></div>
+      <div class="body"><p class="muted">Loading…</p></div>
+    </section>
+    <section class="panel" id="p-coverage" aria-labelledby="h-coverage">
+      <div class="panel-head"><div><h2 id="h-coverage">Extra evidence coverage</h2><p>How many signals have a reporting rate and posted trial results.</p></div></div>
+      <div class="body"><p class="muted">Loading…</p></div>
+    </section>
+  </div>
+</div>
+<section class="panel section-gap" id="p-pipeline" aria-labelledby="h-pipeline">
+  <div class="panel-head"><div><h2 id="h-pipeline">Pipeline health</h2><p>The last recorded runs and data checks.</p></div><a class="panel-link" href="health.html">Details</a></div>
+  <div class="body"><p class="muted">Loading…</p></div>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/summary.js"></script>
+<script src="js/insight-charts.js"></script>
+<script src="js/insights.js"></script>
+</body>
+</html>

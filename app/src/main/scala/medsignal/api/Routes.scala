@@ -22,6 +22,7 @@ object Routes:
     HealthRoutes,
     exposure.ExposureRoutes,
     trials.TrialsRoutes,
+    insights.InsightsRoutes,
     TriageRoutes
     // later tasks add one line each here
   )
