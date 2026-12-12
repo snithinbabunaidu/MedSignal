@@ -8,18 +8,32 @@
 </head>
 <body data-page="index.html">
 <main>
-<h1>Today</h1>
-<p class="lead">What changed since the last run. FAERS reports arrive once a quarter, so most daily changes are label updates and recalls.</p>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Daily review</p>
+    <h1>Today</h1>
+    <p class="lead">What changed since the last run. FAERS reports arrive once a quarter, so most daily changes are label updates and recalls.</p>
+  </div>
+  <div class="actions"><a class="panel-link" href="insights.html">All insights</a></div>
+</div>
 <div id="disclaimer"></div>
+<section class="tiles six" id="tiles" aria-label="Headline figures"></section>
 <div class="grid three">
   <section class="panel" aria-labelledby="changes-h"><h2 id="changes-h">Changes since the last run</h2><div id="changes"><p class="muted">Loading…</p></div></section>
-  <section class="panel" aria-labelledby="recalls-h"><h2 id="recalls-h">Open Class I recalls</h2><div id="class1"><p class="muted">Loading…</p></div><p class="small"><a href="recalls.html">All open recalls</a></p></section>
-  <section class="panel" aria-labelledby="fresh-h"><h2 id="fresh-h">Data freshness</h2><div id="freshness"><p class="muted">Loading…</p></div></section>
+  <section class="panel" aria-labelledby="recalls-h">
+    <div class="panel-head"><h2 id="recalls-h">Open Class I recalls</h2><a class="panel-link" href="recalls.html">All open recalls</a></div>
+    <div id="class1"><p class="muted">Loading…</p></div>
+  </section>
+  <section class="panel" aria-labelledby="fresh-h">
+    <div class="panel-head"><h2 id="fresh-h">Data freshness</h2><a class="panel-link" href="health.html">Pipeline health</a></div>
+    <div id="freshness"><p class="muted">Loading…</p></div>
+  </section>
 </div>
 </main>
 <script src="js/common.js"></script>
 <script src="js/highlight.js"></script>
 <script src="js/chart.js"></script>
+<script src="js/summary.js"></script>
 <script src="js/today.js"></script>
 </body>
 </html>

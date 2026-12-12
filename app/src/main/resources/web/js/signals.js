@@ -33,6 +33,7 @@
     const status = el("td", {}, M.badge(s.triageStatus));
     const buttons = ["review", "escalate", "dismiss"].map(decision => el("button", {
       type: "button",
+      "data-decision": decision,
       "aria-label": `${decision} ${r.drugName} ${s.term}`,
       text: decision[0].toUpperCase() + decision.slice(1),
       onclick: async (event) => {
@@ -48,8 +49,8 @@
     const tr = el("tr", {}, [
       el("td", {}, M.drugLink(s.rxcui, s.term, r.drugName)),
       el("td", { text: r.drugClass ?? "–" }),
-      el("td", {}, M.drugLink(s.rxcui, s.term, s.term)),
-      el("td", { class: "num", text: s.a }),
+      el("td", { class: "term" }, M.drugLink(s.rxcui, s.term, s.term)),
+      el("td", { class: "num", text: M.int(s.a) }),
       el("td", { class: "num", text: M.fmt(s.prr, 1) }),
       el("td", { class: "num", text: M.fmt(s.rorLower, 1) }),
       el("td", { class: "num", text: M.percent(s.seriousShare) }),
@@ -80,7 +81,7 @@
     });
     body.append(...ordered.map(item => item.tr));
     rateHead.setAttribute("aria-sort", rateOrder ?? "none");
-    rateSort.textContent = rateLabel + (rateOrder === "descending" ? "\u00a0▼" : rateOrder === "ascending" ? "\u00a0▲" : "");
+    rateSort.textContent = rateLabel + (rateOrder === "descending" ? " ▼" : rateOrder === "ascending" ? " ▲" : "");
     rateReset.hidden = rateOrder === null;
   }
 
@@ -107,7 +108,22 @@
     applyOrder();
   }
 
-  async function load() {
+  /** Why the list is empty. When no signal was ever compared with a label, the label filters can match nothing. */
+  async function explainEmpty(load) {
+    const cell = el("td", { colspan: columns() }, M.empty("No signals match these filters.", "Widen a filter above to see more."));
+    body.append(el("tr", {}, cell));
+    if (!["unlabeled", "labeled", "negated_only"].includes(labeledSelect.value)) return;
+    let overview = null;
+    try { overview = await M.getJson("/api/insights/overview"); } catch (e) { return; }
+    if (load !== loads || Summary.labelsRead(overview)) return;
+    const show = el("button", { type: "button", class: "primary", text: "Show signals without a reference label",
+      onclick: () => { labeledSelect.value = "no_label"; load_(); } });
+    M.clear(cell).append(M.empty("No signal has been compared with a drug label in this database.",
+      `All ${M.int(overview.signals)} signals have the status "No reference label", so none can be listed as on or off the label. They appear here once the label-reading step of the pipeline has been published.`,
+      show));
+  }
+
+  async function load_() {
     const current = ++loads;
     const query = new URLSearchParams({ limit: "500" });
     if (classSelect.value) query.set("class", classSelect.value);
@@ -125,12 +141,12 @@
       M.clear(classSelect).append(el("option", { value: "", text: "All classes" }),
         ...[...knownClasses].sort().map(c => el("option", { value: c, selected: c === chosen, text: c })));
       M.clear(body);
-      if (rows.length === 0) body.append(el("tr", {}, el("td", { colspan: columns(), class: "muted", text: "No signals match these filters." })));
+      if (rows.length === 0) explainEmpty(current);
       else {
         items = rows.map(row);
         body.append(...items.map(item => item.tr));
       }
-      count.textContent = `${rows.length} signal${rows.length === 1 ? "" : "s"}${rows.length === 500 ? " (first 500)" : ""}`;
+      count.textContent = `${M.int(rows.length)} signal${rows.length === 1 ? "" : "s"}${rows.length === 500 ? " (first 500)" : ""}`;
     } catch (e) {
       if (current !== loads) return;
       M.clear(body);
@@ -150,9 +166,12 @@
     rateSort.focus();
   });
 
-  // classes for the filter come from the loaded rows; one wide request fills the list at the start
-  M.getJson("/api/signals?limit=1000").then(rows => {
-    rows.forEach(r => r.drugClass && knownClasses.add(r.drugClass));
-  }).catch(() => {}).finally(load);
-  [classSelect, labeledSelect, statusSelect].forEach(s => s.addEventListener("change", load));
+  // the class filter lists every class of the formulary; if that call fails, the classes of one wide request
+  M.getJson("/api/insights/classes")
+    .then(classes => classes.forEach(c => c.drugClass && knownClasses.add(c.drugClass)))
+    .catch(() => M.getJson("/api/signals?limit=1000")
+      .then(rows => rows.forEach(r => r.drugClass && knownClasses.add(r.drugClass)))
+      .catch(() => {}))
+    .finally(load_);
+  [classSelect, labeledSelect, statusSelect].forEach(s => s.addEventListener("change", load_));
 })();
