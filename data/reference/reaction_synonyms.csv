@@ -1,0 +1,142 @@
+synonym,term
+low blood sugar,HYPOGLYCAEMIA
+low blood glucose,HYPOGLYCAEMIA
+low levels of blood sugar,HYPOGLYCAEMIA
+low levels of glucose in the blood,HYPOGLYCAEMIA
+high blood sugar,HYPERGLYCAEMIA
+high blood glucose,HYPERGLYCAEMIA
+high levels of blood sugar,HYPERGLYCAEMIA
+high levels of glucose in the blood,HYPERGLYCAEMIA
+coma due to low blood sugar,HYPOGLYCAEMIC COMA
+coma caused by hypoglycemia,HYPOGLYCAEMIC COMA
+DKA,DIABETIC KETOACIDOSIS
+diabetic keto-acidosis,DIABETIC KETOACIDOSIS
+joint pain,ARTHRALGIA
+pain in the joints,ARTHRALGIA
+pain in joints,ARTHRALGIA
+aching joints,ARTHRALGIA
+necrotizing fasciitis of the perineum,FOURNIER'S GANGRENE
+necrotising fasciitis of the perineum,FOURNIER'S GANGRENE
+perineal necrotizing fasciitis,FOURNIER'S GANGRENE
+perineal necrotising fasciitis,FOURNIER'S GANGRENE
+necrotizing fasciitis,NECROTISING FASCIITIS
+chronic kidney failure,RENAL FAILURE CHRONIC
+acute kidney failure,RENAL FAILURE ACUTE
+acute renal injury,ACUTE KIDNEY INJURY
+sepsis of urinary origin,UROSEPSIS
+sepsis due to a urinary tract infection,UROSEPSIS
+urinary sepsis,UROSEPSIS
+infection of the kidney,KIDNEY INFECTION
+UTI,URINARY TRACT INFECTION
+urinary infection,URINARY TRACT INFECTION
+kidney failure,RENAL FAILURE
+failure of the kidneys,RENAL FAILURE
+amputation of a toe,TOE AMPUTATION
+amputation of the toes,TOE AMPUTATION
+amputation of the foot,FOOT AMPUTATION
+amputation of the leg,LEG AMPUTATION
+heart failure,CARDIAC FAILURE
+failure of the heart,CARDIAC FAILURE
+congestive heart failure,CARDIAC FAILURE CONGESTIVE
+acute heart failure,CARDIAC FAILURE ACUTE
+chronic heart failure,CARDIAC FAILURE CHRONIC
+aneurysm of the aorta,AORTIC ANEURYSM
+ruptured aortic aneurysm,AORTIC ANEURYSM RUPTURE
+rupture of an aortic aneurysm,AORTIC ANEURYSM RUPTURE
+rupture of the aortic aneurysm,AORTIC ANEURYSM RUPTURE
+dissection of the aorta,AORTIC DISSECTION
+heart rhythm problems,ARRHYTHMIA
+abnormal heart rhythm,ARRHYTHMIA
+irregular heartbeat,ARRHYTHMIA
+irregular heart beat,ARRHYTHMIA
+slow heartbeat,BRADYCARDIA
+slow heart beat,BRADYCARDIA
+rapid heartbeat,TACHYCARDIA
+fast heartbeat,TACHYCARDIA
+rapid heart beat,TACHYCARDIA
+heart attack,MYOCARDIAL INFARCTION
+high blood pressure,HYPERTENSION
+high blood pressure in the lungs,PULMONARY HYPERTENSION
+low blood pressure,HYPOTENSION
+postural hypotension,ORTHOSTATIC HYPOTENSION
+fainting,SYNCOPE
+sleepwalking,SOMNAMBULISM
+sleep walking,SOMNAMBULISM
+walking in one's sleep,SOMNAMBULISM
+difficulty sleeping,INSOMNIA
+trouble sleeping,INSOMNIA
+inability to sleep,INSOMNIA
+sleeplessness,INSOMNIA
+drowsiness,SOMNOLENCE
+sleepiness,SOMNOLENCE
+impaired memory,MEMORY IMPAIRMENT
+memory problems,MEMORY IMPAIRMENT
+problems with memory,MEMORY IMPAIRMENT
+attention problems,DISTURBANCE IN ATTENTION
+impaired attention,DISTURBANCE IN ATTENTION
+difficulty concentrating,DISTURBANCE IN ATTENTION
+aggressive behavior,AGGRESSION
+aggressive behaviour,AGGRESSION
+suicidal thoughts,SUICIDAL IDEATION
+suicidal thinking,SUICIDAL IDEATION
+thoughts of suicide,SUICIDAL IDEATION
+thoughts of killing oneself,SUICIDAL IDEATION
+shortness of breath,DYSPNOEA
+breathlessness,DYSPNOEA
+difficulty breathing,DYSPNOEA
+trouble breathing,DYSPNOEA
+difficulty in breathing,DYSPNOEA
+comatose state,COMA
+abnormally slow breathing,BRADYPNOEA
+slow breathing,BRADYPNOEA
+low amniotic fluid,OLIGOHYDRAMNIOS
+low levels of amniotic fluid,OLIGOHYDRAMNIOS
+too little amniotic fluid,OLIGOHYDRAMNIOS
+drug rash with eosinophilia and systemic symptoms,DRUG REACTION WITH EOSINOPHILIA AND SYSTEMIC SYMPTOMS
+DRESS syndrome,DRUG REACTION WITH EOSINOPHILIA AND SYSTEMIC SYMPTOMS
+itching,PRURITUS
+itchy skin,PRURITUS
+hives,URTICARIA
+hair loss,ALOPECIA
+loss of hair,ALOPECIA
+swollen lymph nodes,LYMPHADENOPATHY
+enlarged lymph nodes,LYMPHADENOPATHY
+excessive sweating,HYPERHIDROSIS
+excessive perspiration,HYPERHIDROSIS
+muscle pain,MYALGIA
+muscle aches,MYALGIA
+muscular pain,MYALGIA
+pain in the muscles,MYALGIA
+rupture of a tendon,TENDON RUPTURE
+rupture of the tendon,TENDON RUPTURE
+tendinitis,TENDONITIS
+inflammation of the tendon,TENDONITIS
+double vision,DIPLOPIA
+seeing double,DIPLOPIA
+ringing in the ears,TINNITUS
+ringing in ears,TINNITUS
+nosebleed,EPISTAXIS
+nose bleed,EPISTAXIS
+bleeding from the nose,EPISTAXIS
+coughing up blood,HAEMOPTYSIS
+vomiting blood,HAEMATEMESIS
+blood in the vomit,HAEMATEMESIS
+black tarry stools,MELAENA
+xerostomia,DRY MOUTH
+dryness of the mouth,DRY MOUTH
+difficulty swallowing,DYSPHAGIA
+trouble swallowing,DYSPHAGIA
+difficulty in swallowing,DYSPHAGIA
+indigestion,DYSPEPSIA
+inflammation of the pancreas,PANCREATITIS
+pancreatic inflammation,PANCREATITIS
+inflammation of the liver,HEPATITIS
+blood in the urine,HAEMATURIA
+blood in urine,HAEMATURIA
+blood in your urine,HAEMATURIA
+painful urination,DYSURIA
+pain on urination,DYSURIA
+pain when urinating,DYSURIA
+low blood potassium,HYPOKALAEMIA
+high blood potassium,HYPERKALAEMIA
+low blood sodium,HYPONATRAEMIA
