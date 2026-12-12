@@ -77,6 +77,11 @@ final class ExtractionScoreStage extends Stage {
           s"$name: $v on $checksum: precision ${row.precision}, recall ${row.recall}, " +
             s"negation accuracy ${row.negationAccuracy}, over-negated ${counts.overNegated}"
         )
+        val (falsePositives, falseNegatives) = Scorer.misses(results, extracted)
+        def top(items: Set[Item]) =
+          Scorer.topTerms(items, 20).map { case (t, n) => s"$t ($n)" }.mkString(", ")
+        log.info(s"$name: top false positives: ${top(falsePositives)}")
+        log.info(s"$name: top false negatives: ${top(falseNegatives)}")
         (results.size.toLong, 1L, previous.filter(_ => isWorse).map(p => (p, row)))
       }
 
