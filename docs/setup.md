@@ -89,7 +89,7 @@ cd MedSignal
 sbt test
 ```
 
-The first run downloads about 700 MB of libraries and takes several minutes. After that, `sbt test` takes about two minutes. A pass ends with one `All tests passed.` per module (`pipeline`, `labels`, `app`) and a final `[success]` line.
+The first run downloads about 700 MB of libraries and takes several minutes. The suite has grown to about 1,260 tests: a fresh-eyes run took 21 min 35 s on WSL2 while another Spark job shared the machine, and the CI build, which also measures coverage, takes about half an hour. The time on an idle machine is not measured. A pass ends with one `All tests passed.` per module (`pipeline`, `labels`, `app`) and a final `[success]` line. `app` also reports `canceled 1`: the latency test `ApiLatencySpec` runs only when `MEDSIGNAL_PERF_URL` names a running app, and is canceled otherwise. That is a pass.
 
 Spark prints many `INFO` and `WARN` lines while the `pipeline` tests run. These are normal: `WARN NativeCodeLoader`, `WARN Utils: Your hostname ... resolves to a loopback address`, and `WARNING: Using incubator modules`.
 
@@ -129,6 +129,9 @@ Environment variables read by the configuration:
 | `MEDSIGNAL_DATA_DIR` | `medsignal.dataDir` | Only to move the data folder |
 | `MEDSIGNAL_SERVING_PASSWORD` | `medsignal.serving.password` | Only with PostgreSQL; the default H2 file database has none |
 | `OPENFDA_API_KEY` | `medsignal.openfda.apiKey` | Optional; raises openFDA's daily request limit |
+| `MEDSIGNAL_SERVING_URL`, `MEDSIGNAL_SERVING_USER` | the app's serving database | Only to move the serving database. The pipeline does not read them: see [the runbook](runbook.md#publishing-from-another-folder) |
+| `MEDSIGNAL_APP_PORT` | the app's port | Only if 8080 is taken |
+| `MEDSIGNAL_PERF_URL` | the URL `ApiLatencySpec` measures, for example `http://localhost:8080` | Only to measure latency; without it that one test is canceled |
 
 **Never commit a password or an API key.** Keep them in environment variables or in a private file outside the repository.
 
@@ -144,7 +147,8 @@ sbt "pipeline/runMain medsignal.common.StageRunner raw.formulary"
 sbt "pipeline/runMain medsignal.common.StageRunner <stage name> --cadence full --as-of 2024Q3"
 ```
 
-- **Memory.** Tests and runs of `pipeline` get a 4 GB heap (`-Xmx4g` in `build.sbt`). On WSL2 the virtual machine gets half of the computer's memory by default; to change it, set `memory=` under `[wsl2]` in `%UserProfile%\.wslconfig` on Windows and run `wsl --shutdown`.
+- **What to look for.** Through `sbt runMain`, Spark's log goes to standard error, so sbt tags every Spark line `[error]`, `INFO` lines included. That is not a failure. The result is one line near the end, `<stage>: StageResult(<in>,<out>,<rejected>,...)`, for example `raw.formulary: StageResult(152,152,0,None)`, followed by `[success]`. A failure has no `StageResult` line; it ends with a stack trace and sbt's own `[error]` line about a non-zero exit code.
+- **Memory.** Tests and runs of `pipeline` get a 4 GB heap (`-Xmx4g` in `build.sbt`). The project's machines have 16 GB, with 15 GB given to WSL2; smaller machines were not tried. `sbt test` was killed by the Linux out-of-memory killer once, while another Spark job ran on the same machine, so run one Spark job at a time. On WSL2 the virtual machine gets half of the computer's memory by default; to change it, set `memory=` under `[wsl2]` in `%UserProfile%\.wslconfig` on Windows and run `wsl --shutdown`.
 - **Spark UI.** While a job runs: `http://localhost:4040`. Tests switch the UI off.
 - **Always run Spark code through sbt.** sbt passes the JVM options Spark needs on JDK 21.
 
