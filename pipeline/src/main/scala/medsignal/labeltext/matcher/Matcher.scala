@@ -31,7 +31,7 @@ final case class Mention(
 object Matcher {
 
   /** Bump on any rule change; part of the extractor version (L5). */
-  val Version: Int = 1
+  val Version: Int = 2
 
   /** Tokens `firstToken` to `lastToken`, both inclusive, matched `term`. */
   final case class TokenMatch(firstToken: Int, lastToken: Int, term: String)
@@ -60,9 +60,11 @@ object Matcher {
     loop(0, Vector.empty)
   }
 
-  def matchSentence(trie: Trie, s: LabelSentence): Seq[Mention] = {
+  /** The dictionary matches of one sentence after the rules of `Refinement`. */
+  def matchSentence(trie: Trie, s: LabelSentence, rules: Seq[MatchRule] = Refinement.all): Seq[Mention] = {
     val tokens = Normalizer.tokenize(s.text).toIndexedSeq
-    matchTokens(trie, tokens.map(_.norm)).map(m =>
+    val words = Words(s.text, tokens)
+    Refinement(rules, trie, words, matchTokens(trie, tokens.map(_.norm))).map(m =>
       Mention(
         setId = s.setId,
         version = s.version,
