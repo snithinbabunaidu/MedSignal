@@ -1,0 +1,306 @@
+{
+ "setId": "de8b0b67-eb25-4684-83b5-7ad785314227",
+ "version": 5,
+ "annotator": "AI",
+ "sectionsAnnotated": [
+  "34066-1",
+  "34084-4"
+ ],
+ "reactions": [
+  {
+   "term": "HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "THROMBOTIC THROMBOCYTOPENIC PURPURA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GASTROINTESTINAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PUNCTURE SITE HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EPISTAXIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMATURIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CONTUSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EYE HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMORRHAGE INTRACRANIAL",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PRURITUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "AGRANULOCYTOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "APLASTIC ANAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PANCYTOPENIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ACQUIRED HAEMOPHILIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "COLITIS ULCERATIVE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "COLITIS MICROSCOPIC",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PANCREATITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "STOMATITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GASTRIC ULCER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DUODENAL ULCER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DIARRHOEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PYREXIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ACUTE HEPATIC FAILURE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEPATITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "LIVER FUNCTION TEST ABNORMAL",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERSENSITIVITY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAPHYLACTOID REACTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SERUM SICKNESS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INSULIN AUTOIMMUNE SYNDROME",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOGLYCAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MYALGIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ARTHRALGIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ARTHRITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TASTE DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEADACHE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "AGEUSIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CONFUSIONAL STATE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HALLUCINATION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BRONCHOSPASM",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INTERSTITIAL LUNG DISEASE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EOSINOPHILIC PNEUMONIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD CREATININE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RASH MACULO-PAPULAR",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RASH ERYTHEMATOUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EXFOLIATIVE RASH",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "URTICARIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DERMATITIS BULLOUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ECZEMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TOXIC EPIDERMAL NECROLYSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "STEVENS-JOHNSON SYNDROME",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ACUTE GENERALISED EXANTHEMATOUS PUSTULOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANGIOEDEMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DRUG REACTION WITH EOSINOPHILIA AND SYSTEMIC SYMPTOMS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ERYTHEMA MULTIFORME",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "LICHEN PLANUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PRURITUS GENERALISED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VASCULITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOTENSION",
+   "loinc": "34084-4",
+   "negated": false
+  }
+ ]
+}

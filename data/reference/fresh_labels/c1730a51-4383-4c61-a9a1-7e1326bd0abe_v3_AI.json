@@ -1,0 +1,65 @@
+{
+ "setId": "c1730a51-4383-4c61-a9a1-7e1326bd0abe",
+ "version": 3,
+ "annotator": "AI",
+ "sectionsAnnotated": [
+  "34084-4"
+ ],
+ "reactions": [
+  {
+   "term": "OEDEMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DIZZINESS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "FLUSHING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PALPITATIONS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "FATIGUE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NAUSEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SOMNOLENCE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GYNAECOMASTIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "JAUNDICE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEPATIC ENZYME INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EXTRAPYRAMIDAL DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  }
+ ]
+}

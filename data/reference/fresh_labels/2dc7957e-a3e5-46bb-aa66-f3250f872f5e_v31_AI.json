@@ -1,0 +1,740 @@
+{
+ "setId": "2dc7957e-a3e5-46bb-aa66-f3250f872f5e",
+ "version": 31,
+ "annotator": "AI",
+ "sectionsAnnotated": [
+  "34084-4"
+ ],
+ "reactions": [
+  {
+   "term": "MYOPIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANGLE CLOSURE GLAUCOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VISUAL FIELD DEFECT",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOHIDROSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERTHERMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "METABOLIC ACIDOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SUICIDAL BEHAVIOUR",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SUICIDAL IDEATION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "COGNITIVE DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EMBRYO-FOETAL TOXICITY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BONE DENSITY DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GROWTH RETARDATION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DRUG REACTION WITH EOSINOPHILIA AND SYSTEMIC SYMPTOMS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAPHYLACTIC REACTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANGIOEDEMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERAMMONAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERAMMONAEMIC ENCEPHALOPATHY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NEPHROLITHIASIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOTHERMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PARAESTHESIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "WEIGHT DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DECREASED APPETITE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MEMORY IMPAIRMENT",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "FATIGUE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ASTHENIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INSOMNIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SOMNOLENCE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PYREXIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DISTURBANCE IN ATTENTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "FLUSHING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CONFUSIONAL STATE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PAIN IN EXTREMITY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DIZZINESS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ATAXIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOAESTHESIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERTONIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MUSCLE CONTRACTIONS INVOLUNTARY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VERTIGO",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CONSTIPATION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DIARRHOEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GASTRITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DRY MOUTH",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GAMMA-GLUTAMYLTRANSFERASE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EPISTAXIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANXIETY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DEPRESSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "LIBIDO DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MOOD ALTERED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PERSONALITY DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PSYCHOMOTOR RETARDATION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INTERMENSTRUAL BLEEDING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VAGINAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INFECTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VIRAL INFECTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BRONCHITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "UPPER RESPIRATORY TRACT INFECTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RHINITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SINUSITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ALOPECIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PRURITUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RASH",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ACNE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DYSGEUSIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CYSTITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "POLLAKIURIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "URINARY INCONTINENCE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SPEECH DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NERVOUSNESS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VISUAL IMPAIRMENT",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BACK PAIN",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CHEST PAIN",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INFLUENZA LIKE ILLNESS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NYSTAGMUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TREMOR",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "LANGUAGE DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "COORDINATION ABNORMAL",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GAIT DISTURBANCE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NAUSEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DYSPEPSIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ABDOMINAL PAIN",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "AGITATION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "AGGRESSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "AFFECT LABILITY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BREAST PAIN",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PHARYNGITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DIPLOPIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INJURY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERKINESIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SALIVARY HYPERSECRETION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GASTROENTERITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PURPURA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PNEUMONIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SKIN DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ARTHRALGIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MENSTRUAL DISORDER",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PREMATURE EJACULATION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "COUGH",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DYSPNOEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "URINARY TRACT INFECTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VISION BLURRED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERSENSITIVITY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEADACHE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CONJUNCTIVITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ECCHYMOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEAVY MENSTRUAL BLEEDING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EOSINOPHILIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GINGIVAL BLEEDING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMATURIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOTENSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MYALGIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ORTHOSTATIC HYPOTENSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SUICIDE ATTEMPT",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SYNCOPE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD BICARBONATE DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD PHOSPHORUS DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD ALKALINE PHOSPHATASE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD POTASSIUM DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD CREATININE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD UREA INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PROTEIN TOTAL INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD URIC ACID INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD CHLORIDE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "AMMONIA INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PLATELET COUNT INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EOSINOPHIL COUNT INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "WHITE BLOOD CELL COUNT DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NEUTROPHIL COUNT DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TYPE IV HYPERSENSITIVITY REACTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SWELLING FACE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "LIP SWELLING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PERIORBITAL SWELLING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SWOLLEN TONGUE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEPATIC FAILURE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEPATITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PANCREATITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ERYTHEMA MULTIFORME",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "STEVENS-JOHNSON SYNDROME",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TOXIC EPIDERMAL NECROLYSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PEMPHIGUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "URTICARIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NEPHROCALCINOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MACULOPATHY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INTERNATIONAL NORMALISED RATIO DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PROTHROMBIN TIME SHORTENED",
+   "loinc": "34084-4",
+   "negated": false
+  }
+ ]
+}
