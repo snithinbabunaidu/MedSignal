@@ -1,0 +1,240 @@
+{"id": 1, "mentions": []}
+{"id": 2, "mentions": [{"wording": "SJS/TEN", "negated": false}]}
+{"id": 3, "mentions": []}
+{"id": 4, "mentions": [{"wording": "infusion-related reactions", "negated": false}, {"wording": "fever", "negated": false}, {"wording": "chills", "negated": false}, {"wording": "rigors", "negated": false}, {"wording": "pruritus", "negated": false}, {"wording": "urticaria", "negated": false}, {"wording": "rash", "negated": false}, {"wording": "angioedema", "negated": false}, {"wording": "sneezing", "negated": false}, {"wording": "throat irritation", "negated": false}, {"wording": "cough", "negated": false}, {"wording": "bronchospasm", "negated": false}, {"wording": "hypotension", "negated": false}, {"wording": "hypertension", "negated": false}]}
+{"id": 5, "mentions": [{"wording": "HBV reactivation", "negated": false}]}
+{"id": 6, "mentions": [{"wording": "respiratory depression", "negated": false}, {"wording": "overdose", "negated": false}, {"wording": "death", "negated": false}]}
+{"id": 7, "mentions": []}
+{"id": 8, "mentions": [{"wording": "DRESS", "negated": false}, {"wording": "fever", "negated": false}, {"wording": "rash", "negated": false}, {"wording": "lymphadenopathy", "negated": false}, {"wording": "facial swelling", "negated": false}, {"wording": "organ system involvement", "negated": false}, {"wording": "hepatitis", "negated": false}, {"wording": "nephritis", "negated": false}, {"wording": "hematological abnormalities", "negated": false}, {"wording": "myocarditis", "negated": false}, {"wording": "myositis", "negated": false}]}
+{"id": 9, "mentions": []}
+{"id": 10, "mentions": []}
+{"id": 11, "mentions": [{"wording": "mortality", "negated": true}, {"wording": "macrovascular events", "negated": true}]}
+{"id": 12, "mentions": [{"wording": "decreases in hemoglobin", "negated": false}, {"wording": "hematocrit", "negated": false}]}
+{"id": 13, "mentions": [{"wording": "depression is persistently worse", "negated": false}, {"wording": "emergent suicidality", "negated": false}, {"wording": "worsening depression", "negated": false}, {"wording": "suicidality", "negated": false}]}
+{"id": 14, "mentions": []}
+{"id": 15, "mentions": [{"wording": "vomiting", "negated": false}, {"wording": "coordination abnormality", "negated": false}, {"wording": "dyspepsia", "negated": false}, {"wording": "nausea", "negated": false}, {"wording": "dizziness", "negated": false}, {"wording": "rhinitis", "negated": false}, {"wording": "anxiety", "negated": false}, {"wording": "insomnia", "negated": false}, {"wording": "infection", "negated": false}, {"wording": "pain", "negated": false}, {"wording": "weight decrease", "negated": false}, {"wording": "chest pain", "negated": false}, {"wording": "dysmenorrhea", "negated": false}]}
+{"id": 16, "mentions": []}
+{"id": 17, "mentions": [{"wording": "worsening renal function", "negated": true}]}
+{"id": 18, "mentions": [{"wording": "abdomen enlarged", "negated": false}, {"wording": "allergic reaction", "negated": false}, {"wording": "asthenia", "negated": false}, {"wording": "back pain", "negated": false}, {"wording": "candidiasis", "negated": false}, {"wording": "carcinoma", "negated": false}, {"wording": "chest pain", "negated": false}, {"wording": "chills", "negated": false}, {"wording": "edema", "negated": false}, {"wording": "fever", "negated": false}, {"wording": "flu syndrome", "negated": false}, {"wording": "halitosis", "negated": false}, {"wording": "infection", "negated": false}, {"wording": "malaise", "negated": false}, {"wording": "neck pain", "negated": false}, {"wording": "neck rigidity", "negated": false}, {"wording": "pain", "negated": false}, {"wording": "pelvic pain", "negated": false}]}
+{"id": 19, "mentions": []}
+{"id": 20, "mentions": [{"wording": "severe mucocutaneous reactions", "negated": false}]}
+{"id": 21, "mentions": []}
+{"id": 22, "mentions": []}
+{"id": 23, "mentions": []}
+{"id": 24, "mentions": [{"wording": "increased immunogenicity", "negated": false}, {"wording": "infusion reactions", "negated": false}]}
+{"id": 25, "mentions": [{"wording": "changes in EEG patterns", "negated": false}, {"wording": "low-voltage fast activity", "negated": false}]}
+{"id": 26, "mentions": [{"wording": "Infection", "negated": false}]}
+{"id": 27, "mentions": [{"wording": "injection site reaction", "negated": false}]}
+{"id": 28, "mentions": []}
+{"id": 29, "mentions": [{"wording": "injection site reactions", "negated": false}, {"wording": "erythema", "negated": false}, {"wording": "itching", "negated": false}, {"wording": "pain", "negated": false}, {"wording": "swelling", "negated": false}, {"wording": "bleeding", "negated": false}, {"wording": "bruising", "negated": false}]}
+{"id": 30, "mentions": []}
+{"id": 31, "mentions": [{"wording": "mortality", "negated": false}]}
+{"id": 32, "mentions": []}
+{"id": 33, "mentions": [{"wording": "impairment of mental and motor skills", "negated": true}]}
+{"id": 34, "mentions": [{"wording": "hyperglycemia-related adverse events", "negated": false}]}
+{"id": 35, "mentions": []}
+{"id": 36, "mentions": [{"wording": "Arthritis", "negated": false}, {"wording": "bone disorder", "negated": false}, {"wording": "bone fracture", "negated": false}, {"wording": "bone necrosis", "negated": false}, {"wording": "joint disorder", "negated": false}, {"wording": "muscle cramps", "negated": false}, {"wording": "myasthenia", "negated": false}, {"wording": "pyogenic arthritis", "negated": false}, {"wording": "synovitis", "negated": false}, {"wording": "tendon disorder", "negated": false}]}
+{"id": 37, "mentions": [{"wording": "sedative effect", "negated": false}]}
+{"id": 38, "mentions": []}
+{"id": 39, "mentions": [{"wording": "effect of ziprasidone on QTc length", "negated": false}]}
+{"id": 40, "mentions": []}
+{"id": 41, "mentions": [{"wording": "anaphylaxis", "negated": false}, {"wording": "hypersensitivity", "negated": false}]}
+{"id": 42, "mentions": [{"wording": "fetal damage", "negated": false}]}
+{"id": 43, "mentions": []}
+{"id": 44, "mentions": []}
+{"id": 45, "mentions": []}
+{"id": 46, "mentions": [{"wording": "status epilepticus", "negated": false}]}
+{"id": 47, "mentions": []}
+{"id": 48, "mentions": [{"wording": "infection", "negated": false}, {"wording": "tuberculosis", "negated": false}]}
+{"id": 49, "mentions": [{"wording": "seizure", "negated": false}]}
+{"id": 50, "mentions": []}
+{"id": 51, "mentions": []}
+{"id": 52, "mentions": []}
+{"id": 53, "mentions": []}
+{"id": 54, "mentions": []}
+{"id": 55, "mentions": [{"wording": "rash", "negated": false}, {"wording": "rash", "negated": false}]}
+{"id": 56, "mentions": [{"wording": "hypersensitivity", "negated": false}, {"wording": "fever", "negated": false}, {"wording": "lymphadenopathy", "negated": false}, {"wording": "rash", "negated": false}]}
+{"id": 57, "mentions": [{"wording": "DRESS", "negated": false}, {"wording": "fever", "negated": false}, {"wording": "rash", "negated": false}, {"wording": "lymphadenopathy", "negated": false}, {"wording": "facial swelling", "negated": false}, {"wording": "organ system involvement", "negated": false}, {"wording": "hepatitis", "negated": false}, {"wording": "nephritis", "negated": false}, {"wording": "hematologic abnormalities", "negated": false}, {"wording": "myocarditis", "negated": false}, {"wording": "myositis", "negated": false}]}
+{"id": 58, "mentions": [{"wording": "serious CV thrombotic events", "negated": false}]}
+{"id": 59, "mentions": []}
+{"id": 60, "mentions": []}
+{"id": 61, "mentions": []}
+{"id": 62, "mentions": []}
+{"id": 63, "mentions": [{"wording": "watery and bloody stools", "negated": false}, {"wording": "stomach cramps", "negated": false}, {"wording": "fever", "negated": false}]}
+{"id": 64, "mentions": [{"wording": "priapism", "negated": false}]}
+{"id": 65, "mentions": [{"wording": "RESPIRATORY DEPRESSION", "negated": false}]}
+{"id": 66, "mentions": [{"wording": "increased mortality", "negated": false}]}
+{"id": 67, "mentions": [{"wording": "infection", "negated": false}, {"wording": "tuberculosis", "negated": false}]}
+{"id": 68, "mentions": [{"wording": "weight gain", "negated": false}]}
+{"id": 69, "mentions": [{"wording": "lupus nephritis", "negated": true}, {"wording": "central nervous system symptoms", "negated": true}]}
+{"id": 70, "mentions": []}
+{"id": 71, "mentions": [{"wording": "hypertension", "negated": false}]}
+{"id": 72, "mentions": []}
+{"id": 73, "mentions": [{"wording": "fetal malformations", "negated": true}]}
+{"id": 74, "mentions": [{"wording": "impair judgment", "negated": false}, {"wording": "thinking", "negated": false}, {"wording": "motor skills", "negated": false}]}
+{"id": 75, "mentions": []}
+{"id": 76, "mentions": []}
+{"id": 77, "mentions": [{"wording": "CDAD", "negated": false}]}
+{"id": 78, "mentions": []}
+{"id": 79, "mentions": []}
+{"id": 80, "mentions": []}
+{"id": 81, "mentions": [{"wording": "Thrombocytopenia", "negated": false}]}
+{"id": 82, "mentions": [{"wording": "Agranulocytosis", "negated": false}]}
+{"id": 83, "mentions": []}
+{"id": 84, "mentions": []}
+{"id": 85, "mentions": []}
+{"id": 86, "mentions": [{"wording": "infection", "negated": false}]}
+{"id": 87, "mentions": []}
+{"id": 88, "mentions": []}
+{"id": 89, "mentions": [{"wording": "organ rejection", "negated": false}]}
+{"id": 90, "mentions": [{"wording": "infection", "negated": false}, {"wording": "TB", "negated": false}]}
+{"id": 91, "mentions": []}
+{"id": 92, "mentions": [{"wording": "tardive dyskinesia", "negated": false}]}
+{"id": 93, "mentions": [{"wording": "serious infections", "negated": false}, {"wording": "neutropenia", "negated": false}]}
+{"id": 94, "mentions": [{"wording": "neuroapoptosis", "negated": false}, {"wording": "long-term cognitive deficits", "negated": false}]}
+{"id": 95, "mentions": [{"wording": "lymphoma", "negated": false}]}
+{"id": 96, "mentions": []}
+{"id": 97, "mentions": []}
+{"id": 98, "mentions": []}
+{"id": 99, "mentions": [{"wording": "Neuropsychiatric adverse events", "negated": false}, {"wording": "worsening of their psychiatric illnesses", "negated": false}]}
+{"id": 100, "mentions": []}
+{"id": 101, "mentions": [{"wording": "major bleeding event", "negated": false}]}
+{"id": 102, "mentions": [{"wording": "Clinically relevant non-major (CRNM) bleeding", "negated": false}, {"wording": "clinically overt bleeding", "negated": false}, {"wording": "major bleeding", "negated": false}]}
+{"id": 103, "mentions": [{"wording": "deaths", "negated": true}, {"wording": "permanent disabilities", "negated": true}]}
+{"id": 104, "mentions": []}
+{"id": 105, "mentions": [{"wording": "pharyngitis", "negated": false}, {"wording": "accidental injury", "negated": false}, {"wording": "gastrointestinal disorder", "negated": false}, {"wording": "hypoglycemia", "negated": false}, {"wording": "peripheral vascular disorder", "negated": false}, {"wording": "pneumonia", "negated": false}]}
+{"id": 106, "mentions": []}
+{"id": 107, "mentions": [{"wording": "withdrawal syndrome", "negated": false}, {"wording": "seizures", "negated": false}, {"wording": "edema", "negated": false}, {"wording": "peripheral edema", "negated": false}, {"wording": "thirst", "negated": false}, {"wording": "malaise", "negated": false}, {"wording": "chest pain", "negated": false}, {"wording": "facial edema", "negated": false}]}
+{"id": 108, "mentions": [{"wording": "False negative functional tests", "negated": false}]}
+{"id": 109, "mentions": [{"wording": "neuronal cell loss", "negated": true}, {"wording": "neuronal cell loss", "negated": false}]}
+{"id": 110, "mentions": []}
+{"id": 111, "mentions": []}
+{"id": 112, "mentions": [{"wording": "General discomfort", "negated": false}, {"wording": "fever", "negated": false}, {"wording": "chills", "negated": false}, {"wording": "phlebitis", "negated": false}, {"wording": "injection site irritation", "negated": false}, {"wording": "injection site pain", "negated": false}, {"wording": "necrosis", "negated": false}, {"wording": "chemical peritonitis", "negated": false}]}
+{"id": 113, "mentions": []}
+{"id": 114, "mentions": []}
+{"id": 115, "mentions": []}
+{"id": 116, "mentions": []}
+{"id": 117, "mentions": [{"wording": "drug-resistant bacteria", "negated": false}]}
+{"id": 118, "mentions": []}
+{"id": 119, "mentions": []}
+{"id": 120, "mentions": []}
+{"id": 121, "mentions": [{"wording": "bladder cancer", "negated": true}]}
+{"id": 122, "mentions": []}
+{"id": 123, "mentions": [{"wording": "serious infections", "negated": true}]}
+{"id": 124, "mentions": []}
+{"id": 125, "mentions": []}
+{"id": 126, "mentions": [{"wording": "malignancies", "negated": false}, {"wording": "rare malignancies", "negated": false}, {"wording": "malignancies", "negated": false}]}
+{"id": 127, "mentions": [{"wording": "antibody development", "negated": false}]}
+{"id": 128, "mentions": []}
+{"id": 129, "mentions": []}
+{"id": 130, "mentions": []}
+{"id": 131, "mentions": [{"wording": "potentiate the effects of oral anticoagulants", "negated": false}, {"wording": "prothrombin time", "negated": true}]}
+{"id": 132, "mentions": [{"wording": "neonatal opioid withdrawal syndrome", "negated": false}]}
+{"id": 133, "mentions": []}
+{"id": 134, "mentions": []}
+{"id": 135, "mentions": []}
+{"id": 136, "mentions": [{"wording": "changes in the signs and symptoms of asthma", "negated": false}]}
+{"id": 137, "mentions": [{"wording": "respiratory depression", "negated": false}, {"wording": "overdose", "negated": false}, {"wording": "death", "negated": false}]}
+{"id": 138, "mentions": []}
+{"id": 139, "mentions": []}
+{"id": 140, "mentions": [{"wording": "histological findings", "negated": false}, {"wording": "organ involvement", "negated": true}]}
+{"id": 141, "mentions": [{"wording": "changes in sexual function", "negated": false}]}
+{"id": 142, "mentions": []}
+{"id": 143, "mentions": [{"wording": "rash", "negated": false}, {"wording": "rash", "negated": false}]}
+{"id": 144, "mentions": []}
+{"id": 145, "mentions": [{"wording": "carcinogenicity", "negated": true}]}
+{"id": 146, "mentions": []}
+{"id": 147, "mentions": [{"wording": "serum uric acid levels increased", "negated": false}, {"wording": "elevation", "negated": true}]}
+{"id": 148, "mentions": []}
+{"id": 149, "mentions": []}
+{"id": 150, "mentions": [{"wording": "Acute Hepatic Injury", "negated": false}, {"wording": "elevations of transaminases", "negated": false}, {"wording": "elevation in alkaline phosphatase", "negated": false}, {"wording": "bilirubin", "negated": false}]}
+{"id": 151, "mentions": []}
+{"id": 152, "mentions": []}
+{"id": 153, "mentions": []}
+{"id": 154, "mentions": []}
+{"id": 155, "mentions": []}
+{"id": 156, "mentions": [{"wording": "carcinogenicity", "negated": true}]}
+{"id": 157, "mentions": [{"wording": "abnormally low WBC value", "negated": false}, {"wording": "neutrophil count", "negated": true}]}
+{"id": 158, "mentions": []}
+{"id": 159, "mentions": [{"wording": "Non-fatal non-critical organ bleeding", "negated": false}, {"wording": "Major bleeding", "negated": false}, {"wording": "decrease in Hb", "negated": false}]}
+{"id": 160, "mentions": []}
+{"id": 161, "mentions": []}
+{"id": 162, "mentions": [{"wording": "Depression", "negated": false}, {"wording": "suicidal ideation", "negated": false}]}
+{"id": 163, "mentions": []}
+{"id": 164, "mentions": []}
+{"id": 165, "mentions": [{"wording": "Heparin-Induced Thrombocytopenia", "negated": false}, {"wording": "Thrombosis", "negated": false}]}
+{"id": 166, "mentions": [{"wording": "sexual dysfunction", "negated": true}]}
+{"id": 167, "mentions": []}
+{"id": 168, "mentions": [{"wording": "infusion reaction", "negated": true}, {"wording": "infusion reaction", "negated": false}]}
+{"id": 169, "mentions": []}
+{"id": 170, "mentions": [{"wording": "effect on the duration of labor or delivery", "negated": true}, {"wording": "need for intervention in the newborn", "negated": true}]}
+{"id": 171, "mentions": []}
+{"id": 172, "mentions": [{"wording": "worsening of depression", "negated": false}, {"wording": "emergence of suicidal impulses", "negated": false}, {"wording": "suicidality", "negated": false}]}
+{"id": 173, "mentions": [{"wording": "pupillary dilation", "negated": false}, {"wording": "angle closure attack", "negated": false}]}
+{"id": 174, "mentions": [{"wording": "Teratogenic effects", "negated": true}, {"wording": "impaired fertility", "negated": true}, {"wording": "harm to the fetus", "negated": true}]}
+{"id": 175, "mentions": []}
+{"id": 176, "mentions": []}
+{"id": 177, "mentions": [{"wording": "hypoglycemia", "negated": false}, {"wording": "hypoglycemic reactions", "negated": false}]}
+{"id": 178, "mentions": [{"wording": "increased amounts of this enzyme in the blood", "negated": false}, {"wording": "liver involvement", "negated": false}]}
+{"id": 179, "mentions": [{"wording": "died", "negated": true}]}
+{"id": 180, "mentions": [{"wording": "malignancies", "negated": false}]}
+{"id": 181, "mentions": [{"wording": "seizure", "negated": false}]}
+{"id": 182, "mentions": [{"wording": "elevation in CPK", "negated": false}]}
+{"id": 183, "mentions": [{"wording": "reactivation of the viral infection", "negated": false}]}
+{"id": 184, "mentions": []}
+{"id": 185, "mentions": [{"wording": "increase myocardial oxygen demand", "negated": false}, {"wording": "ischemia", "negated": false}]}
+{"id": 186, "mentions": []}
+{"id": 187, "mentions": [{"wording": "serious GI adverse event", "negated": false}, {"wording": "serious GI adverse event", "negated": false}]}
+{"id": 188, "mentions": [{"wording": "bleeding events", "negated": false}]}
+{"id": 189, "mentions": [{"wording": "allergic", "negated": false}]}
+{"id": 190, "mentions": []}
+{"id": 191, "mentions": [{"wording": "suicides", "negated": false}, {"wording": "suicide", "negated": false}]}
+{"id": 192, "mentions": [{"wording": "changes in serum potassium", "negated": true}, {"wording": "total triglycerides", "negated": true}, {"wording": "total cholesterol", "negated": true}, {"wording": "HDL cholesterol", "negated": true}, {"wording": "uric acid", "negated": true}, {"wording": "blood urea nitrogen", "negated": true}, {"wording": "creatinine", "negated": true}]}
+{"id": 193, "mentions": [{"wording": "cleft lip", "negated": false}, {"wording": "cleft palate", "negated": false}]}
+{"id": 194, "mentions": []}
+{"id": 195, "mentions": []}
+{"id": 196, "mentions": []}
+{"id": 197, "mentions": []}
+{"id": 198, "mentions": [{"wording": "dizziness", "negated": false}, {"wording": "abnormal dreams", "negated": false}, {"wording": "sensory disturbances", "negated": false}, {"wording": "paresthesia", "negated": false}, {"wording": "electric shock sensations", "negated": false}, {"wording": "agitation", "negated": false}, {"wording": "anxiety", "negated": false}, {"wording": "fatigue", "negated": false}, {"wording": "confusion", "negated": false}, {"wording": "headache", "negated": false}, {"wording": "tremor", "negated": false}, {"wording": "nausea", "negated": false}, {"wording": "vomiting", "negated": false}, {"wording": "sweating", "negated": false}]}
+{"id": 199, "mentions": []}
+{"id": 200, "mentions": []}
+{"id": 201, "mentions": []}
+{"id": 202, "mentions": [{"wording": "hypoglycemia", "negated": false}, {"wording": "hypoglycemia", "negated": false}]}
+{"id": 203, "mentions": []}
+{"id": 204, "mentions": [{"wording": "fatal", "negated": false}]}
+{"id": 205, "mentions": [{"wording": "CDAD", "negated": false}]}
+{"id": 206, "mentions": [{"wording": "hepatotoxicity", "negated": true}]}
+{"id": 207, "mentions": []}
+{"id": 208, "mentions": [{"wording": "changes in INR", "negated": false}]}
+{"id": 209, "mentions": [{"wording": "increases in blood pressure", "negated": false}]}
+{"id": 210, "mentions": []}
+{"id": 211, "mentions": []}
+{"id": 212, "mentions": []}
+{"id": 213, "mentions": []}
+{"id": 214, "mentions": [{"wording": "bladder cancer", "negated": true}]}
+{"id": 215, "mentions": []}
+{"id": 216, "mentions": []}
+{"id": 217, "mentions": [{"wording": "reverse epinephrine’s vasopressor effect", "negated": false}, {"wording": "hypotension", "negated": false}]}
+{"id": 218, "mentions": []}
+{"id": 219, "mentions": []}
+{"id": 220, "mentions": [{"wording": "IMNM", "negated": false}, {"wording": "proximal muscle weakness", "negated": false}, {"wording": "elevated serum creatine kinase", "negated": false}, {"wording": "positive anti-HMG CoA reductase antibody", "negated": false}, {"wording": "necrotizing myopathy", "negated": false}, {"wording": "inflammation", "negated": true}]}
+{"id": 221, "mentions": []}
+{"id": 222, "mentions": []}
+{"id": 223, "mentions": []}
+{"id": 224, "mentions": [{"wording": "drug-resistant bacteria", "negated": false}]}
+{"id": 225, "mentions": [{"wording": "ventricular arrhythmias", "negated": false}]}
+{"id": 226, "mentions": [{"wording": "hypotension", "negated": false}, {"wording": "hypertension", "negated": false}, {"wording": "ventricular tachycardia", "negated": false}, {"wording": "fibrillation", "negated": false}, {"wording": "dyspnea", "negated": false}, {"wording": "pulmonary edema", "negated": false}, {"wording": "cardiac arrest", "negated": false}]}
+{"id": 227, "mentions": []}
+{"id": 228, "mentions": [{"wording": "pupillary dilation", "negated": false}, {"wording": "angle closure attack", "negated": false}]}
+{"id": 229, "mentions": [{"wording": "anaphylactic reactions", "negated": false}]}
+{"id": 230, "mentions": []}
+{"id": 231, "mentions": []}
+{"id": 232, "mentions": []}
+{"id": 233, "mentions": []}
+{"id": 234, "mentions": []}
+{"id": 235, "mentions": []}
+{"id": 236, "mentions": []}
+{"id": 237, "mentions": []}
+{"id": 238, "mentions": []}
+{"id": 239, "mentions": []}
+{"id": 240, "mentions": []}

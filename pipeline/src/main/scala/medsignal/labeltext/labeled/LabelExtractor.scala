@@ -1,6 +1,6 @@
 package medsignal.labeltext.labeled
 
-import medsignal.labeltext.matcher.{Matcher, Trie}
+import medsignal.labeltext.matcher.{MatchRule, Matcher, Refinement, Trie}
 import medsignal.labeltext.negation.Negation
 import medsignal.labeltext.sentences.{Loinc, Sentences}
 import medsignal.raw.labels.LabelSection
@@ -17,8 +17,21 @@ object LabelExtractor {
       spark: SparkSession
   ): Dataset[LabelMention] = {
     import spark.implicits._
-    Matcher
-      .run(Sentences.split(sections), trie)
+    sections.mapPartitions { rows =>
+      val t = trie.value
+      rows.flatMap(s => mentionsOf(s, t))
+    }
+  }
+
+  /** The mentions of one section. Pure. */
+  def mentionsOf(
+      section: LabelSection,
+      trie: Trie,
+      rules: Seq[MatchRule] = Refinement.all
+  ): Seq[LabelMention] =
+    Sentences
+      .sentencesOf(section)
+      .flatMap(s => Matcher.matchSentence(trie, s, rules))
       .map(m =>
         LabelMention(
           setId = m.setId,
@@ -35,7 +48,6 @@ object LabelExtractor {
             Negation.isNegated(m.sentence, m.matchStart - m.sentenceStart, m.matchEnd - m.sentenceStart)
         )
       )
-  }
 
   /** The order of preference: not negated first, then section priority, then the earliest sentence and match.
     * The remaining fields only make the order total, so that `better` does not depend on the order of rows.

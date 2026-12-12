@@ -1,0 +1,391 @@
+{
+ "setId": "a454cd24-0c6d-46e8-b1e4-197388606175",
+ "version": 39,
+ "annotator": "AI",
+ "sectionsAnnotated": [
+  "34066-1",
+  "34084-4"
+ ],
+ "reactions": [
+  {
+   "term": "THROMBOSIS",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "SPINAL EPIDURAL HAEMATOMA",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "SPINAL HAEMATOMA",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "PARALYSIS",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "THROMBOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMORRHAGE INTRACRANIAL",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMORRHAGIC STROKE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GASTROINTESTINAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RECTAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERSENSITIVITY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DRUG HYPERSENSITIVITY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RASH",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAPHYLACTIC REACTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ALLERGIC OEDEMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SYNCOPE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMOGLOBIN DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMARTHROSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NAUSEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAEMIA POSTOPERATIVE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMORRHAGIC ANAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CONTUSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VAGINAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "URETHRAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "POST PROCEDURAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "POST PROCEDURAL HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "WOUND HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VESSEL PUNCTURE SITE HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CATHETER SITE HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TRANSAMINASES INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ALANINE AMINOTRANSFERASE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ALANINE AMINOTRANSFERASE ABNORMAL",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ASPARTATE AMINOTRANSFERASE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GAMMA-GLUTAMYLTRANSFERASE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "THROMBOCYTOPENIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PLATELET COUNT DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOTENSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PROCEDURAL HYPOTENSION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EPISTAXIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMATEMESIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MELAENA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMATOCHEZIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "LIVER FUNCTION TEST ABNORMAL",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD ALKALINE PHOSPHATASE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD BILIRUBIN INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMATURIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "WOUND SECRETION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INCISION SITE HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INCISION SITE HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PROCEDURAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GINGIVAL BLEEDING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMOPTYSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MUSCLE HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EYE HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CONJUNCTIVAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MENORRHAGIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HAEMORRHOIDAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TRAUMATIC HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PERIORBITAL HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "METRORRHAGIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MENOMETRORRHAGIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GENITAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ECCHYMOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "SKIN HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PETECHIAE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RETINAL HAEMORRHAGE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD URINE PRESENT",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "OCCULT BLOOD POSITIVE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "OCCULT BLOOD",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RED BLOOD CELLS URINE POSITIVE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "INJECTION SITE HAEMATOMA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEADACHE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VOMITING",
+   "loinc": "34084-4",
+   "negated": false
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "setId": "fb832474-88d9-4e29-95cd-fbc446944cc4",
+ "version": 32,
+ "annotator": "AI",
+ "sectionsAnnotated": [
+  "34066-1",
+  "34084-4"
+ ],
+ "reactions": [
+  {
+   "term": "LACTIC ACIDOSIS",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "DEATH",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "HYPOTHERMIA",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "HYPOTENSION",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "BRADYARRHYTHMIA",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "MALAISE",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "MYALGIA",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "RESPIRATORY DISTRESS",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "SOMNOLENCE",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "ABDOMINAL PAIN",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "BLOOD LACTIC ACID INCREASED",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "LACTATE PYRUVATE RATIO INCREASED",
+   "loinc": "34066-1",
+   "negated": false
+  },
+  {
+   "term": "LACTIC ACIDOSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VITAMIN B12 DEFICIENCY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPOGLYCAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DIARRHOEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NAUSEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VITAMIN B12 DECREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "CHOLESTATIC LIVER INJURY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HEPATOCELLULAR INJURY",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MIXED LIVER INJURY",
+   "loinc": "34084-4",
+   "negated": false
+  }
+ ]
+}

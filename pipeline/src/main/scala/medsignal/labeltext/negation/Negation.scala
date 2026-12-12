@@ -12,10 +12,13 @@ final case class NegationHit(trigger: String, kind: String)
 object Negation {
 
   /** Bump on any change to the rules or to `NegationRules`; part of the extractor version (L5). */
-  val Version: Int = 1
+  val Version: Int = 2
 
   /** Maximum number of tokens between a trigger and the mention. */
   val Window: Int = 6
+
+  /** The same, along a comma-separated list. */
+  val ListWindow: Int = 25
 
   /** A word or a `;`. ASCII letters, matched without regard to case, so that offsets stay those of the text.
     */
@@ -40,10 +43,28 @@ object Negation {
       def terminated(from: Int, to: Int): Boolean =
         (from to to).exists(i => NegationRules.terminators.contains(tokens(i).text))
 
+      /* A trigger written in parentheses does not reach a mention outside them. */
+      def enclosed(p: Phrase): Boolean = {
+        val at = tokens(p.first).start
+        val open = sentence.lastIndexOf('(', at)
+        val close = if (open < 0) -1 else sentence.indexOf(')', open)
+        close >= at && mentionStart > close
+      }
+
+      /* The words from a trigger to the mention are a list when they hold a comma and no verb. */
+      def listed(from: Int): Boolean = {
+        val between = tokens.slice(from, m1)
+        m1 - from <= ListWindow &&
+        sentence.substring(tokens(from).start, tokens(m1).start).contains(',') &&
+        !between.exists(t => NegationRules.listBreakers.contains(t.text))
+      }
+
       val pre = phrases.collect {
         case p
-            if p.kind == NegationRules.Pre && p.last < m1 && m1 - p.last - 1 <= Window &&
-              !terminated(p.last + 1, m1 - 1) =>
+            if p.kind == NegationRules.Pre && p.last < m1 && (m1 - p.last - 1 <= Window || listed(
+              p.last + 1
+            )) &&
+              !terminated(p.last + 1, m1 - 1) && !enclosed(p) =>
           (m1 - p.last - 1, 0, NegationHit(p.text, NegationRules.Pre))
       }
       val post = phrases.collect {

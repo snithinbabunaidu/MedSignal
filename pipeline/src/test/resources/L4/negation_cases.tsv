@@ -40,3 +40,14 @@ No longer than one week of insomnia is expected.	insomnia	false
 No adverse event was reported in the first week.	No adverse event	false
 Tendon rupture has been reported; no cases of tendinitis occurred.	Tendon rupture	false
 Tendon rupture has been reported; no cases of tendinitis occurred.	tendinitis	true
+Liver injury with or without jaundice has been reported.	jaundice	false
+Anemia, including macrocytic with or without folate deficiency.	folate deficiency	false
+Rash occurred with or without fever.	fever	false
+A relationship with seizures cannot be ruled out.	seizures	false
+Neither hypoglycemia nor hypotension was seen.	hypotension	true
+No cases of hepatitis, pancreatitis, renal failure, anemia, leukopenia, thrombocytopenia, neutropenia or agranulocytosis.	agranulocytosis	true
+No dose was missed, but patients who had nausea, vomiting, dizziness, headache, fatigue, insomnia, rash or pruritus.	pruritus	false
+Liver enzyme elevations have not occurred.	Liver enzyme elevations	true
+Withdrawal syndrome (with and without seizures), edema, thirst and malaise.	malaise	false
+Events (without fever), rash and nausea were reported.	nausea	false
+No apparent correlation of antibody development to clinical response was observed.	antibody development	false

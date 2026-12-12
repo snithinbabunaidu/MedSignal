@@ -1,0 +1,155 @@
+{
+ "setId": "5eb9dc80-229b-3581-e063-6394a90aa244",
+ "version": 1,
+ "annotator": "AI",
+ "sectionsAnnotated": [
+  "34084-4"
+ ],
+ "reactions": [
+  {
+   "term": "RASH",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PRURITUS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PHOTOSENSITIVITY REACTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RASH MACULO-PAPULAR",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RASH MORBILLIFORM",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "RASH PRURITIC",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "DERMATITIS EXFOLIATIVE",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ERYTHEMA MULTIFORME",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "STEVENS-JOHNSON SYNDROME",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TOXIC EPIDERMAL NECROLYSIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAPHYLACTIC REACTION",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "EPIGASTRIC DISCOMFORT",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NAUSEA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "VOMITING",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "GLOSSITIS",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "TRANSAMINASES INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD BILIRUBIN INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "JAUNDICE CHOLESTATIC",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "THROMBOCYTOPENIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "LEUKOPENIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "NEUTROPENIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "ANAEMIA MEGALOBLASTIC",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "METHAEMOGLOBINAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPERKALAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "HYPONATRAEMIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "MENINGITIS ASEPTIC",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "PYREXIA",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD UREA INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  },
+  {
+   "term": "BLOOD CREATININE INCREASED",
+   "loinc": "34084-4",
+   "negated": false
+  }
+ ]
+}
