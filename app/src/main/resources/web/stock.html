@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="stock.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">This site</p>
+    <h1>Stock and formulary</h1>
+    <p class="lead">The lists recalls are matched against. Each upload replaces the list of its kind. Never upload patient data: a file with any other column is refused.</p>
+  </div>
+</div>
+<div class="grid halves">
+  <section class="panel">
+    <h2>Stock list</h2>
+    <p class="muted small">CSV with the header <code>ndc,description,lot,expiry,quantity,location</code>. Only <code>ndc</code> is required. Write NDCs with dashes or as 11 digits.</p>
+    <form id="stock-form">
+      <input type="file" id="stock-file" accept=".csv,text/csv" aria-label="Stock list file" required>
+      <button type="submit">Upload stock list</button>
+    </form>
+    <p id="stock-current" class="muted" aria-live="polite">Loading…</p>
+    <div id="stock-errors"></div>
+  </section>
+  <section class="panel">
+    <h2>Formulary</h2>
+    <p class="muted small">CSV with any of the columns <code>name,ndc,rxcui</code>: the drugs the site carries, whether or not any are on the shelf today.</p>
+    <form id="formulary-form">
+      <input type="file" id="formulary-file" accept=".csv,text/csv" aria-label="Formulary file" required>
+      <button type="submit">Upload formulary</button>
+    </form>
+    <p id="formulary-current" class="muted" aria-live="polite">Loading…</p>
+    <div id="formulary-errors"></div>
+  </section>
+</div>
+<div class="table-wrap section-gap"><table id="stock">
+  <thead><tr><th scope="col">NDC</th><th scope="col">Description</th><th scope="col">Lot</th><th scope="col">Expiry</th><th scope="col" class="num">Quantity</th><th scope="col">Location</th></tr></thead>
+  <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+</table></div>
+<p class="muted small" id="stock-more" hidden></p>
+</main>
+<script src="js/common.js"></script>
+<script src="js/stock.js"></script>
+</body>
+</html>

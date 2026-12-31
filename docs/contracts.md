@@ -163,6 +163,9 @@ Connection from config: `medsignal.serving.url`, `.user`, `.password` (H2 file b
 | `GET /api/recalls?status=open` | Recalls for formulary drugs |
 | `GET /api/health` | Latest run metrics per stage, check results, extraction scores |
 | `POST /api/triage` | Body `{rxcui, term, decision, note, user}`; inserts a triage event |
+| `GET /api/site` | The stock list and formulary uploads in use |
+| `GET /api/site/stock`, `GET /api/site/formulary` | The lines of the list in use |
+| `POST /api/site/stock`, `POST /api/site/formulary` | Body `{user, fileName, csv}`; replaces the list, or answers 400 with the refused lines ([R3](results/R3.md)) |
 
 JSON field names are the camelCase case-class field names.
 

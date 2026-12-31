@@ -15,6 +15,7 @@ object Main extends IOApp:
     val xa = Database.transactor(config)
     for
       _ <- Database.ensureTriageTable.transact(xa)
+      _ <- medsignal.api.stock.StockRoutes.ensureTables.transact(xa)
       port <- IO.fromOption(Port.fromInt(config.port))(
         new IllegalArgumentException(s"bad port ${config.port}")
       )
