@@ -120,13 +120,21 @@
   if (detail.signals.length === 0) {
     list.append(M.empty("No signals for this drug.", "No reaction is reported for it more often than expected."));
   }
-  for (const s of detail.signals) {
-    list.append(el("button", { type: "button", class: "item", role: "option", "data-term": s.term, onclick: () => select(s) }, [
-      el("span", { text: s.term }),
-      el("span", {}, [M.badge(s.labeledStatus), " ", el("span", { class: "small muted", text: M.fmt(s.score, 2) })]),
-    ]));
+  const item = s => el("button", { type: "button", class: "item", role: "option", "data-term": s.term, onclick: () => select(s) }, [
+    el("span", { text: s.term }),
+    el("span", {}, [M.badge(s.labeledStatus), " ", el("span", { class: "small muted", text: M.fmt(s.score, 2) })]),
+  ]);
+  // terms such as "off label use" or "drug ineffective" are not reactions; they are listed only on request
+  const clinical = detail.signals.filter(s => !s.category);
+  const other = detail.signals.filter(s => s.category);
+  list.append(...clinical.map(item));
+  if (other.length > 0) {
+    const show = el("button", { type: "button", class: "item", text: `Show ${M.int(other.length)} non-clinical term${other.length === 1 ? "" : "s"}`,
+      onclick: () => show.replaceWith(...other.map(item)) });
+    list.append(show);
+    if (other.some(s => s.term === wantedTerm)) show.click();
   }
-  const first = detail.signals.find(s => s.term === wantedTerm) || detail.signals[0];
+  const first = detail.signals.find(s => s.term === wantedTerm) || clinical[0] || other[0];
   if (first) select(first);
 
 })();

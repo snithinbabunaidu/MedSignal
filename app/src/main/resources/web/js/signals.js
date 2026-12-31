@@ -7,6 +7,7 @@
   const classSelect = document.getElementById("f-class");
   const labeledSelect = document.getElementById("f-labeled");
   const statusSelect = document.getElementById("f-status");
+  const categorySelect = document.getElementById("f-category");
   const count = document.getElementById("count");
   const knownClasses = new Set();
   const rateHead = document.getElementById("rate-head");
@@ -49,7 +50,8 @@
     const tr = el("tr", {}, [
       el("td", {}, M.drugLink(s.rxcui, s.term, r.drugName)),
       el("td", { text: r.drugClass ?? "–" }),
-      el("td", { class: "term" }, M.drugLink(s.rxcui, s.term, s.term)),
+      el("td", { class: "term" }, [M.drugLink(s.rxcui, s.term, s.term),
+        s.category ? el("span", { class: "flag", title: "Not a clinical reaction", text: s.category.replace("_", " ") }) : null]),
       el("td", { class: "num", text: M.int(s.a) }),
       el("td", { class: "num", text: M.fmt(s.prr, 1) }),
       el("td", { class: "num", text: M.fmt(s.rorLower, 1) }),
@@ -129,6 +131,7 @@
     if (classSelect.value) query.set("class", classSelect.value);
     if (labeledSelect.value) query.set("labeled", labeledSelect.value);
     if (statusSelect.value) query.set("status", statusSelect.value);
+    query.set("category", categorySelect.value);
     M.clear(body).append(el("tr", {}, el("td", { colspan: columns(), class: "muted", text: "Loading…" })));
     items = [];
     try {
@@ -173,5 +176,5 @@
       .then(rows => rows.forEach(r => r.drugClass && knownClasses.add(r.drugClass)))
       .catch(() => {}))
     .finally(load_);
-  [classSelect, labeledSelect, statusSelect].forEach(s => s.addEventListener("change", load_));
+  [classSelect, labeledSelect, statusSelect, categorySelect].forEach(s => s.addEventListener("change", load_));
 })();

@@ -49,3 +49,5 @@ CREATE INDEX IF NOT EXISTS recall_status ON recall(status);
 CREATE TABLE IF NOT EXISTS triage_event (
   event_id VARCHAR PRIMARY KEY, rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL,
   decision VARCHAR NOT NULL, note VARCHAR, user_name VARCHAR NOT NULL, decided_at TIMESTAMP NOT NULL);
+
+CREATE TABLE IF NOT EXISTS term_category (term VARCHAR PRIMARY KEY, category VARCHAR NOT NULL);

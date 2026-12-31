@@ -21,7 +21,10 @@ object Columns:
         ON x.rxcui = e.rxcui AND x.term = e.term AND x.m = e.decided_at
     ) t ON t.rxcui = s.rxcui AND t.term = s.term"""
 
-  /** A signal row as stored, plus the current triage status. */
+  /** The category of a term that is not a clinical reaction; no row for a clinical one. */
+  val termCategory: Fragment = fr"LEFT JOIN term_category tc ON tc.term = s.term"
+
+  /** A signal row as stored, plus the current triage status and the term's category. */
   final case class SignalColumns(
       rxcui: String,
       term: String,
@@ -45,7 +48,8 @@ object Columns:
       decidingVersion: Option[Int],
       passage: Option[String],
       sectionsSearched: String,
-      currentStatus: String
+      currentStatus: String,
+      category: Option[String]
   ) derives Read
 
   def toSignal(r: SignalColumns): Signal =
@@ -72,7 +76,8 @@ object Columns:
       r.decidingVersion,
       r.passage,
       Signal.splitSections(r.sectionsSearched),
-      r.currentStatus
+      r.currentStatus,
+      r.category
     )
 
   final case class RecallColumns(

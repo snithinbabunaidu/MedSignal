@@ -44,3 +44,16 @@ class SignalsRoutesSpec extends ApiSpecBase:
     )
     signals("?status=open").map(_.signal.term) should not contain "PANCREATITIS"
   }
+
+  it should "keep a tagged term out of the ranked list and still show it on request" in {
+    sql("INSERT INTO term_category VALUES ('PANCREATITIS', 'efficacy')")
+    val ranked = signals("")
+    ranked.map(_.signal.term) should not contain "PANCREATITIS"
+    ranked.flatMap(_.signal.category) shouldBe empty
+    signals("?category=nonclinical").map(r => (r.signal.term, r.signal.category)).distinct shouldBe List(
+      ("PANCREATITIS", Some("efficacy"))
+    )
+    signals("?category=efficacy") should have length signals("?category=nonclinical").length.toLong
+    signals("?category=all") should have length 5
+    signals("?category=device") shouldBe empty
+  }

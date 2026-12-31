@@ -30,7 +30,8 @@ final case class Signal(
     decidingVersion: Option[Int],
     passage: Option[String],
     sectionsSearched: List[String],
-    triageStatus: String
+    triageStatus: String,
+    category: Option[String] = None
 ) derives Codec.AsObject
 
 final case class AdverseEventStat(
