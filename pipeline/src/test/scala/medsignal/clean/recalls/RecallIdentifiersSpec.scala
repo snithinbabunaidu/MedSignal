@@ -113,4 +113,13 @@ class RecallIdentifiersSpec extends AnyFlatSpec with Matchers {
     reasonWithoutNdc("Drug in syringe", "BUD 8/1/2017") shouldBe CompoundedNoNdc
     reasonWithoutNdc("Hand soap", "All lots") shouldBe NoCode
   }
+
+  it should "not take a package size, a strength or a count for a lot" in {
+    def read(text: String) = RecallIdentifiers.lots(text, "code_info").map(_.value)
+    read("a) 30s; DT3023019A; c) 1000s; DT3022108A") shouldBe Seq("DT3023019A", "DT3022108A")
+    read("b) 100 count bottle: RV2376; [30-count] 100's, 1440 bottles, 100 mg, 0.125 mg") shouldBe Seq(
+      "RV2376"
+    )
+    read("Lots 073S, 614S, 15177013S") shouldBe Seq("073S", "614S", "15177013S")
+  }
 }

@@ -6,8 +6,8 @@ import medsignal.results.recall.{RecallCode, RecallCodes}
 import org.apache.spark.sql.{DataFrame, Dataset, SparkSession}
 import org.apache.spark.sql.functions.{col, when}
 
-/** `recall_code`: the NDCs read from recalls, without the lots. `product` is the first nine digits, empty for
-  * a 10-digit code, whose product cannot be told.
+/** `recall_code`: the NDCs and lot numbers read from recalls. `product` is the first nine digits of an NDC,
+  * empty for a lot and for a 10-digit code, whose product cannot be told.
   */
 final class RecallCodePublisher extends Publisher {
 
@@ -30,20 +30,22 @@ final class RecallCodePublisher extends Publisher {
   def frame(ctx: RunContext): DataFrame = {
     implicit val spark: SparkSession = ctx.spark
     import spark.implicits._
-    RecallCodePublisher.ndcs(Publisher.optional[RecallCode](RecallCodes.path))
+    RecallCodePublisher.rows(Publisher.optional[RecallCode](RecallCodes.path))
   }
 }
 
 object RecallCodePublisher {
 
-  def ndcs(codes: Dataset[RecallCode]): DataFrame =
+  def rows(codes: Dataset[RecallCode]): DataFrame =
     codes
-      .filter(col("kind") =!= RecallIdentifiers.Lot)
       .select(
         col("recallNumber").as("recall_number"),
         col("kind"),
         col("value").as("code"),
-        when(col("kind") =!= RecallIdentifiers.Ndc10, col("value").substr(1, 9)).as("product"),
+        when(
+          col("kind").isin(RecallIdentifiers.Ndc11, RecallIdentifiers.Ndc9),
+          col("value").substr(1, 9)
+        ).as("product"),
         col("field"),
         col("found"),
         col("start").as("found_at")

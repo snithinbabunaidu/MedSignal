@@ -97,8 +97,17 @@ object RecallIdentifiers {
     s"(?i)(\\d{1,2}[- ]?)?$Month[- .]?\\d{2,4}".r,
     "(?i)\\d+(\\.\\d+)?(mg|mcg|g|kg|ml|l|oz|ct|count|units?|meq|iu|%)(/\\d*(\\.\\d+)?(mg|mcg|g|ml|l)?)?".r,
     "\\d{1,2}(st|nd|rd|th)?".r,
-    "20[0-3]\\d".r
+    "20[0-3]\\d".r,
+    // package sizes: "30s", "1000s", "90-count"
+    "[1-9]\\d{0,2}0[sS]".r,
+    "(?i)\\d+-(count|ct|pack|pk)".r
   )
+
+  private val Number: Regex = "\\d{1,5}(\\.\\d+)?".r
+
+  /** What follows a number that is a strength, a count or a size: "100 mg", "100's", "1440 bottles". */
+  private val Counted: Regex =
+    "(?i)^[ \t]?-?[ \t]*(%|(mg|mcg|g|ml|units?|count|ct|million|metered|tablets?|capsules?|bottles?|['’]s)(?![a-z]))".r
 
   private val LotWord: Regex = "(?i)\\b(lots?|batch(es)?)(\\b|(?=\\d))".r
 
@@ -122,7 +131,9 @@ object RecallIdentifiers {
       def labelled = Labelled.findFirstIn(text.substring(math.max(0, at - 20), at)).isDefined
       def plain = found.length >= 3 && !NotALot.exists(_.pattern.matcher(found).matches)
       def named = found.length >= 2 && !Date.pattern.matcher(found).matches && labelled
-      val isLot = found.exists(_.isDigit) && (plain || named) &&
+      def counted = Number.pattern.matcher(found).matches &&
+        Counted.findFirstIn(text.substring(at + found.length)).isDefined
+      val isLot = found.exists(_.isDigit) && (plain || named) && !counted &&
         !codes.exists { case (from, to) => at < to && from < at + found.length }
       if (isLot) Some(Identifier(Lot, found.toUpperCase, field, found, at)) else None
     }

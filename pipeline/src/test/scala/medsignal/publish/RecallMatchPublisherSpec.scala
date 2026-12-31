@@ -39,15 +39,15 @@ class RecallMatchPublisherSpec extends AnyFlatSpec with Matchers with SparkTestS
     out.collect().map(r => (r.getString(0), r.getString(6))) shouldBe Array(("D-1", "Lot A1"))
   }
 
-  it should "publish the NDCs with their product, and no lots" in {
+  it should "publish NDCs with their product, and lots without one" in {
     val codes = Seq(
       RecallCode("D-1", "ndc11", "00591217019", "code_info", "0591-2170-19", 4),
       RecallCode("D-1", "ndc10", "3321678092", "code_info", "3321678092", 4),
       RecallCode("D-1", "lot", "A1", "code_info", "A1", 0)
     ).toDS()
-    val out = RecallCodePublisher.ndcs(codes)
+    val out = RecallCodePublisher.rows(codes)
     out.columns.toSeq shouldBe new RecallCodePublisher().columns
     out.collect().map(r => (r.getString(1), Option(r.getString(3)))).toSet shouldBe
-      Set(("ndc11", Some("005912170")), ("ndc10", None))
+      Set(("ndc11", Some("005912170")), ("ndc10", None), ("lot", None))
   }
 }

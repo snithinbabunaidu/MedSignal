@@ -25,7 +25,8 @@ object Routes:
     insights.InsightsRoutes,
     TriageRoutes,
     site.SiteRoutes,
-    site.WatchRoutes
+    site.WatchRoutes,
+    recall.RecallExportRoutes
     // later tasks add one line each here
   )
 

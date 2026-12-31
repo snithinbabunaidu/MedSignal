@@ -31,9 +31,10 @@ object WatchRoutes extends RouteGroup:
 
   private val Batch = 1000
 
-  private val Open = fr"LOWER(status) NOT IN ('completed', 'terminated')"
+  private[api] val Open = fr"LOWER(status) NOT IN ('completed', 'terminated')"
 
-  private val NoticeColumns = fr"""SELECT recall_number, rxcui, classification, status, reason, product_text,
+  private[api] val NoticeColumns =
+    fr"""SELECT recall_number, rxcui, classification, status, reason, product_text,
     code_text, firm, report_date, source_url, ndcs, lots, all_lots, lot_range FROM recall_notice"""
 
   private val CodeColumns =

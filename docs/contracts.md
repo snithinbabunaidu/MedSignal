@@ -154,7 +154,7 @@ Tables mirror results, lower-snake-case: `drug`, `signal`, `adverse_event_stat`,
 
 Connection from config: `medsignal.serving.url`, `.user`, `.password` (H2 file by default).
 
-For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` holds every recall with its product and code text, on the formulary or not, and `recall_code` the NDCs read from them (no lots).
+For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` holds every recall with its product and code text, on the formulary or not, and `recall_code` the NDCs and lot numbers read from them ([R7](results/R7.md)).
 
 ## HTTP API (`medsignal.api`, task A2)
 
@@ -168,6 +168,7 @@ For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` hol
 | `POST /api/triage` | Body `{rxcui, term, decision, note, user}`; inserts a triage event |
 | `GET /api/site`, `GET /api/site/formulary` | The formulary upload in use, and its lines |
 | `POST /api/site/formulary` | Body `{user, fileName, csv}`; replaces the list, or answers 400 with the refused lines ([R3](results/R3.md)) |
+| `GET /api/export/recalls?status=open\|all&format=json\|csv` | Every published recall with its NDCs, lots and texts, for an inventory system ([R7](results/R7.md)) |
 | `GET /api/watched` | Open recalls of the drugs on the site's formulary, each with why it is listed |
 
 JSON field names are the camelCase case-class field names.
