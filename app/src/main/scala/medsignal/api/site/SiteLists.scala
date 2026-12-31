@@ -1,22 +1,8 @@
-package medsignal.api.stock
-
-import java.time.{LocalDate, YearMonth}
-import java.time.format.DateTimeFormatter
+package medsignal.api.site
 
 import scala.util.Try
 
 import io.circe.Codec
-
-/** One line of a site's stock list. `ndc` is 11 digits (5-4-2). */
-final case class StockRow(
-    line: Int,
-    ndc: String,
-    description: Option[String],
-    lot: Option[String],
-    expiry: Option[LocalDate],
-    quantity: Option[BigDecimal],
-    location: Option[String]
-) derives Codec.AsObject
 
 /** One line of a site's formulary. `rxcui` is filled from the drug table when the name is one it holds. */
 final case class FormularyRow(line: Int, name: Option[String], ndc: Option[String], rxcui: Option[String])
@@ -25,13 +11,11 @@ final case class FormularyRow(line: Int, name: Option[String], ndc: Option[Strin
 /** Why one line was refused. */
 final case class LineError(line: Int, reason: String) derives Codec.AsObject
 
-/** Reading a site's files. A file is taken whole or not at all: a line left out would be an item that no
-  * recall is ever matched to. Only the named columns are accepted, so that a file with patient columns is
-  * refused. Pure.
+/** Reading a site's formulary. A file is taken whole or not at all: a line left out would be a drug nobody
+  * watches. Only the named columns are accepted, so that a file with patient columns is refused. Pure.
   */
 object SiteLists:
 
-  val StockColumns: List[String] = List("ndc", "description", "lot", "expiry", "quantity", "location")
   val FormularyColumns: List[String] = List("name", "ndc", "rxcui")
 
   /** How many refused lines are reported. */
@@ -52,19 +36,6 @@ object SiteLists:
       case s if s.matches("\\d{10}") =>
         Left(s"NDC '$s' has 10 digits and no dashes: write it with dashes, or with 11 digits")
       case s => Left(s"'$s' is not an NDC")
-
-  private val Iso = "(\\d{4})-(\\d{2})".r
-  private val Us = "(\\d{1,2})/(\\d{4})".r
-
-  /** `yyyy-MM-dd`, or a month (`yyyy-MM`, `MM/yyyy`), which runs to its last day. */
-  def expiry(text: String): Either[String, LocalDate] =
-    val s = text.trim
-    def month(year: String, month: String) = Try(YearMonth.of(year.toInt, month.toInt).atEndOfMonth).toOption
-    val read = s match
-      case Iso(y, m) => month(y, m)
-      case Us(m, y)  => month(y, m)
-      case _         => Try(LocalDate.parse(s, DateTimeFormatter.ISO_LOCAL_DATE)).toOption
-    read.toRight(s"expiry '$s' is not yyyy-MM-dd, yyyy-MM or MM/yyyy")
 
   private type Cells = String => Option[String]
 
@@ -102,17 +73,6 @@ object SiteLists:
           val errors = rows.collect { case Left(e) => e }
           if errors.nonEmpty then Left(errors.take(MaxErrors).toList)
           else Right(rows.collect { case Right(r) => r })
-
-  def stock(text: String): Either[List[LineError], Vector[StockRow]] =
-    read(text, StockColumns, List("ndc")) { (line, cell) =>
-      for
-        code <- cell("ndc").toRight("no NDC").flatMap(ndc)
-        date <- cell("expiry").fold(Right(None))(expiry(_).map(Some(_)))
-        count <- cell("quantity").fold(Right(None)) { q =>
-          Try(BigDecimal(q)).toOption.filter(_ >= 0).map(Some(_)).toRight(s"quantity '$q' is not a number")
-        }
-      yield StockRow(line, code, cell("description"), cell("lot"), date, count, cell("location"))
-    }
 
   def formulary(text: String): Either[List[LineError], Vector[FormularyRow]] =
     read(text, FormularyColumns, Nil) { (line, cell) =>

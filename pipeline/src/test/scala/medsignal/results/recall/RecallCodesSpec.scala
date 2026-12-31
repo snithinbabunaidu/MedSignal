@@ -47,6 +47,11 @@ class RecallCodesSpec extends AnyFlatSpec with Matchers with SparkTestSession {
       "D-2" -> ((0, 0, true)),
       "D-3" -> ((0, 0, false))
     )
+    Delta
+      .read[RecallText](RecallCodes.textPath)
+      .collect()
+      .map(x => x.recallNumber -> x.codeText)
+      .toMap shouldBe Map("D-1" -> "Lot AB123, CD456", "D-2" -> "All lots", "D-3" -> "")
     val report = RecallCodesReport.lines(readings)
     report should contain("all: 3 recalls")
     report should contain("open: 2 recalls")

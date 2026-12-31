@@ -37,13 +37,19 @@ final case class RecallReading(
     noNdcReason: Option[String]
 )
 
+/** The code text of one recall, which `results.Recall` does not carry. Row of `results.RecallText`, unique on
+  * `recallNumber`.
+  */
+final case class RecallText(recallNumber: String, codeText: String)
+
 /** One recall and what was read from it. */
-final case class ReadRecall(reading: RecallReading, codes: Seq[RecallCode])
+final case class ReadRecall(reading: RecallReading, codes: Seq[RecallCode], text: RecallText)
 
 object RecallCodes {
 
   def path: String = Tables.results("RecallCode")
   def readingPath: String = Tables.results("RecallReading")
+  def textPath: String = Tables.results("RecallText")
 
   def read(r: RecallRaw): ReadRecall = {
     val number = r.recall_number.trim
@@ -65,7 +71,8 @@ object RecallCodes {
         if (ndcs > 0) None
         else Some(RecallIdentifiers.reasonWithoutNdc(r.product_description, codeText))
       ),
-      codes
+      codes,
+      RecallText(number, Seq(info, more).filter(_.trim.nonEmpty).mkString("\n"))
     )
   }
 
@@ -75,7 +82,9 @@ object RecallCodes {
   }
 }
 
-/** Builds `results.RecallCode` and `results.RecallReading` in full from `raw.recall_raw`. */
+/** Builds `results.RecallCode`, `results.RecallReading` and `results.RecallText` in full from
+  * `raw.recall_raw`.
+  */
 final class RecallCodesStage extends Stage {
 
   val name: String = "results.recall_code"
@@ -89,6 +98,7 @@ final class RecallCodesStage extends Stage {
     val read = RecallCodes.build(raw).persist()
     Delta.overwrite(read.flatMap(_.codes), RecallCodes.path)
     Delta.overwrite(read.map(_.reading), RecallCodes.readingPath)
+    Delta.overwrite(read.map(_.text), RecallCodes.textPath)
     read.unpersist()
     StageResult(raw.count(), Delta.read[RecallCode](RecallCodes.path).count(), 0L)
   }

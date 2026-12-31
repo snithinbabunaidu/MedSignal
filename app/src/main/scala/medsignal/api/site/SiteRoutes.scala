@@ -1,4 +1,4 @@
-package medsignal.api.stock
+package medsignal.api.site
 
 import java.sql.Timestamp
 import java.time.{Clock, LocalDateTime}
@@ -30,18 +30,17 @@ final case class SiteUpload(
     unmatched: Int
 ) derives Codec.AsObject
 
-/** The lists in use. */
-final case class SiteSummary(stock: Option[SiteUpload], formulary: Option[SiteUpload]) derives Codec.AsObject
+/** The list in use. */
+final case class SiteSummary(formulary: Option[SiteUpload]) derives Codec.AsObject
 
 final case class UploadRefused(error: String, lines: List[LineError]) derives Codec.AsObject
 
-/** A site's own stock list and formulary: `POST /api/site/stock` and `/api/site/formulary` replace the list
-  * of that kind, `GET` returns it, and `GET /api/site` says which files are in use. These tables belong to
-  * the app; the publish job does not touch them. One installation serves one site.
+/** A site's own formulary: `POST /api/site/formulary` replaces it, `GET` returns it, and `GET /api/site` says
+  * which file is in use. These tables belong to the app; the publish job does not touch them. One
+  * installation serves one site. It holds no stock: that stays in the site's inventory system.
   */
-object StockRoutes extends RouteGroup:
+object SiteRoutes extends RouteGroup:
 
-  val Stock = "stock"
   val Formulary = "formulary"
 
   /** The longest file accepted, in characters. */
@@ -55,10 +54,6 @@ object StockRoutes extends RouteGroup:
               upload_id VARCHAR PRIMARY KEY, kind VARCHAR NOT NULL, file_name VARCHAR NOT NULL,
               user_name VARCHAR NOT NULL, uploaded_at TIMESTAMP NOT NULL, row_count INT NOT NULL,
               unmatched INT NOT NULL)""",
-      sql"""CREATE TABLE IF NOT EXISTS site_stock (
-              line_no INT NOT NULL, ndc VARCHAR NOT NULL, description VARCHAR, lot VARCHAR, expiry DATE,
-              quantity DECIMAL(18, 3), location VARCHAR)""",
-      sql"CREATE INDEX IF NOT EXISTS site_stock_ndc ON site_stock(ndc)",
       sql"""CREATE TABLE IF NOT EXISTS site_formulary (
               line_no INT NOT NULL, name VARCHAR, ndc VARCHAR, rxcui VARCHAR)"""
     ).traverse_(_.update.run)
@@ -76,13 +71,6 @@ object StockRoutes extends RouteGroup:
     sql"""INSERT INTO site_upload (upload_id, kind, file_name, user_name, uploaded_at, row_count, unmatched)
           VALUES (${upload.uploadId}, ${upload.kind}, ${upload.fileName}, ${upload.user}, $at,
                   ${upload.rows}, ${upload.unmatched})""".update.run
-
-  private def replaceStock(rows: Vector[StockRow]): ConnectionIO[Int] =
-    sql"DELETE FROM site_stock".update.run *>
-      Update[StockRow](
-        "INSERT INTO site_stock (line_no, ndc, description, lot, expiry, quantity, location) " +
-          "VALUES (?, ?, ?, ?, ?, ?, ?)"
-      ).updateMany(rows).as(0)
 
   /** The rxcui of each drug name, lower case, when the drug table has been published. */
   private val drugNames: ConnectionIO[Map[String, String]] =
@@ -129,19 +117,18 @@ object StockRoutes extends RouteGroup:
       _ <- record(upload, at)
     yield upload
 
-  private def upload(xa: Transactor[IO], kind: String, request: UploadRequest, clock: Clock) =
-    val parsed: Either[List[LineError], (Int, ConnectionIO[Int])] =
-      if kind == Stock then SiteLists.stock(request.csv).map(r => (r.size, replaceStock(r)))
-      else SiteLists.formulary(request.csv).map(r => (r.size, replaceFormulary(r)))
-    parsed match
+  private def upload(xa: Transactor[IO], request: UploadRequest, clock: Clock) =
+    SiteLists.formulary(request.csv) match
       case Left(errors) =>
         Respond.json(
           Status.BadRequest,
           UploadRefused("the file was not loaded; the list in use is unchanged", errors)
         )
-      case Right((rows, replace)) =>
+      case Right(rows) =>
         guarded(
-          store(kind, request, rows, clock)(replace).transact(xa).flatMap(Respond.json(Status.Created, _))
+          store(Formulary, request, rows.size, clock)(replaceFormulary(rows))
+            .transact(xa)
+            .flatMap(Respond.json(Status.Created, _))
         )
 
   private def guarded(response: IO[org.http4s.Response[IO]]) =
@@ -153,17 +140,7 @@ object StockRoutes extends RouteGroup:
 
   def routes(xa: Transactor[IO], clock: Clock): HttpRoutes[IO] = HttpRoutes.of[IO] {
     case GET -> Root / "api" / "site" =>
-      guarded(
-        (latest(Stock), latest(Formulary))
-          .mapN(SiteSummary.apply)
-          .transact(xa)
-          .flatMap(Respond.json(Status.Ok, _))
-      )
-    case GET -> Root / "api" / "site" / Stock =>
-      guarded(
-        sql"""SELECT line_no, ndc, description, lot, expiry, quantity, location FROM site_stock
-              ORDER BY line_no""".query[StockRow].to[List].transact(xa).flatMap(Respond.json(Status.Ok, _))
-      )
+      guarded(latest(Formulary).map(SiteSummary.apply).transact(xa).flatMap(Respond.json(Status.Ok, _)))
     case GET -> Root / "api" / "site" / Formulary =>
       guarded(
         sql"SELECT line_no, name, ndc, rxcui FROM site_formulary ORDER BY line_no"
@@ -172,12 +149,12 @@ object StockRoutes extends RouteGroup:
           .transact(xa)
           .flatMap(Respond.json(Status.Ok, _))
       )
-    case request @ POST -> Root / "api" / "site" / kind if kind == Stock || kind == Formulary =>
+    case request @ POST -> Root / "api" / "site" / Formulary =>
       request.attemptAs[UploadRequest].value.flatMap {
         case Left(_)     => Respond.error(Status.BadRequest, "body must be {user, fileName, csv}")
         case Right(body) =>
           refusal(body) match
             case Some(message) => Respond.error(Status.BadRequest, message)
-            case None          => upload(xa, kind, body, clock)
+            case None          => upload(xa, body, clock)
       }
   }

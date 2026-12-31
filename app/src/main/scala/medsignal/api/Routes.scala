@@ -24,7 +24,8 @@ object Routes:
     trials.TrialsRoutes,
     insights.InsightsRoutes,
     TriageRoutes,
-    stock.StockRoutes
+    site.SiteRoutes,
+    site.WatchRoutes
     // later tasks add one line each here
   )
 

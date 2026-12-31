@@ -127,6 +127,7 @@ FAERS raw tables are partitioned by `quarter`. `recall_raw` is upserted by `reca
 | `Recall` | `Recall` | recallNumber | same columns as clean `recall`, plus onFormulary: Boolean |
 | `RecallCode` | `RecallCode` | recallNumber, kind, value | recallNumber: String, kind: String (ndc11, ndc9, ndc10 or lot), value: String, field: String, found: String, start: Int |
 | `RecallReading` | `RecallReading` | recallNumber | recallNumber: String, status: String, ndcs: Int, lots: Int, allLots: Boolean, lotRange: Boolean, noNdcReason: Option[String] |
+| `RecallText` | `RecallText` | recallNumber | recallNumber: String, codeText: String (the code text and its second field) |
 | `ChangeEvent` | `ChangeEvent` | runDate, kind, objectKey | runDate: Date, kind: String (new_signal, signal_labeled, label_updated, recall_opened, recall_closed), objectKey: String, rxcui: Option[String], before: Option[String], after: Option[String] |
 | `TriageDecision` | `TriageDecision` | eventId | eventId: String, rxcui, term, decision: String, note: Option[String], user: String, decidedAt: Timestamp |
 
@@ -153,6 +154,8 @@ Tables mirror results, lower-snake-case: `drug`, `signal`, `adverse_event_stat`,
 
 Connection from config: `medsignal.serving.url`, `.user`, `.password` (H2 file by default).
 
+For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` holds every recall with its product and code text, on the formulary or not, and `recall_code` the NDCs read from them (no lots).
+
 ## HTTP API (`medsignal.api`, task A2)
 
 | Method and path | Returns |
@@ -163,9 +166,9 @@ Connection from config: `medsignal.serving.url`, `.user`, `.password` (H2 file b
 | `GET /api/recalls?status=open` | Recalls for formulary drugs |
 | `GET /api/health` | Latest run metrics per stage, check results, extraction scores |
 | `POST /api/triage` | Body `{rxcui, term, decision, note, user}`; inserts a triage event |
-| `GET /api/site` | The stock list and formulary uploads in use |
-| `GET /api/site/stock`, `GET /api/site/formulary` | The lines of the list in use |
-| `POST /api/site/stock`, `POST /api/site/formulary` | Body `{user, fileName, csv}`; replaces the list, or answers 400 with the refused lines ([R3](results/R3.md)) |
+| `GET /api/site`, `GET /api/site/formulary` | The formulary upload in use, and its lines |
+| `POST /api/site/formulary` | Body `{user, fileName, csv}`; replaces the list, or answers 400 with the refused lines ([R3](results/R3.md)) |
+| `GET /api/watched` | Open recalls of the drugs on the site's formulary, each with why it is listed |
 
 JSON field names are the camelCase case-class field names.
 

@@ -18,7 +18,7 @@ const MedSignal = (() => {
     ["index.html", "Today"],
     ["signals.html", "Signals"],
     ["recalls.html", "Recalls"],
-    ["stock.html", "Stock"],
+    ["formulary.html", "Formulary"],
     ["insights.html", "Insights"],
     ["health.html", "Pipeline health"],
   ];

@@ -1,4 +1,4 @@
-package medsignal.api.stock
+package medsignal.api.site
 
 /** Comma-separated text as spreadsheets write it: quoted fields, doubled quotes, line breaks inside quotes.
   */
