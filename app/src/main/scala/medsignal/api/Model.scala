@@ -93,7 +93,9 @@ final case class TriageDecision(
     decision: String,
     note: Option[String],
     user: String,
-    decidedAt: String
+    decidedAt: String,
+    reason: Option[String] = None,
+    cases: Option[Long] = None
 ) derives Codec.AsObject
 
 /** What the counts leave out. */
@@ -149,7 +151,8 @@ final case class TriageRequest(
     term: String,
     decision: String,
     note: Option[String],
-    user: String
+    user: String,
+    reason: Option[String] = None
 ) derives Codec.AsObject
 
 final case class ApiError(error: String) derives Codec.AsObject

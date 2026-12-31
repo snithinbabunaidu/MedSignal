@@ -38,7 +38,7 @@ object SignalsRoutes extends RouteGroup:
   ): ConnectionIO[List[SignalRow]] =
     val where = Fragments.whereAndOpt(
       drugClass.map(c => fr"d.drug_class = $c"),
-      status.map(s => Columns.currentStatus ++ fr"= $s"),
+      status.map(Columns.statusIs),
       labeled.map(l => fr"s.labeled_status = $l"),
       categoryFilter(category),
       clusterFilter(clusters)

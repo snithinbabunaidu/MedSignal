@@ -12,11 +12,21 @@ object Columns:
     s.ror_upper, s.serious_share, s.growth4q, s.score, s.first_flagged_quarter, s.indication_flag,
     s.spike_flag, s.labeled_status, s.deciding_set_id, s.deciding_version, s.passage, s.sections_searched"""
 
-  /** The triage status a decision made since the last publish shows: the newest event, else the column. */
-  val currentStatus: Fragment = fr"COALESCE(t.decision, s.triage_status)"
+  /** The triage status a decision made since the last publish shows: the newest event, else the column. A
+    * dismissed signal is `reopened` once its cases reach one and a half times what they were when it was
+    * dismissed, and at least five more. The numbers are written into the text, because the expression is also
+    * grouped by.
+    */
+  val currentStatus: Fragment = fr"""CASE WHEN t.decision = 'dismiss' AND t.cases IS NOT NULL
+      AND s.a >= t.cases + 5 AND s.a * 2 >= t.cases * 3 THEN 'reopened'
+    ELSE COALESCE(t.decision, s.triage_status) END"""
+
+  /** A filter on the current status. A reopened signal is open work, so `open` includes it. */
+  def statusIs(status: String): Fragment =
+    if status == "open" then currentStatus ++ fr"IN ('open', 'reopened')" else currentStatus ++ fr"= $status"
 
   val latestTriage: Fragment = fr"""LEFT JOIN (
-      SELECT e.rxcui, e.term, e.decision FROM triage_event e
+      SELECT e.rxcui, e.term, e.decision, e.cases FROM triage_event e
       JOIN (SELECT rxcui, term, MAX(decided_at) AS m FROM triage_event GROUP BY rxcui, term) x
         ON x.rxcui = e.rxcui AND x.term = e.term AND x.m = e.decided_at
     ) t ON t.rxcui = s.rxcui AND t.term = s.term"""

@@ -94,7 +94,7 @@ object InsightsQueries:
   val classes: ConnectionIO[List[ClassInsight]] =
     (fr"""SELECT d.drug_class, COUNT(DISTINCT d.rxcui), COUNT(s.rxcui),
                COALESCE(SUM(CASE WHEN s.labeled_status = 'unlabeled' THEN 1 ELSE 0 END), 0),
-               COALESCE(SUM(CASE WHEN""" ++ Columns.currentStatus ++ fr"""= 'open' THEN 1 ELSE 0 END), 0),
+               COALESCE(SUM(CASE WHEN""" ++ Columns.currentStatus ++ fr"""IN ('open', 'reopened') THEN 1 ELSE 0 END), 0),
                COALESCE(SUM(CASE WHEN s.spike_flag THEN 1 ELSE 0 END), 0)
           FROM drug d LEFT JOIN signal s ON s.rxcui = d.rxcui""" ++ Columns.latestTriage ++
       fr"GROUP BY d.drug_class ORDER BY 3 DESC, 1")

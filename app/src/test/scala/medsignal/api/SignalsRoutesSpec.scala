@@ -37,7 +37,7 @@ class SignalsRoutesSpec extends ApiSpecBase:
   it should "show a triage event posted after the publish in the status" in {
     signals("?status=dismiss") shouldBe empty
     sql(
-      "INSERT INTO triage_event VALUES ('e-1', '6809', 'PANCREATITIS', 'dismiss', NULL, 'zb', TIMESTAMP '2026-12-07 09:00:00')"
+      "INSERT INTO triage_event (event_id, rxcui, term, decision, note, user_name, decided_at) VALUES ('e-1', '6809', 'PANCREATITIS', 'dismiss', NULL, 'zb', TIMESTAMP '2026-12-07 09:00:00')"
     )
     signals("?status=dismiss").map(r => (r.signal.rxcui, r.signal.term)) shouldBe List(
       ("6809", "PANCREATITIS")
