@@ -62,3 +62,7 @@ CREATE TABLE IF NOT EXISTS pair_flag (
   PRIMARY KEY (rxcui, term));
 
 CREATE TABLE IF NOT EXISTS term_group (term VARCHAR PRIMARY KEY, members VARCHAR NOT NULL);
+
+CREATE TABLE IF NOT EXISTS signal_priority (
+  rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL, tier INT NOT NULL, queued BOOLEAN NOT NULL,
+  PRIMARY KEY (rxcui, term));

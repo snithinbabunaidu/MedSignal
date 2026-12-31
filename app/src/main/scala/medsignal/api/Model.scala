@@ -35,7 +35,8 @@ final case class Signal(
     setAsideCases: Long = 0L,
     singleSender: Option[String] = None,
     copyShare: Option[Double] = None,
-    groupedTerms: Option[String] = None
+    groupedTerms: Option[String] = None,
+    tier: Option[Int] = None
 ) derives Codec.AsObject
 
 final case class AdverseEventStat(

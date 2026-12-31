@@ -26,6 +26,7 @@ object SignalsRoutes extends RouteGroup:
   private object LabeledQ extends OptionalQueryParamDecoderMatcher[String]("labeled")
   private object CategoryQ extends OptionalQueryParamDecoderMatcher[String]("category")
   private object ClustersQ extends OptionalQueryParamDecoderMatcher[String]("clusters")
+  private object QueueQ extends OptionalQueryParamDecoderMatcher[String]("queue")
   private object LimitQ extends OptionalQueryParamDecoderMatcher[String]("limit")
 
   def query(
@@ -34,9 +35,18 @@ object SignalsRoutes extends RouteGroup:
       labeled: Option[String],
       limit: Int,
       category: Option[String] = None,
-      clusters: Option[String] = None
+      clusters: Option[String] = None,
+      queue: Option[String] = None
   ): ConnectionIO[List[SignalRow]] =
+    // the default list is the review queue; asking for terms or clusters it leaves out lists everything
+    val queued = !queue.contains("all") &&
+      category.forall(c => c.isEmpty || c == "clinical") && clusters.forall(_.isEmpty)
+    val order =
+      if queued then fr"ORDER BY p.tier NULLS LAST, s.score DESC NULLS LAST, s.rxcui, s.term"
+      else fr"ORDER BY s.score DESC NULLS LAST, s.rxcui, s.term"
     val where = Fragments.whereAndOpt(
+      // before the first ranking every signal is listed
+      Option.when(queued)(fr"(p.queued OR NOT EXISTS (SELECT 1 FROM signal_priority))"),
       drugClass.map(c => fr"d.drug_class = $c"),
       status.map(Columns.statusIs),
       labeled.map(l => fr"s.labeled_status = $l"),
@@ -45,7 +55,7 @@ object SignalsRoutes extends RouteGroup:
     )
     (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr"," ++ Columns.noteColumns ++ fr", d.name, d.drug_class" ++
       fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.notes ++ where ++
-      fr"ORDER BY s.score DESC NULLS LAST, s.rxcui, s.term LIMIT $limit")
+      order ++ fr"LIMIT $limit")
       .query[(Columns.SignalColumns, String, Option[String])]
       .map((s, name, drugClass) => SignalRow(Columns.toSignal(s), name, drugClass))
       .to[List]
@@ -74,14 +84,23 @@ object SignalsRoutes extends RouteGroup:
       Respond.published(xa, "set_aside_total")(scope.map(Respond.json(Status.Ok, _)))
     case GET -> Root / "api" / "signals" :? ClassQ(c) +& StatusQ(s) +& LabeledQ(l) +& CategoryQ(
           k
-        ) +& ClustersQ(f) +& LimitQ(
+        ) +& ClustersQ(f) +& QueueQ(u) +& LimitQ(
           n
         ) =>
       n.map(t => Try(t.toInt).toOption) match
         case Some(None) => Respond.error(Status.BadRequest, "limit must be a whole number")
         case parsed     =>
           val limit = parsed.flatten.getOrElse(DefaultLimit).min(MaxLimit).max(1)
-          Respond.published(xa, "signal", "drug", "term_category", "set_aside", "pair_flag", "term_group")(
-            query(c, s, l, limit, k, f).map(Respond.json(Status.Ok, _))
+          Respond.published(
+            xa,
+            "signal",
+            "drug",
+            "term_category",
+            "set_aside",
+            "pair_flag",
+            "term_group",
+            "signal_priority"
+          )(
+            query(c, s, l, limit, k, f, u).map(Respond.json(Status.Ok, _))
           )
   }

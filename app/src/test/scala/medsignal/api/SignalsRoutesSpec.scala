@@ -86,3 +86,13 @@ class SignalsRoutesSpec extends ApiSpecBase:
       r.signal.groupedTerms
     ) should contain only "PANCREATITIS ACUTE"
   }
+
+  it should "list the queue by tier once signals are ranked, and everything on request" in {
+    val one = signals("?category=clinical").head.signal
+    sql(s"INSERT INTO signal_priority VALUES ('${one.rxcui}', '${one.term.replace("'", "''")}', 2, TRUE)")
+    signals("").map(r => (r.signal.rxcui, r.signal.term, r.signal.tier)) shouldBe List(
+      (one.rxcui, one.term, Some(2))
+    )
+    signals("?queue=all").length should be > 1
+    sql("DELETE FROM signal_priority")
+  }
