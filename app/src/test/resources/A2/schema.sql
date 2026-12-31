@@ -60,3 +60,5 @@ CREATE TABLE IF NOT EXISTS set_aside_total (reason VARCHAR PRIMARY KEY, cases BI
 CREATE TABLE IF NOT EXISTS pair_flag (
   rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL, single_sender VARCHAR, copy_share DOUBLE PRECISION,
   PRIMARY KEY (rxcui, term));
+
+CREATE TABLE IF NOT EXISTS term_group (term VARCHAR PRIMARY KEY, members VARCHAR NOT NULL);

@@ -3,6 +3,7 @@ package medsignal.signals.flags
 import medsignal.clean.casedetail.{CaseDrug, CaseReaction, LargeJoins}
 import medsignal.clean.caseprofile.{CaseProfile, CaseProfileStage}
 import medsignal.common.{Cadence, Delta, RunContext, Settings, Stage, StageResult, Tables}
+import medsignal.signals.group.TermGroups
 import medsignal.signals.signal.{Signal, SignalStage}
 import org.apache.spark.sql.{Dataset, SparkSession}
 import org.apache.spark.sql.expressions.Window
@@ -29,7 +30,7 @@ final class PairFlagStage extends Stage {
     val flags = build(
       signals,
       Delta.read[CaseDrug](Tables.clean("case_drug")),
-      Delta.read[CaseReaction](Tables.clean("case_reaction")),
+      TermGroups.load().apply(Delta.read[CaseReaction](Tables.clean("case_reaction"))),
       Delta.readOrEmpty[CaseProfile](CaseProfileStage.Path),
       minDrugs,
       settings

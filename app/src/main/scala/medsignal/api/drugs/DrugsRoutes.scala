@@ -46,7 +46,8 @@ object DrugsRoutes extends RouteGroup:
         "labeled_reaction",
         "term_category",
         "set_aside",
-        "pair_flag"
+        "pair_flag",
+        "term_group"
       )(
         detail(rxcui).map {
           case Some(found) => Respond.json(Status.Ok, found)

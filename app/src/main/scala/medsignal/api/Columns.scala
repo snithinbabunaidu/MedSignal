@@ -29,10 +29,12 @@ object Columns:
     */
   val notes: Fragment =
     termCategory ++ fr"LEFT JOIN set_aside sa ON sa.rxcui = s.rxcui AND sa.term = s.term" ++
-      fr"LEFT JOIN pair_flag f ON f.rxcui = s.rxcui AND f.term = s.term"
+      fr"LEFT JOIN pair_flag f ON f.rxcui = s.rxcui AND f.term = s.term" ++
+      fr"LEFT JOIN term_group tg ON tg.term = s.term"
 
   /** The columns of `notes`, after the signal's columns and its current status. */
-  val noteColumns: Fragment = fr"tc.category, COALESCE(sa.cases, 0), f.single_sender, f.copy_share"
+  val noteColumns: Fragment =
+    fr"tc.category, COALESCE(sa.cases, 0), f.single_sender, f.copy_share, tg.members"
 
   /** A signal row as stored, plus the current triage status and the term's category. */
   final case class SignalColumns(
@@ -62,7 +64,8 @@ object Columns:
       category: Option[String],
       setAsideCases: Long,
       singleSender: Option[String],
-      copyShare: Option[Double]
+      copyShare: Option[Double],
+      groupedTerms: Option[String]
   ) derives Read
 
   def toSignal(r: SignalColumns): Signal =
@@ -93,7 +96,8 @@ object Columns:
       r.category,
       r.setAsideCases,
       r.singleSender,
-      r.copyShare
+      r.copyShare,
+      r.groupedTerms
     )
 
   final case class RecallColumns(

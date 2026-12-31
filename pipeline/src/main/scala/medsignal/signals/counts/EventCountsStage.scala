@@ -3,6 +3,7 @@ package medsignal.signals.counts
 import medsignal.clean.casedetail.{CaseDrug, CaseOutcome, CaseReaction, LargeJoins}
 import medsignal.clean.caseprofile.{CaseProfile, CaseProfileStage}
 import medsignal.clean.cases.Case
+import medsignal.signals.group.TermGroups
 import medsignal.common.{Cadence, Delta, RunContext, Settings, SparkSessions, Stage, StageResult, Tables}
 import medsignal.raw.reference.formulary.FormularyDrug
 import org.apache.spark.sql.SparkSession
@@ -41,7 +42,8 @@ final class EventCountsStage extends Stage {
     val allDrugs = Delta.read[CaseDrug](Tables.clean("case_drug"))
     val cases = all.join(broadcast(aside.toDF("caseid")), Seq("caseid"), "left_anti").as[Case]
     val drugs = allDrugs.join(broadcast(aside.toDF("caseid")), Seq("caseid"), "left_anti").as[CaseDrug]
-    val reactions = Delta.read[CaseReaction](Tables.clean("case_reaction"))
+    // terms that name one problem are counted as one, so a case counts once for it
+    val reactions = TermGroups.load().apply(Delta.read[CaseReaction](Tables.clean("case_reaction")))
     val outcomes = Delta.read[CaseOutcome](Tables.clean("case_outcome"))
     val formulary = Delta.read[FormularyDrug](Tables.raw("formulary"))
 

@@ -81,7 +81,7 @@ object SignalsRoutes extends RouteGroup:
         case Some(None) => Respond.error(Status.BadRequest, "limit must be a whole number")
         case parsed     =>
           val limit = parsed.flatten.getOrElse(DefaultLimit).min(MaxLimit).max(1)
-          Respond.published(xa, "signal", "drug", "term_category", "set_aside", "pair_flag")(
+          Respond.published(xa, "signal", "drug", "term_category", "set_aside", "pair_flag", "term_group")(
             query(c, s, l, limit, k, f).map(Respond.json(Status.Ok, _))
           )
   }

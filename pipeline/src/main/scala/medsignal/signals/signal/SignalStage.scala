@@ -1,6 +1,7 @@
 package medsignal.signals.signal
 
 import medsignal.clean.casedetail.{CaseIndication, LargeJoins}
+import medsignal.signals.group.TermGroups
 import medsignal.common.{Cadence, Delta, RunContext, Settings, SparkSessions, Stage, StageResult, Tables}
 import medsignal.raw.reference.formulary.FormularyDrug
 import medsignal.signals.counts.{
@@ -82,7 +83,7 @@ object SignalStage {
       Delta.read[DrugQuarterTotal](EventCountsStage.DrugTotalsPath),
       Delta.read[ReactionQuarterTotal](EventCountsStage.ReactionTotalsPath),
       Delta.read[QuarterTotal](EventCountsStage.QuarterTotalsPath),
-      Delta.read[CaseIndication](Tables.clean("case_indication")),
+      TermGroups.load().apply(Delta.read[CaseIndication](Tables.clean("case_indication"))),
       settings,
       firstQuarter
     )

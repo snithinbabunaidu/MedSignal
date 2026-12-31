@@ -79,3 +79,10 @@ class SignalsRoutesSpec extends ApiSpecBase:
     signals("?category=all&clusters=flagged").map(_.signal.singleSender) shouldBe List(Some("TEVA"))
     signals("?category=all&clusters=all") should have length 5
   }
+
+  it should "list the terms counted in a grouped signal" in {
+    sql("INSERT INTO term_group VALUES ('PANCREATITIS', 'PANCREATITIS ACUTE')")
+    signals("?category=all&clusters=all").flatMap(r =>
+      r.signal.groupedTerms
+    ) should contain only "PANCREATITIS ACUTE"
+  }

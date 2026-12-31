@@ -28,6 +28,7 @@
   function flags(s) {
     return [s.indicationFlag ? el("span", { class: "flag", title: "The reaction may be the condition treated", text: "indication" }) : null,
       s.spikeFlag ? el("span", { class: "flag", title: "Reports rose sharply in one quarter", text: "spike" }) : null,
+      s.groupedTerms ? el("div", { class: "small muted", text: `also ${s.groupedTerms.toLowerCase()}` }) : null,
       s.singleSender ? el("span", { class: "flag", title: `Nearly every case was sent by ${s.singleSender}`, text: "one sender" }) : null,
       s.copyShare ? el("span", { class: "flag", title: `${M.percent(s.copyShare)} of the cases carry nearly the same list of reactions`, text: "copied reports" }) : null];
   }
