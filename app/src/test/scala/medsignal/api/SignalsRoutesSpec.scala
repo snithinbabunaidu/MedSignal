@@ -57,3 +57,16 @@ class SignalsRoutesSpec extends ApiSpecBase:
     signals("?category=all") should have length 5
     signals("?category=device") shouldBe empty
   }
+
+  it should "give the cases set aside beside each signal and in all" in {
+    sql("INSERT INTO set_aside VALUES ('6809', 'PANCREATITIS', 7)")
+    sql("INSERT INTO set_aside_total VALUES ('many_drugs', 49191)")
+    val rows = signals("?category=all")
+    rows.filter(_.signal.setAsideCases == 7L).map(r => (r.signal.rxcui, r.signal.term)) shouldBe List(
+      ("6809", "PANCREATITIS")
+    )
+    rows.count(_.signal.setAsideCases == 0L) shouldBe 4
+    val (status, json) = get("/api/signals/scope")
+    status shouldBe Status.Ok
+    as[CountScope](json) shouldBe CountScope(49191L)
+  }

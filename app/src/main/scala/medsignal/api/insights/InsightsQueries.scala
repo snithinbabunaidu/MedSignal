@@ -134,8 +134,8 @@ object InsightsQueries:
 
   /** The signals that grew most over the last four quarters, among those with at least `minCases` cases. */
   def growing(minCases: Long, limit: Int): ConnectionIO[List[SignalRow]] =
-    (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr", tc.category, d.name, d.drug_class" ++
-      fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.termCategory ++
+    (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr"," ++ Columns.noteColumns ++ fr", d.name, d.drug_class" ++
+      fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.notes ++
       fr"WHERE s.a >= $minCases AND s.growth4q IS NOT NULL AND tc.category IS NULL" ++
       fr"ORDER BY s.growth4q DESC, s.score DESC NULLS LAST, s.rxcui, s.term LIMIT $limit")
       .query[(Columns.SignalColumns, String, Option[String])]

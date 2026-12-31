@@ -19,8 +19,8 @@ object DrugsRoutes extends RouteGroup:
       case None    => Option.empty[DrugDetail].pure[ConnectionIO]
       case Some(d) =>
         val signals =
-          (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr", tc.category FROM signal s" ++
-            Columns.latestTriage ++ Columns.termCategory ++ fr"WHERE s.rxcui = $rxcui ORDER BY s.score DESC NULLS LAST, s.term")
+          (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr"," ++ Columns.noteColumns ++ fr"FROM signal s" ++
+            Columns.latestTriage ++ Columns.notes ++ fr"WHERE s.rxcui = $rxcui ORDER BY s.score DESC NULLS LAST, s.term")
             .query[Columns.SignalColumns]
             .map(Columns.toSignal)
             .to[List]
@@ -38,7 +38,15 @@ object DrugsRoutes extends RouteGroup:
 
   def routes(xa: Transactor[IO]): HttpRoutes[IO] = HttpRoutes.of[IO] {
     case GET -> Root / "api" / "drugs" / rxcui =>
-      Respond.published(xa, "drug", "signal", "adverse_event_stat", "labeled_reaction", "term_category")(
+      Respond.published(
+        xa,
+        "drug",
+        "signal",
+        "adverse_event_stat",
+        "labeled_reaction",
+        "term_category",
+        "set_aside"
+      )(
         detail(rxcui).map {
           case Some(found) => Respond.json(Status.Ok, found)
           case None        => Respond.error(Status.NotFound, s"unknown drug $rxcui")

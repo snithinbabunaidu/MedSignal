@@ -31,7 +31,8 @@ final case class Signal(
     passage: Option[String],
     sectionsSearched: List[String],
     triageStatus: String,
-    category: Option[String] = None
+    category: Option[String] = None,
+    setAsideCases: Long = 0L
 ) derives Codec.AsObject
 
 final case class AdverseEventStat(
@@ -91,6 +92,9 @@ final case class TriageDecision(
     user: String,
     decidedAt: String
 ) derives Codec.AsObject
+
+/** What the counts leave out. */
+final case class CountScope(setAsideManyDrugs: Long) derives Codec.AsObject
 
 final case class SignalRow(signal: Signal, drugName: String, drugClass: Option[String]) derives Codec.AsObject
 

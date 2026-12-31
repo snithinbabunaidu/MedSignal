@@ -1,6 +1,7 @@
 package medsignal.signals.counts
 
 import medsignal.clean.casedetail.{CaseDrug, CaseOutcome, CaseReaction, LargeJoins}
+import medsignal.clean.caseprofile.{CaseProfile, CaseProfileStage}
 import medsignal.clean.cases.Case
 import medsignal.common.{Cadence, Delta, RunContext, Settings, SparkSessions, Stage, StageResult, Tables}
 import medsignal.raw.reference.formulary.FormularyDrug
@@ -9,6 +10,9 @@ import org.apache.spark.sql.functions.{broadcast, col}
 import org.slf4j.LoggerFactory
 
 /** Builds results `AdverseEventStat` and the three background totals, in full, from the clean case tables.
+  *
+  * A case whose report lists `medsignal.signals.setAside.minDrugs` drugs or more is left out of all four, and
+  * counted in `SetAside` and `SetAsideTotal` instead. Without `clean.case_profile` no case is left out.
   *
   * After writing, the totals are checked against the clean tables; the stage fails when they do not agree.
   * The joins move tens of millions of rows, so the stage runs with the shuffle settings of `LargeJoins`.
@@ -26,8 +30,17 @@ final class EventCountsStage extends Stage {
   private def build(implicit spark: SparkSession): StageResult = {
     import spark.implicits._
 
-    val cases = Delta.read[Case](Tables.clean("case"))
-    val drugs = Delta.read[CaseDrug](Tables.clean("case_drug"))
+    val minDrugs = Settings.config.getLong("medsignal.signals.setAside.minDrugs")
+    val aside = Delta
+      .readOrEmpty[CaseProfile](CaseProfileStage.Path)
+      .filter(col("drugs") >= minDrugs)
+      .select(col("caseid"))
+      .as[Long]
+      .localCheckpoint()
+    val all = Delta.read[Case](Tables.clean("case"))
+    val allDrugs = Delta.read[CaseDrug](Tables.clean("case_drug"))
+    val cases = all.join(broadcast(aside.toDF("caseid")), Seq("caseid"), "left_anti").as[Case]
+    val drugs = allDrugs.join(broadcast(aside.toDF("caseid")), Seq("caseid"), "left_anti").as[CaseDrug]
     val reactions = Delta.read[CaseReaction](Tables.clean("case_reaction"))
     val outcomes = Delta.read[CaseOutcome](Tables.clean("case_outcome"))
     val formulary = Delta.read[FormularyDrug](Tables.raw("formulary"))
@@ -37,6 +50,10 @@ final class EventCountsStage extends Stage {
     Delta.overwrite(EventCounts.drugTotals(cases, drugs).coalesce(1), DrugTotalsPath)
     Delta.overwrite(EventCounts.reactionTotals(cases, reactions).coalesce(4), ReactionTotalsPath)
     Delta.overwrite(EventCounts.quarterTotals(cases).coalesce(1), QuarterTotalsPath)
+
+    Delta.overwrite(SetAside.pairs(aside, allDrugs, reactions, formulary).coalesce(1), SetAsidePath)
+    val total = SetAsideTotal(SetAside.ManyDrugs, all.count() - cases.count())
+    Delta.overwrite(Seq(total).toDS().coalesce(1), SetAsideTotalPath)
 
     val stats = Delta.read[AdverseEventStat](StatsPath)
     val check = EventCounts.reconcile(
@@ -52,6 +69,7 @@ final class EventCountsStage extends Stage {
       throw new IllegalStateException(s"$Name: the counts do not reconcile: ${check.problems.mkString("; ")}")
 
     val rowsOut = stats.count()
+    log.info(s"$Name: ${total.cases} cases set aside for listing $minDrugs drugs or more")
     log.info(s"$Name: ${check.casesInClean} cases, $rowsOut AdverseEventStat rows; totals reconcile: $check")
     StageResult(check.casesInClean, rowsOut, 0L)
   }
@@ -65,6 +83,8 @@ object EventCountsStage {
   def DrugTotalsPath: String = Tables.results("DrugQuarterTotal")
   def ReactionTotalsPath: String = Tables.results("ReactionQuarterTotal")
   def QuarterTotalsPath: String = Tables.results("QuarterTotal")
+  def SetAsidePath: String = Tables.results("SetAside")
+  def SetAsideTotalPath: String = Tables.results("SetAsideTotal")
 
   private val log = LoggerFactory.getLogger(classOf[EventCountsStage])
 

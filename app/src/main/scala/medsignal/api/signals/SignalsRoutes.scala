@@ -5,7 +5,7 @@ import scala.util.Try
 import cats.effect.IO
 import doobie.*
 import doobie.implicits.*
-import medsignal.api.{Columns, Respond, RouteGroup, SignalRow}
+import medsignal.api.{Columns, CountScope, Respond, RouteGroup, SignalRow}
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.dsl.io.*
 
@@ -39,8 +39,8 @@ object SignalsRoutes extends RouteGroup:
       labeled.map(l => fr"s.labeled_status = $l"),
       categoryFilter(category)
     )
-    (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr", tc.category, d.name, d.drug_class" ++
-      fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.termCategory ++ where ++
+    (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr"," ++ Columns.noteColumns ++ fr", d.name, d.drug_class" ++
+      fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.notes ++ where ++
       fr"ORDER BY s.score DESC NULLS LAST, s.rxcui, s.term LIMIT $limit")
       .query[(Columns.SignalColumns, String, Option[String])]
       .map((s, name, drugClass) => SignalRow(Columns.toSignal(s), name, drugClass))
@@ -53,7 +53,15 @@ object SignalsRoutes extends RouteGroup:
       case "all"         => None
       case one           => Some(fr"tc.category = $one")
 
+  val scope: ConnectionIO[CountScope] =
+    sql"SELECT COALESCE(SUM(cases), 0) FROM set_aside_total WHERE reason = 'many_drugs'"
+      .query[Long]
+      .unique
+      .map(CountScope(_))
+
   def routes(xa: Transactor[IO]): HttpRoutes[IO] = HttpRoutes.of[IO] {
+    case GET -> Root / "api" / "signals" / "scope" =>
+      Respond.published(xa, "set_aside_total")(scope.map(Respond.json(Status.Ok, _)))
     case GET -> Root / "api" / "signals" :? ClassQ(c) +& StatusQ(s) +& LabeledQ(l) +& CategoryQ(k) +& LimitQ(
           n
         ) =>
@@ -61,7 +69,7 @@ object SignalsRoutes extends RouteGroup:
         case Some(None) => Respond.error(Status.BadRequest, "limit must be a whole number")
         case parsed     =>
           val limit = parsed.flatten.getOrElse(DefaultLimit).min(MaxLimit).max(1)
-          Respond.published(xa, "signal", "drug", "term_category")(
+          Respond.published(xa, "signal", "drug", "term_category", "set_aside")(
             query(c, s, l, limit, k).map(Respond.json(Status.Ok, _))
           )
   }

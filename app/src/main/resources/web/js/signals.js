@@ -52,7 +52,8 @@
       el("td", { text: r.drugClass ?? "–" }),
       el("td", { class: "term" }, [M.drugLink(s.rxcui, s.term, s.term),
         s.category ? el("span", { class: "flag", title: "Not a clinical reaction", text: s.category.replace("_", " ") }) : null]),
-      el("td", { class: "num", text: M.int(s.a) }),
+      el("td", { class: "num" }, [M.int(s.a),
+        s.setAsideCases > 0 ? el("div", { class: "small muted", title: "Cases with them, in reports listing 30 or more drugs", text: `${M.int(s.a + s.setAsideCases)} with` }) : null]),
       el("td", { class: "num", text: M.fmt(s.prr, 1) }),
       el("td", { class: "num", text: M.fmt(s.rorLower, 1) }),
       el("td", { class: "num", text: M.percent(s.seriousShare) }),
@@ -158,6 +159,13 @@
     }
     if (items.length > 0) await loadRates(query, current);
   }
+
+  M.getJson("/api/signals/scope").then(scope => {
+    if (!scope.setAsideManyDrugs) return;
+    const note = document.getElementById("scope-note");
+    note.textContent = `${M.int(scope.setAsideManyDrugs)} reports listing 30 or more drugs are set aside from every count. Where one mentions a row's drug and reaction, the count with them is shown under Cases.`;
+    note.hidden = false;
+  }).catch(() => {});
 
   rateSort.addEventListener("click", () => {
     rateOrder = rateOrder === null ? "descending" : rateOrder === "descending" ? "ascending" : null;
