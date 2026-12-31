@@ -13,7 +13,9 @@ final case class RecallRaw(
     recall_initiation_date: String,
     report_date: String,
     termination_date: Option[String],
-    openfda_rxcui: Seq[String]
+    openfda_rxcui: Seq[String],
+    code_info: Option[String],
+    more_code_info: Option[String]
 )
 
 object RecallRaw {
@@ -30,8 +32,11 @@ object RecallRaw {
     "report_date"
   )
 
+  /** Text a record may lack. `code_info` names the lots, and often the NDCs, that were recalled. */
+  val codeText: Seq[String] = Seq("code_info", "more_code_info")
+
   private val record = StructType(
-    (required :+ "termination_date").map(StructField(_, StringType)) :+
+    ((required :+ "termination_date") ++ codeText).map(StructField(_, StringType)) :+
       StructField("openfda", StructType(Seq(StructField("rxcui", ArrayType(StringType)))))
   )
 

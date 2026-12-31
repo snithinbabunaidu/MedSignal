@@ -94,7 +94,7 @@ A stage registers by adding one file `pipeline/src/main/resources/stages/<name>.
 | `rxnorm_ingredient_map` | `RxNormIngredientMap` | rxcui: String, ingredientRxcui: String, tty: String (maps brand, salt and product concepts to their ingredient; written by I3) |
 | `rxclass` | `RxClassMember` | rxcui: String, classId: String, className: String |
 | `label_section` | `LabelSection` | setId: String, version: Int, effectiveDate: String, title: String, activeIngredients: Seq[String], isBrand: Boolean, loinc: String, sectionTitle: Option[String], text: String |
-| `recall_raw` | `RecallRaw` | recall_number: String, classification: String, status: String, reason_for_recall: String, product_description: String, recalling_firm: String, recall_initiation_date: String, report_date: String, termination_date: Option[String], openfda_rxcui: Seq[String] |
+| `recall_raw` | `RecallRaw` | recall_number: String, classification: String, status: String, reason_for_recall: String, product_description: String, recalling_firm: String, recall_initiation_date: String, report_date: String, termination_date: Option[String], openfda_rxcui: Seq[String], code_info: Option[String], more_code_info: Option[String] |
 | `fda_warning` | `FdaWarning` | warningId: String, scope: String (drug or class), target: String, terms: Seq[String], warningDate: Date, sourceUrl: String |
 | `formulary` | `FormularyDrug` | rxcui: String, ingredient: String, drugClass: String, reason: String |
 | `trial_adverse_event` | `TrialAdverseEvent` | nctId: String, intervention: String, rxcui: Option[String], term: String, serious: Boolean, affected: Long, atRisk: Long |

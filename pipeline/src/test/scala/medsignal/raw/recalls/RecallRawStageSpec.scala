@@ -107,9 +107,27 @@ class RecallRawStageSpec extends AnyFlatSpec with Matchers with SparkTestSession
       shape(Encoders.product[RecallRaw].schema)
   }
 
+  it should "add the code text columns to an older table and fill them from the bulk file" in {
+    val path = Tables.raw("recall_raw")
+    val filled = table.values.count(_.code_info.isDefined)
+    filled should be > 0
+    spark.read
+      .format("delta")
+      .load(path)
+      .drop(RecallRaw.codeText: _*)
+      .write
+      .format("delta")
+      .mode("overwrite")
+      .option("overwriteSchema", "true")
+      .save(path)
+    stage(update.orElse(bulkOnly)).run(testContext(Cadence.Weekly))
+    table.values.count(_.code_info.isDefined) shouldBe filled
+    rowCount shouldBe 8L
+  }
+
   it should "compare the table with the total at the source" in {
     val client = OpenFdaClient.fromSettings(http(update), "count")
-    RecallCountCheck.run(client) shouldBe Right(RecallCount("20240103", "20261125", 8L, 4L))
+    RecallCountCheck.run(client) shouldBe Right(RecallCount("20240103", "20261125", 8L, 4L, 2L))
   }
 
   it should "be registered under its name" in {
