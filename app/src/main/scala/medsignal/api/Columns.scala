@@ -24,11 +24,15 @@ object Columns:
   /** The category of a term that is not a clinical reaction; no row for a clinical one. */
   val termCategory: Fragment = fr"LEFT JOIN term_category tc ON tc.term = s.term"
 
-  /** Everything said about a signal outside its own table: the term's category and the cases set aside. */
-  val notes: Fragment = termCategory ++ fr"LEFT JOIN set_aside sa ON sa.rxcui = s.rxcui AND sa.term = s.term"
+  /** Everything said about a signal outside its own table: the term's category, the cases set aside and
+    * whether the cases look like one source.
+    */
+  val notes: Fragment =
+    termCategory ++ fr"LEFT JOIN set_aside sa ON sa.rxcui = s.rxcui AND sa.term = s.term" ++
+      fr"LEFT JOIN pair_flag f ON f.rxcui = s.rxcui AND f.term = s.term"
 
   /** The columns of `notes`, after the signal's columns and its current status. */
-  val noteColumns: Fragment = fr"tc.category, COALESCE(sa.cases, 0)"
+  val noteColumns: Fragment = fr"tc.category, COALESCE(sa.cases, 0), f.single_sender, f.copy_share"
 
   /** A signal row as stored, plus the current triage status and the term's category. */
   final case class SignalColumns(
@@ -56,7 +60,9 @@ object Columns:
       sectionsSearched: String,
       currentStatus: String,
       category: Option[String],
-      setAsideCases: Long
+      setAsideCases: Long,
+      singleSender: Option[String],
+      copyShare: Option[Double]
   ) derives Read
 
   def toSignal(r: SignalColumns): Signal =
@@ -85,7 +91,9 @@ object Columns:
       Signal.splitSections(r.sectionsSearched),
       r.currentStatus,
       r.category,
-      r.setAsideCases
+      r.setAsideCases,
+      r.singleSender,
+      r.copyShare
     )
 
   final case class RecallColumns(

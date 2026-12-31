@@ -56,3 +56,7 @@ CREATE TABLE IF NOT EXISTS set_aside (
   rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL, cases BIGINT NOT NULL, PRIMARY KEY (rxcui, term));
 
 CREATE TABLE IF NOT EXISTS set_aside_total (reason VARCHAR PRIMARY KEY, cases BIGINT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS pair_flag (
+  rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL, single_sender VARCHAR, copy_share DOUBLE PRECISION,
+  PRIMARY KEY (rxcui, term));

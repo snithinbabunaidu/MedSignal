@@ -32,7 +32,9 @@ final case class Signal(
     sectionsSearched: List[String],
     triageStatus: String,
     category: Option[String] = None,
-    setAsideCases: Long = 0L
+    setAsideCases: Long = 0L,
+    singleSender: Option[String] = None,
+    copyShare: Option[Double] = None
 ) derives Codec.AsObject
 
 final case class AdverseEventStat(

@@ -26,6 +26,7 @@ import medsignal.raw.faers.{
   FaersSenderStage
 }
 import medsignal.signals.counts.EventCountsStage
+import medsignal.signals.flags.PairFlagStage
 import medsignal.signals.signal.SignalStage
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions.col
@@ -139,6 +140,7 @@ object FaersIncrementalStage {
       new CaseProfileStage().run(ctx)
       new EventCountsStage().run(ctx)
       new SignalStage().run(ctx)
+      new PairFlagStage().run(ctx)
       StageResult(
         outcomes.map(_.demoRows).sum,
         outcomes.map(_.merged).sum,

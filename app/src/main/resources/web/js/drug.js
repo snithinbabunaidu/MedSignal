@@ -124,12 +124,13 @@
     el("span", { text: s.term }),
     el("span", {}, [M.badge(s.labeledStatus), " ", el("span", { class: "small muted", text: M.fmt(s.score, 2) })]),
   ]);
-  // terms such as "off label use" or "drug ineffective" are not reactions; they are listed only on request
-  const clinical = detail.signals.filter(s => !s.category);
-  const other = detail.signals.filter(s => s.category);
+  // terms that are not reactions, and signals that look like one source, are listed only on request
+  const unranked = s => Boolean(s.category || s.singleSender || s.copyShare);
+  const clinical = detail.signals.filter(s => !unranked(s));
+  const other = detail.signals.filter(unranked);
   list.append(...clinical.map(item));
   if (other.length > 0) {
-    const show = el("button", { type: "button", class: "item", text: `Show ${M.int(other.length)} non-clinical term${other.length === 1 ? "" : "s"}`,
+    const show = el("button", { type: "button", class: "item", text: `Show ${M.int(other.length)} unranked signal${other.length === 1 ? "" : "s"}`,
       onclick: () => show.replaceWith(...other.map(item)) });
     list.append(show);
     if (other.some(s => s.term === wantedTerm)) show.click();

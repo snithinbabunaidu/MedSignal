@@ -8,6 +8,7 @@
   const labeledSelect = document.getElementById("f-labeled");
   const statusSelect = document.getElementById("f-status");
   const categorySelect = document.getElementById("f-category");
+  const clusterSelect = document.getElementById("f-clusters");
   const count = document.getElementById("count");
   const knownClasses = new Set();
   const rateHead = document.getElementById("rate-head");
@@ -26,7 +27,9 @@
 
   function flags(s) {
     return [s.indicationFlag ? el("span", { class: "flag", title: "The reaction may be the condition treated", text: "indication" }) : null,
-      s.spikeFlag ? el("span", { class: "flag", title: "Reports rose sharply in one quarter", text: "spike" }) : null];
+      s.spikeFlag ? el("span", { class: "flag", title: "Reports rose sharply in one quarter", text: "spike" }) : null,
+      s.singleSender ? el("span", { class: "flag", title: `Nearly every case was sent by ${s.singleSender}`, text: "one sender" }) : null,
+      s.copyShare ? el("span", { class: "flag", title: `${M.percent(s.copyShare)} of the cases carry nearly the same list of reactions`, text: "copied reports" }) : null];
   }
 
   function row(r) {
@@ -133,6 +136,7 @@
     if (labeledSelect.value) query.set("labeled", labeledSelect.value);
     if (statusSelect.value) query.set("status", statusSelect.value);
     query.set("category", categorySelect.value);
+    if (clusterSelect.value) query.set("clusters", clusterSelect.value);
     M.clear(body).append(el("tr", {}, el("td", { colspan: columns(), class: "muted", text: "Loading…" })));
     items = [];
     try {
@@ -184,5 +188,5 @@
       .then(rows => rows.forEach(r => r.drugClass && knownClasses.add(r.drugClass)))
       .catch(() => {}))
     .finally(load_);
-  [classSelect, labeledSelect, statusSelect, categorySelect].forEach(s => s.addEventListener("change", load_));
+  [classSelect, labeledSelect, statusSelect, categorySelect, clusterSelect].forEach(s => s.addEventListener("change", load_));
 })();

@@ -70,3 +70,12 @@ class SignalsRoutesSpec extends ApiSpecBase:
     status shouldBe Status.Ok
     as[CountScope](json) shouldBe CountScope(49191L)
   }
+
+  it should "show a signal that looks like one source without ranking it" in {
+    sql("INSERT INTO pair_flag VALUES ('6809', 'PANCREATITIS', 'TEVA', NULL)")
+    signals("?category=all").map(r => (r.signal.rxcui, r.signal.term)) should not contain (
+      ("6809", "PANCREATITIS")
+    )
+    signals("?category=all&clusters=flagged").map(_.signal.singleSender) shouldBe List(Some("TEVA"))
+    signals("?category=all&clusters=all") should have length 5
+  }
