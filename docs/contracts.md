@@ -125,6 +125,8 @@ FAERS raw tables are partitioned by `quarter`. `recall_raw` is upserted by `reca
 | `AdverseEventStat` | `AdverseEventStat` | rxcui, term, quarter | plus cases: Long, seriousCases: Long, deathCases: Long, cumulativeCases: Long |
 | `Signal` | `Signal` | rxcui, term | a, b, c, d: Long; prr, chiSquare, ror, rorLower, rorUpper: Double; seriousShare, growth4q, score: Double; firstFlaggedQuarter: Option[String]; indicationFlag, spikeFlag: Boolean; labeledStatus: String (labeled, unlabeled, negated_only, no_label); decidingSetId: Option[String]; decidingVersion: Option[Int]; passage: Option[String]; sectionsSearched: Seq[String]; triageStatus: String (open, review, escalate, dismiss) |
 | `Recall` | `Recall` | recallNumber | same columns as clean `recall`, plus onFormulary: Boolean |
+| `RecallCode` | `RecallCode` | recallNumber, kind, value | recallNumber: String, kind: String (ndc11, ndc9, ndc10 or lot), value: String, field: String, found: String, start: Int |
+| `RecallReading` | `RecallReading` | recallNumber | recallNumber: String, status: String, ndcs: Int, lots: Int, allLots: Boolean, lotRange: Boolean, noNdcReason: Option[String] |
 | `ChangeEvent` | `ChangeEvent` | runDate, kind, objectKey | runDate: Date, kind: String (new_signal, signal_labeled, label_updated, recall_opened, recall_closed), objectKey: String, rxcui: Option[String], before: Option[String], after: Option[String] |
 | `TriageDecision` | `TriageDecision` | eventId | eventId: String, rxcui, term, decision: String, note: Option[String], user: String, decidedAt: Timestamp |
 
