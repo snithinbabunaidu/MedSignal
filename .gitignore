@@ -23,3 +23,6 @@ data/*
 .env
 .DS_Store
 __pycache__/
+
+# supplied by the pharmacy: written in MedDRA terms, so not redistributed here
+data/reference/important_medical_events.csv

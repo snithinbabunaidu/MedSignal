@@ -12,16 +12,42 @@ object Columns:
     s.ror_upper, s.serious_share, s.growth4q, s.score, s.first_flagged_quarter, s.indication_flag,
     s.spike_flag, s.labeled_status, s.deciding_set_id, s.deciding_version, s.passage, s.sections_searched"""
 
-  /** The triage status a decision made since the last publish shows: the newest event, else the column. */
-  val currentStatus: Fragment = fr"COALESCE(t.decision, s.triage_status)"
+  /** The triage status a decision made since the last publish shows: the newest event, else the column. A
+    * dismissed signal is `reopened` once its cases reach one and a half times what they were when it was
+    * dismissed, and at least five more. The numbers are written into the text, because the expression is also
+    * grouped by.
+    */
+  val currentStatus: Fragment = fr"""CASE WHEN t.decision = 'dismiss' AND t.cases IS NOT NULL
+      AND s.a >= t.cases + 5 AND s.a * 2 >= t.cases * 3 THEN 'reopened'
+    ELSE COALESCE(t.decision, s.triage_status) END"""
+
+  /** A filter on the current status. A reopened signal is open work, so `open` includes it. */
+  def statusIs(status: String): Fragment =
+    if status == "open" then currentStatus ++ fr"IN ('open', 'reopened')" else currentStatus ++ fr"= $status"
 
   val latestTriage: Fragment = fr"""LEFT JOIN (
-      SELECT e.rxcui, e.term, e.decision FROM triage_event e
+      SELECT e.rxcui, e.term, e.decision, e.cases FROM triage_event e
       JOIN (SELECT rxcui, term, MAX(decided_at) AS m FROM triage_event GROUP BY rxcui, term) x
         ON x.rxcui = e.rxcui AND x.term = e.term AND x.m = e.decided_at
     ) t ON t.rxcui = s.rxcui AND t.term = s.term"""
 
-  /** A signal row as stored, plus the current triage status. */
+  /** The category of a term that is not a clinical reaction; no row for a clinical one. */
+  val termCategory: Fragment = fr"LEFT JOIN term_category tc ON tc.term = s.term"
+
+  /** Everything said about a signal outside its own table: the term's category, the cases set aside and
+    * whether the cases look like one source.
+    */
+  val notes: Fragment =
+    termCategory ++ fr"LEFT JOIN set_aside sa ON sa.rxcui = s.rxcui AND sa.term = s.term" ++
+      fr"LEFT JOIN pair_flag f ON f.rxcui = s.rxcui AND f.term = s.term" ++
+      fr"LEFT JOIN term_group tg ON tg.term = s.term" ++
+      fr"LEFT JOIN signal_priority p ON p.rxcui = s.rxcui AND p.term = s.term"
+
+  /** The columns of `notes`, after the signal's columns and its current status. */
+  val noteColumns: Fragment =
+    fr"tc.category, COALESCE(sa.cases, 0), f.single_sender, f.copy_share, tg.members, p.tier"
+
+  /** A signal row as stored, plus the current triage status and the term's category. */
   final case class SignalColumns(
       rxcui: String,
       term: String,
@@ -45,7 +71,13 @@ object Columns:
       decidingVersion: Option[Int],
       passage: Option[String],
       sectionsSearched: String,
-      currentStatus: String
+      currentStatus: String,
+      category: Option[String],
+      setAsideCases: Long,
+      singleSender: Option[String],
+      copyShare: Option[Double],
+      groupedTerms: Option[String],
+      tier: Option[Int]
   ) derives Read
 
   def toSignal(r: SignalColumns): Signal =
@@ -72,7 +104,13 @@ object Columns:
       r.decidingVersion,
       r.passage,
       Signal.splitSections(r.sectionsSearched),
-      r.currentStatus
+      r.currentStatus,
+      r.category,
+      r.setAsideCases,
+      r.singleSender,
+      r.copyShare,
+      r.groupedTerms,
+      r.tier
     )
 
   final case class RecallColumns(

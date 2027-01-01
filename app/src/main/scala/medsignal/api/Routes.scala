@@ -23,7 +23,11 @@ object Routes:
     exposure.ExposureRoutes,
     trials.TrialsRoutes,
     insights.InsightsRoutes,
-    TriageRoutes
+    TriageRoutes,
+    site.SiteRoutes,
+    site.WatchRoutes,
+    recall.RecallExportRoutes,
+    recall.CaseRoutes
     // later tasks add one line each here
   )
 

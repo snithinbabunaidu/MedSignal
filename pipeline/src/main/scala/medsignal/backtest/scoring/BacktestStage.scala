@@ -1,6 +1,7 @@
 package medsignal.backtest.scoring
 
 import medsignal.backtest.asof.{AsOfStage, SignalHistory}
+import medsignal.signals.group.TermGroups
 import medsignal.common.{Cadence, Delta, RunContext, SparkSessions, Stage, StageResult, Tables}
 import medsignal.raw.reference.formulary.FormularyDrug
 import medsignal.raw.reference.warnings.FdaWarning
@@ -28,7 +29,9 @@ final class BacktestStage extends Stage {
       implicit val spark: SparkSession = ctx.spark
       import spark.implicits._
       val warnings = Delta.read[FdaWarning](Tables.raw("fda_warning"))
-      val pairs = WarningMatcher.pairs(warnings, Delta.read[FormularyDrug](Tables.raw("formulary")))
+      val pairs = TermGroups
+        .load()
+        .apply(WarningMatcher.pairs(warnings, Delta.read[FormularyDrug](Tables.raw("formulary"))))
       val results = BacktestScoring.score(Delta.read[SignalHistory](AsOfStage.Path), pairs, warnings)
       Delta.overwrite(results.coalesce(1), Path)
       val rows = Delta.read[BacktestResult](Path).collect().toSeq
@@ -70,7 +73,8 @@ object BacktestStage {
       val formulary = Delta.read[FormularyDrug](Tables.raw("formulary"))
       val names = formulary.collect().map(f => f.rxcui -> f.ingredient).toMap
       val warnings = Delta.read[FdaWarning](Tables.raw("fda_warning"))
-      val pairs = WarningMatcher.pairs(warnings, formulary)
+      val groups = TermGroups.load()
+      val pairs = groups.apply(WarningMatcher.pairs(warnings, formulary))
       // pairs with any report at all, whether or not they ever passed the screen
       val reported = Delta
         .read[AdverseEventStat](EventCountsStage.StatsPath)
@@ -121,7 +125,11 @@ object BacktestStage {
       } ++ Seq("", "terms of the answer key with no report for any target drug:") ++
         rows.flatMap { r =>
           val seen = reported.filter(_._1 == r.warningId).map(_._2).toSet
-          r.terms.map(WarningMatcher.normal).filterNot(seen).map(t => s"  ${r.warningId}: $t")
+          r.terms
+            .map(t => groups.of(WarningMatcher.normal(t)))
+            .distinct
+            .filterNot(seen)
+            .map(t => s"  ${r.warningId}: $t")
         }
       println(lines.mkString("\n"))
     } finally spark.stop()

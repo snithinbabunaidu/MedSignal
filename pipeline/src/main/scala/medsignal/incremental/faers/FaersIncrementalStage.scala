@@ -3,6 +3,7 @@ package medsignal.incremental.faers
 import java.nio.file.Paths
 
 import medsignal.clean.casedetail.LargeJoins
+import medsignal.clean.caseprofile.CaseProfileStage
 import medsignal.clean.cases.{Case, CaseStage}
 import medsignal.common.{
   Cadence,
@@ -16,8 +17,16 @@ import medsignal.common.{
   Tables
 }
 import medsignal.identity.{DrugIdentity, DrugXrefStage}
-import medsignal.raw.faers.{FaersDeleted, FaersDemo, FaersDrug, FaersFileLoader, FaersRawStage}
+import medsignal.raw.faers.{
+  FaersDeleted,
+  FaersDemo,
+  FaersDrug,
+  FaersFileLoader,
+  FaersRawStage,
+  FaersSenderStage
+}
 import medsignal.signals.counts.EventCountsStage
+import medsignal.signals.flags.PairFlagStage
 import medsignal.signals.signal.SignalStage
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions.col
@@ -127,8 +136,11 @@ object FaersIncrementalStage {
       StageResult(0L, 0L, 0L)
     case outcomes =>
       // the result aggregates are rebuilt in full from clean: cheap, and always right
+      new FaersSenderStage().run(ctx)
+      new CaseProfileStage().run(ctx)
       new EventCountsStage().run(ctx)
       new SignalStage().run(ctx)
+      new PairFlagStage().run(ctx)
       StageResult(
         outcomes.map(_.demoRows).sum,
         outcomes.map(_.merged).sum,

@@ -30,6 +30,10 @@ object InsightsRoutes extends RouteGroup:
   val MaxLimit: Int = 100
   val DefaultMinCases: Long = 50L
 
+  /** The tables `Columns.notes` joins. */
+  private val noteTables: Seq[String] =
+    Seq("term_category", "set_aside", "pair_flag", "term_group", "signal_priority")
+
   private object LimitQ extends OptionalQueryParamDecoderMatcher[String]("limit")
   private object MinCasesQ extends OptionalQueryParamDecoderMatcher[String]("minCases")
 
@@ -57,7 +61,7 @@ object InsightsRoutes extends RouteGroup:
     case GET -> Root / "api" / "insights" / "drugs" :? LimitQ(n) =>
       limited(n)(limit => answer(xa, "drug", "signal")(InsightsQueries.drugs(limit)))
     case GET -> Root / "api" / "insights" / "reactions" :? LimitQ(n) =>
-      limited(n)(limit => answer(xa, "signal")(InsightsQueries.reactions(limit)))
+      limited(n)(limit => answer(xa, "signal" +: noteTables*)(InsightsQueries.reactions(limit)))
     case GET -> Root / "api" / "insights" / "first-flagged" =>
       answer(xa, "signal")(InsightsQueries.firstFlagged)
     case GET -> Root / "api" / "insights" / "quarters" =>
@@ -67,7 +71,9 @@ object InsightsRoutes extends RouteGroup:
         case None => Respond.error(Status.BadRequest, "minCases must be a whole number of at least 1")
         case Some(minCases) =>
           limited(n)(limit =>
-            answer(xa, "drug", "signal", "triage_event")(InsightsQueries.growing(minCases, limit))
+            answer(xa, Seq("drug", "signal", "triage_event") ++ noteTables*)(
+              InsightsQueries.growing(minCases, limit)
+            )
           )
     case GET -> Root / "api" / "insights" / "seriousness" =>
       answer(xa, "signal")(InsightsQueries.seriousness)

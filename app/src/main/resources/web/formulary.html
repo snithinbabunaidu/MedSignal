@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulary · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="formulary.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">This site</p>
+    <h1>Formulary</h1>
+    <p class="lead">The drugs this site watches for recalls. Each upload replaces the list. Never upload patient data: a file with any other column is refused.</p>
+  </div>
+</div>
+<section class="panel">
+  <h2>Upload</h2>
+  <p class="muted small">CSV with any of the columns <code>name,ndc,rxcui</code>, one drug on each line. Write NDCs with dashes or as 11 digits. Stock, lots and quantities stay in your inventory system.</p>
+  <form id="formulary-form">
+    <input type="file" id="formulary-file" accept=".csv,text/csv" aria-label="Formulary file" required>
+    <button type="submit">Upload formulary</button>
+  </form>
+  <p id="formulary-current" class="muted" aria-live="polite">Loading…</p>
+  <div id="formulary-errors"></div>
+</section>
+<div class="table-wrap section-gap"><table id="formulary">
+  <thead><tr><th scope="col">Name</th><th scope="col">NDC</th><th scope="col">RxCUI</th></tr></thead>
+  <tbody><tr><td colspan="3" class="muted">Loading…</td></tr></tbody>
+</table></div>
+<p class="muted small" id="formulary-more" hidden></p>
+</main>
+<script src="js/common.js"></script>
+<script src="js/formulary.js"></script>
+</body>
+</html>

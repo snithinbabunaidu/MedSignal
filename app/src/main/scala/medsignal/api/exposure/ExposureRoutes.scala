@@ -45,7 +45,7 @@ object ExposureRoutes extends RouteGroup:
   ): ConnectionIO[List[SignalExposure]] =
     val where = Fragments.whereAndOpt(
       drugClass.map(c => fr"d.drug_class = $c"),
-      status.map(s => Columns.currentStatus ++ fr"= $s"),
+      status.map(Columns.statusIs),
       labeled.map(l => fr"s.labeled_status = $l")
     )
     (fr"SELECT e.rxcui, e.term, e.data_year, e.reports_per_100k_claims FROM signal_exposure e" ++

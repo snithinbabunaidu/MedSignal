@@ -94,7 +94,7 @@ object InsightsQueries:
   val classes: ConnectionIO[List[ClassInsight]] =
     (fr"""SELECT d.drug_class, COUNT(DISTINCT d.rxcui), COUNT(s.rxcui),
                COALESCE(SUM(CASE WHEN s.labeled_status = 'unlabeled' THEN 1 ELSE 0 END), 0),
-               COALESCE(SUM(CASE WHEN""" ++ Columns.currentStatus ++ fr"""= 'open' THEN 1 ELSE 0 END), 0),
+               COALESCE(SUM(CASE WHEN""" ++ Columns.currentStatus ++ fr"""IN ('open', 'reopened') THEN 1 ELSE 0 END), 0),
                COALESCE(SUM(CASE WHEN s.spike_flag THEN 1 ELSE 0 END), 0)
           FROM drug d LEFT JOIN signal s ON s.rxcui = d.rxcui""" ++ Columns.latestTriage ++
       fr"GROUP BY d.drug_class ORDER BY 3 DESC, 1")
@@ -112,8 +112,8 @@ object InsightsQueries:
 
   /** The reaction terms that are a signal for the most drugs. */
   def reactions(limit: Int): ConnectionIO[List[ReactionInsight]] =
-    sql"""SELECT term, COUNT(*), COALESCE(SUM(a), 0) FROM signal
-          GROUP BY term ORDER BY 2 DESC, 3 DESC, term LIMIT $limit"""
+    (fr"SELECT s.term, COUNT(*), COALESCE(SUM(s.a), 0) FROM signal s" ++ Columns.notes ++
+      fr"WHERE tc.category IS NULL AND f.rxcui IS NULL GROUP BY s.term ORDER BY 2 DESC, 3 DESC, s.term LIMIT $limit")
       .query[ReactionInsight]
       .to[List]
 
@@ -134,9 +134,9 @@ object InsightsQueries:
 
   /** The signals that grew most over the last four quarters, among those with at least `minCases` cases. */
   def growing(minCases: Long, limit: Int): ConnectionIO[List[SignalRow]] =
-    (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr", d.name, d.drug_class" ++
-      fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++
-      fr"WHERE s.a >= $minCases AND s.growth4q IS NOT NULL" ++
+    (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr"," ++ Columns.noteColumns ++ fr", d.name, d.drug_class" ++
+      fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.notes ++
+      fr"WHERE s.a >= $minCases AND s.growth4q IS NOT NULL AND tc.category IS NULL AND f.rxcui IS NULL" ++
       fr"ORDER BY s.growth4q DESC, s.score DESC NULLS LAST, s.rxcui, s.term LIMIT $limit")
       .query[(Columns.SignalColumns, String, Option[String])]
       .map((s, name, drugClass) => SignalRow(Columns.toSignal(s), name, drugClass))

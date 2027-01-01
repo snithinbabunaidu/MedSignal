@@ -94,8 +94,9 @@ A stage registers by adding one file `pipeline/src/main/resources/stages/<name>.
 | `rxnorm_ingredient_map` | `RxNormIngredientMap` | rxcui: String, ingredientRxcui: String, tty: String (maps brand, salt and product concepts to their ingredient; written by I3) |
 | `rxclass` | `RxClassMember` | rxcui: String, classId: String, className: String |
 | `label_section` | `LabelSection` | setId: String, version: Int, effectiveDate: String, title: String, activeIngredients: Seq[String], isBrand: Boolean, loinc: String, sectionTitle: Option[String], text: String |
-| `recall_raw` | `RecallRaw` | recall_number: String, classification: String, status: String, reason_for_recall: String, product_description: String, recalling_firm: String, recall_initiation_date: String, report_date: String, termination_date: Option[String], openfda_rxcui: Seq[String] |
+| `recall_raw` | `RecallRaw` | recall_number: String, classification: String, status: String, reason_for_recall: String, product_description: String, recalling_firm: String, recall_initiation_date: String, report_date: String, termination_date: Option[String], openfda_rxcui: Seq[String], code_info: Option[String], more_code_info: Option[String] |
 | `fda_warning` | `FdaWarning` | warningId: String, scope: String (drug or class), target: String, terms: Seq[String], warningDate: Date, sourceUrl: String |
+| `fda_safety_communication` | `FdaCommunication` | url: String, title: String, published: Date, firstSeen: Date, lastSeen: Date (FDA's index; not the backtest's answer key, see [R6](results/R6.md)) |
 | `formulary` | `FormularyDrug` | rxcui: String, ingredient: String, drugClass: String, reason: String |
 | `trial_adverse_event` | `TrialAdverseEvent` | nctId: String, intervention: String, rxcui: Option[String], term: String, serious: Boolean, affected: Long, atRisk: Long |
 | `partd_drug` | `PartDDrug` | year: Int, genericName: String, brandName: String, totalClaims: Long, totalBeneficiaries: Option[Long] |
@@ -125,6 +126,9 @@ FAERS raw tables are partitioned by `quarter`. `recall_raw` is upserted by `reca
 | `AdverseEventStat` | `AdverseEventStat` | rxcui, term, quarter | plus cases: Long, seriousCases: Long, deathCases: Long, cumulativeCases: Long |
 | `Signal` | `Signal` | rxcui, term | a, b, c, d: Long; prr, chiSquare, ror, rorLower, rorUpper: Double; seriousShare, growth4q, score: Double; firstFlaggedQuarter: Option[String]; indicationFlag, spikeFlag: Boolean; labeledStatus: String (labeled, unlabeled, negated_only, no_label); decidingSetId: Option[String]; decidingVersion: Option[Int]; passage: Option[String]; sectionsSearched: Seq[String]; triageStatus: String (open, review, escalate, dismiss) |
 | `Recall` | `Recall` | recallNumber | same columns as clean `recall`, plus onFormulary: Boolean |
+| `RecallCode` | `RecallCode` | recallNumber, kind, value | recallNumber: String, kind: String (ndc11, ndc9, ndc10 or lot), value: String, field: String, found: String, start: Int |
+| `RecallReading` | `RecallReading` | recallNumber | recallNumber: String, status: String, ndcs: Int, lots: Int, allLots: Boolean, lotRange: Boolean, noNdcReason: Option[String] |
+| `RecallText` | `RecallText` | recallNumber | recallNumber: String, codeText: String (the code text and its second field) |
 | `ChangeEvent` | `ChangeEvent` | runDate, kind, objectKey | runDate: Date, kind: String (new_signal, signal_labeled, label_updated, recall_opened, recall_closed), objectKey: String, rxcui: Option[String], before: Option[String], after: Option[String] |
 | `TriageDecision` | `TriageDecision` | eventId | eventId: String, rxcui, term, decision: String, note: Option[String], user: String, decidedAt: Timestamp |
 
@@ -151,6 +155,8 @@ Tables mirror results, lower-snake-case: `drug`, `signal`, `adverse_event_stat`,
 
 Connection from config: `medsignal.serving.url`, `.user`, `.password` (H2 file by default).
 
+For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` holds every recall with its product and code text, on the formulary or not, and `recall_code` the NDCs and lot numbers read from them ([R7](results/R7.md)).
+
 ## HTTP API (`medsignal.api`, task A2)
 
 | Method and path | Returns |
@@ -161,6 +167,12 @@ Connection from config: `medsignal.serving.url`, `.user`, `.password` (H2 file b
 | `GET /api/recalls?status=open` | Recalls for formulary drugs |
 | `GET /api/health` | Latest run metrics per stage, check results, extraction scores |
 | `POST /api/triage` | Body `{rxcui, term, decision, note, user}`; inserts a triage event |
+| `GET /api/site`, `GET /api/site/formulary` | The formulary upload in use, and its lines |
+| `POST /api/site/formulary` | Body `{user, fileName, csv}`; replaces the list, or answers 400 with the refused lines ([R3](results/R3.md)) |
+| `GET /api/export/recalls?status=open\|all&format=json\|csv` | Every published recall with its NDCs, lots and texts, for an inventory system ([R7](results/R7.md)) |
+| `GET /api/cases`, `GET /api/cases/{recall}` | Recall cases, and one with its recall and recorded steps ([R5](results/R5.md)) |
+| `POST /api/cases/{recall}/steps` | Body `{step, assessment, note, user}`; adds a step, or answers 409 when it does not follow |
+| `GET /api/watched` | Open recalls of the drugs on the site's formulary, each with why it is listed |
 
 JSON field names are the camelCase case-class field names.
 
@@ -223,7 +235,7 @@ class MonoidAggregator[A: Encoder](implicit m: cats.kernel.Monoid[A]) extends Ag
 
 ### Stage names
 
-`raw.formulary`, `raw.fda_warning`, `raw.faers`, `raw.rxnorm`, `raw.labels`, `raw.recalls`, `raw.trials`, `raw.partd`, `identity.drug_xref`, `clean.case`, `clean.case_drug`, `clean.case_reaction`, `clean.case_outcome`, `clean.case_indication`, `clean.label_version`, `clean.recall`, `signals.counts`, `signals.signal`, `labeltext.extract`, `labeltext.status`, `labeltext.eval`, `triage.merge`, `triage.status`, `changes.events`, `quality.checks`, `publish.serving`. Phase 6 stages are named by their tasks under `backtest.*` and `advanced.*`.
+`raw.formulary`, `raw.fda_warning`, `raw.fda_safety_communication`, `raw.faers`, `raw.rxnorm`, `raw.labels`, `raw.recalls`, `raw.trials`, `raw.partd`, `identity.drug_xref`, `clean.case`, `clean.case_drug`, `clean.case_reaction`, `clean.case_outcome`, `clean.case_indication`, `clean.label_version`, `clean.recall`, `signals.counts`, `signals.signal`, `labeltext.extract`, `labeltext.status`, `labeltext.eval`, `triage.merge`, `triage.status`, `changes.events`, `quality.checks`, `publish.serving`. Phase 6 stages are named by their tasks under `backtest.*` and `advanced.*`.
 
 There is no monthly cadence; RxNorm (`raw.rxnorm`) runs under Quarterly and Full.
 
