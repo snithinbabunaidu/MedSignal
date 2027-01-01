@@ -4,7 +4,7 @@ Two containers: the app and PostgreSQL 17. No Spark, no pipeline. The app loads 
 
 Signals and AI findings appear only where a data pipeline has published into this database; this install runs none. The app calls no AI and needs no AI key.
 
-**Status, read first.** The Docker install has been checked only with `docker compose config`. The image has not been built or started, and the PostgreSQL triggers have not been run against a PostgreSQL server. Do one trial install and one restore drill before relying on it. The "ten minutes" goal has not been timed.
+**Status, read first.** Tested with Docker Desktop on 1 January 2027: install, restart, upgrade, backup and restore. Not yet tested on a separate Linux server. Do one trial install and one restore drill before relying on it. A first build took about 3 minutes.
 
 **Licence: open.** The repository has no LICENSE file yet; both authors have to agree on one. Until then a hospital has no written right to use or change the code. Settle this before a pilot.
 
@@ -48,7 +48,7 @@ The app listens on `127.0.0.1:8080` only and does not do HTTPS. Browsers give a 
 
 Once HTTPS works, set `MEDSIGNAL_COOKIE_SECURE=true` and `MEDSIGNAL_TRUST_PROXY=true` in `.env` and run `up -d` again. The first stops the browser from ever sending the sign-in cookie over plain HTTP. The second counts failed sign-ins by person's computer and not by proxy; set it **only** when every request passes the proxy. The proxy must pass on the `Host` header.
 
-Not verified: sign-in through a real proxy. Test sign-in and sign-out through the HTTPS address.
+Sign-in was tested through Caddy and nginx with test certificates. Test it again through your own HTTPS address.
 
 ## Install without Docker
 

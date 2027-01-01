@@ -8,7 +8,7 @@ What protects a MedSignal hospital install, and what does not. Items marked *(no
 - **Passwords** have at least 12 characters and are stored as salted PBKDF2. A password given by an admin must be changed at the next sign-in, so that nobody else can act under that name.
 - **Lock-out** after repeated failed sign-ins, up to 15 minutes. **Sessions** end after 30 minutes without use and after 12 hours in any case.
 - **Request sizes** are limited: 42 MB for files, 256 KB for the rest.
-- **Records of what people did only grow.** On PostgreSQL, triggers refuse UPDATE, DELETE and TRUNCATE on the event and upload tables, installed by the app at each start. **H2 has no such protection.** The triggers have not yet been run against a PostgreSQL server.
+- **Records of what people did only grow.** On PostgreSQL, triggers refuse UPDATE, DELETE and TRUNCATE on the event and upload tables, installed by the app at each start. **H2 has no such protection.** The triggers were tested on PostgreSQL 17: changes and deletions were refused.
 - **No patient data** is asked for, and a purchase file with columns that look like patient data is refused. Free-text notes exist: staff must be told not to write patient names in them.
 - **Database** has no published port and sits on an internal Docker network. The app connects as a user that is not a superuser.
 - **App container** runs as a non-root user, with a read-only file system and no Linux capabilities.

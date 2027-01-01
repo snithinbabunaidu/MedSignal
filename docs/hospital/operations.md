@@ -54,7 +54,7 @@ scripts/hospital/restore.sh /mnt/backup/medsignal/medsignal-<time>.dump
 
 Answer `yes`; the app is built and started. If the script stops halfway through the swap, list the databases with `dc exec db psql -U postgres -l` and rename by hand so that the one you want is called `medsignal`.
 
-Neither the scripts nor this procedure have been run against a real PostgreSQL yet. Run the drill before you need it.
+These steps were tested on PostgreSQL 17 on 1 January 2027. Run the drill before you need it.
 
 ## The recall data is stale
 
