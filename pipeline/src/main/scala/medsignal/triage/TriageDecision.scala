@@ -10,6 +10,8 @@ import java.sql.Timestamp
   *   `review`, `escalate` or `dismiss`
   * @param user
   *   who decided, as typed in the application
+  * @param cases
+  *   the signal's cases when the decision was made; unknown for a decision made before they were stored
   */
 final case class TriageDecision(
     eventId: String,
@@ -18,5 +20,6 @@ final case class TriageDecision(
     decision: String,
     note: Option[String],
     user: String,
-    decidedAt: Timestamp
+    decidedAt: Timestamp,
+    cases: Option[Long] = None
 )

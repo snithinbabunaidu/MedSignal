@@ -38,8 +38,9 @@ object SignalsRoutes extends RouteGroup:
       clusters: Option[String] = None,
       queue: Option[String] = None
   ): ConnectionIO[List[SignalRow]] =
-    // the default list is the review queue; asking for terms or clusters it leaves out lists everything
-    val queued = !queue.contains("all") &&
+    // the default list is the review queue; asking for terms, clusters or dismissed signals it leaves out
+    // lists everything
+    val queued = !queue.contains("all") && !status.contains("dismiss") &&
       category.forall(c => c.isEmpty || c == "clinical") && clusters.forall(_.isEmpty)
     val order =
       if queued then fr"ORDER BY p.tier NULLS LAST, s.score DESC NULLS LAST, s.rxcui, s.term"

@@ -3,7 +3,7 @@ package medsignal.triage
 import medsignal.common.{Cadence, Delta, Reject, Rejects, RunContext, Settings, Stage, StageResult, Tables}
 import medsignal.publish.ServingDb
 import org.apache.spark.sql.SparkSession
-import org.apache.spark.sql.functions.col
+import org.apache.spark.sql.functions.{col, lit}
 import org.slf4j.LoggerFactory
 
 /** Copies the triage events of the serving database into `results.TriageDecision`. Runs at the start of every
@@ -32,11 +32,15 @@ final class TriageMergeStage(database: () => ServingDb) extends Stage {
     import spark.implicits._
     val db = database()
     val events = TriageEventReader.read(db.url, db.user, db.password).collect().toSeq
-    val imported = Delta.readOrEmpty[TriageDecision](Path).map(_.eventId).collect().toSet
+    addCasesColumn()
+    val imported = Delta.readOrEmpty[TriageDecision](Path).map(d => (d.eventId, d.cases)).collect().toMap
     val (unusable, usable) =
       events.partitionMap(e => TriageStatus.validate(e).left.map(reason => (e, reason)))
 
-    val fresh = usable.filterNot(d => imported(d.eventId)).distinctBy(_.eventId)
+    // an event stored without its cases is stored again once they can be read
+    val fresh = usable
+      .filter(d => imported.get(d.eventId).forall(stored => stored.isEmpty && d.cases.isDefined))
+      .distinctBy(_.eventId)
     if (fresh.nonEmpty) Delta.merge(fresh.toDS(), Path, Seq("eventId"))
 
     val rejectedBefore = Delta
@@ -70,4 +74,18 @@ object TriageMergeStage {
   def Path: String = Tables.results("TriageDecision")
 
   private val log = LoggerFactory.getLogger(classOf[TriageMergeStage])
+
+  /** Rewrites a table stored before decisions carried their cases, with the column empty. */
+  private def addCasesColumn()(implicit spark: SparkSession): Unit =
+    if (Delta.exists(Path)) {
+      val stored = spark.read.format("delta").load(Path)
+      if (!stored.columns.contains("cases"))
+        stored
+          .withColumn("cases", lit(null).cast("long"))
+          .write
+          .format("delta")
+          .mode("overwrite")
+          .option("overwriteSchema", "true")
+          .save(Path)
+    }
 }
