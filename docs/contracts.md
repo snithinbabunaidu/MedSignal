@@ -96,6 +96,7 @@ A stage registers by adding one file `pipeline/src/main/resources/stages/<name>.
 | `label_section` | `LabelSection` | setId: String, version: Int, effectiveDate: String, title: String, activeIngredients: Seq[String], isBrand: Boolean, loinc: String, sectionTitle: Option[String], text: String |
 | `recall_raw` | `RecallRaw` | recall_number: String, classification: String, status: String, reason_for_recall: String, product_description: String, recalling_firm: String, recall_initiation_date: String, report_date: String, termination_date: Option[String], openfda_rxcui: Seq[String], code_info: Option[String], more_code_info: Option[String] |
 | `fda_warning` | `FdaWarning` | warningId: String, scope: String (drug or class), target: String, terms: Seq[String], warningDate: Date, sourceUrl: String |
+| `fda_safety_communication` | `FdaCommunication` | url: String, title: String, published: Date, firstSeen: Date, lastSeen: Date (FDA's index; not the backtest's answer key, see [R6](results/R6.md)) |
 | `formulary` | `FormularyDrug` | rxcui: String, ingredient: String, drugClass: String, reason: String |
 | `trial_adverse_event` | `TrialAdverseEvent` | nctId: String, intervention: String, rxcui: Option[String], term: String, serious: Boolean, affected: Long, atRisk: Long |
 | `partd_drug` | `PartDDrug` | year: Int, genericName: String, brandName: String, totalClaims: Long, totalBeneficiaries: Option[Long] |
@@ -234,7 +235,7 @@ class MonoidAggregator[A: Encoder](implicit m: cats.kernel.Monoid[A]) extends Ag
 
 ### Stage names
 
-`raw.formulary`, `raw.fda_warning`, `raw.faers`, `raw.rxnorm`, `raw.labels`, `raw.recalls`, `raw.trials`, `raw.partd`, `identity.drug_xref`, `clean.case`, `clean.case_drug`, `clean.case_reaction`, `clean.case_outcome`, `clean.case_indication`, `clean.label_version`, `clean.recall`, `signals.counts`, `signals.signal`, `labeltext.extract`, `labeltext.status`, `labeltext.eval`, `triage.merge`, `triage.status`, `changes.events`, `quality.checks`, `publish.serving`. Phase 6 stages are named by their tasks under `backtest.*` and `advanced.*`.
+`raw.formulary`, `raw.fda_warning`, `raw.fda_safety_communication`, `raw.faers`, `raw.rxnorm`, `raw.labels`, `raw.recalls`, `raw.trials`, `raw.partd`, `identity.drug_xref`, `clean.case`, `clean.case_drug`, `clean.case_reaction`, `clean.case_outcome`, `clean.case_indication`, `clean.label_version`, `clean.recall`, `signals.counts`, `signals.signal`, `labeltext.extract`, `labeltext.status`, `labeltext.eval`, `triage.merge`, `triage.status`, `changes.events`, `quality.checks`, `publish.serving`. Phase 6 stages are named by their tasks under `backtest.*` and `advanced.*`.
 
 There is no monthly cadence; RxNorm (`raw.rxnorm`) runs under Quarterly and Full.
 
