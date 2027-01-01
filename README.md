@@ -10,7 +10,7 @@ CSYE 7200 Big-Data Systems Engineering Using Scala, Fall 2026 (Professor Robin H
 
 A pharmacy safety officer watches a formulary of 152 drugs. MedSignal gives them one page, **This morning**, that answers three questions in this order:
 
-1. What is reported, but not found on the label? A line says how many of those reactions an AI reader did find on the label.
+1. What is reported, but not found on the label? A line says how many of those reactions an AI reader did find on the label. When the label names something close, the row says so.
 2. Which recalls are active?
 3. What has changed since yesterday?
 
@@ -20,7 +20,7 @@ The rules decide whether a reaction is on a label. An AI reader can also read th
 
 The app also has a hospital recall workflow: sign-in and roles, purchase files, alerts, recall cases, pulls from units, shortages and reports. It can be installed without the pipeline: [hospital edition](docs/hospital-edition.md), [install](docs/hospital/install.md), [security](docs/hospital/security.md). No pharmacist has validated the tool.
 
-![The home page, now called This morning, shown in an earlier version](docs/images/today.png)
+![The home page, This morning](docs/images/today.png)
 
 ![The Signals page](docs/images/signals.png)
 

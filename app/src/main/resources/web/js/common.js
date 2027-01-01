@@ -320,7 +320,7 @@ const MedSignal = (() => {
   function header(active) {
     const brand = el("a", { class: "brand", href: "index.html", "aria-label": "MedSignal: Home" }, [
       el("img", { class: "logo", src: "icons/medsignal.png", alt: "", width: "38", height: "38" }),
-      el("span", {}, [el("span", { class: "name", text: "MedSignal" }), el("small", { text: "Pharmacy recall desk" })]),
+      el("span", {}, [el("span", { class: "name", text: "MedSignal" }), el("small", { text: "Pharmacy safety desk" })]),
     ]);
     const main = document.querySelector("main");
     const skip = el("a", { class: "skip", href: "#main", text: "Skip to content" });

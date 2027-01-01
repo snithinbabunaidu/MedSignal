@@ -113,7 +113,7 @@ The publish job copies formulary-scoped result tables to the serving database ov
 
 | Page | Shows |
 |---|---|
-| This morning | In order: reactions reported but not found on the label, with what the AI reader found; active recalls; what changed since yesterday. Overdue work above; package check, pulls and setup below |
+| This morning | In order: reactions reported but not found on the label, with any close reaction the label names and what the AI reader found; active recalls; what changed since yesterday. Overdue work above; package check, pulls and setup below |
 | Signals | Unlabeled candidates ranked by score; filters for class and triage status; "AI: needs a check" marks and filter |
 | Drug drill-down | Counts by quarter beside the label passage with the matched term highlighted, or the sections searched; the AI reading side by side when published |
 | Recalls | Recalls that concern the site, and all open FDA recalls, linked to the FDA record |
