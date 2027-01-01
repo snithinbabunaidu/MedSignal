@@ -40,10 +40,12 @@ final class RecallRawStage(http: () => Http, now: () => Instant) extends Stage {
     val stamp = time.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"))
     val today = time.format(DateTimeFormatter.BASIC_ISO_DATE)
     val client = OpenFdaClient.fromSettings(http(), stamp)
+    // a table from before the code text was loaded is widened, and needs the bulk file again to fill it
+    val widened = addCodeText(Tables.raw("recall_raw"))
     val known = RunManifest.watermark(RecallJsonReader.Source)
 
     val bulk =
-      if (ctx.cadence == Cadence.Full || known.isEmpty) {
+      if (ctx.cadence == Cadence.Full || known.isEmpty || widened) {
         val paths = get(client.downloadBulk())
         Some(Pull(bulkUnit(paths), paths, newest(RecallJsonReader.read(paths, ctx).rows)))
       } else None
@@ -75,6 +77,16 @@ final class RecallRawStage(http: () => Http, now: () => Instant) extends Stage {
       }
     }
   }
+
+  /** Adds the `codeText` columns a stored table lacks. True when it added any. */
+  private def addCodeText(table: String)(implicit spark: SparkSession): Boolean =
+    Delta.exists(table) && {
+      val held = spark.read.format("delta").load(table).columns.toSet
+      val missing = RecallRaw.codeText.filterNot(held)
+      if (missing.nonEmpty)
+        spark.sql(s"ALTER TABLE delta.`$table` ADD COLUMNS (${missing.map(_ + " STRING").mkString(", ")})")
+      missing.nonEmpty
+    }
 
   private def nothingNew: StageResult = {
     println(s"$name: nothing new")

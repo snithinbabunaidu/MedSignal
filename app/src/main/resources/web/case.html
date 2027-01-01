@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall case · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="recalls.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Recall case</p>
+    <h1 id="title">Loading…</h1>
+    <p class="lead" id="lead"></p>
+  </div>
+</div>
+<div class="grid halves">
+  <section class="panel">
+    <h2>What is recalled</h2>
+    <p class="muted small">Check these against your own inventory system. Codes are read from the recall's text and can be incomplete, so read the text too.</p>
+    <div id="recall"></div>
+  </section>
+  <section class="panel">
+    <h2>Record a step</h2>
+    <form id="step-form">
+      <p><label for="step">Step<br><select id="step"></select></label></p>
+      <p id="assessment-field"><label for="assessment">Does it affect us?<br><select id="assessment">
+        <option value="affects_us">Affects us</option>
+        <option value="not_us">Not us</option>
+        <option value="cannot_tell">Cannot tell</option>
+      </select></label></p>
+      <p><label for="note">Note<br><textarea id="note" rows="3" cols="40" maxlength="1000"></textarea></label></p>
+      <p class="muted small">Do not enter patient data. A step cannot be edited or removed.</p>
+      <button type="submit">Record</button>
+    </form>
+    <div id="step-error"></div>
+  </section>
+</div>
+<div class="table-wrap section-gap"><table id="history">
+  <thead><tr><th scope="col">Step</th><th scope="col">Note</th><th scope="col">By</th><th scope="col">When (UTC)</th></tr></thead>
+  <tbody></tbody>
+</table></div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/case-words.js"></script>
+<script src="js/case.js"></script>
+</body>
+</html>

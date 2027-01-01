@@ -76,8 +76,9 @@ object RecallJsonReader {
       .withColumn("rank", row_number().over(best))
       .filter(col("rank") === 1)
       .select(
-        (RecallRaw.required :+ "termination_date").map(f => col(s"r.$f").as(f)) :+
-          coalesce(col("r.openfda.rxcui"), array().cast("array<string>")).as("openfda_rxcui"): _*
+        ((RecallRaw.required :+ "termination_date").map(f => col(s"r.$f").as(f)) :+
+          coalesce(col("r.openfda.rxcui"), array().cast("array<string>")).as("openfda_rxcui")) ++
+          RecallRaw.codeText.map(f => col(s"r.$f").as(f)): _*
       )
   }
 }

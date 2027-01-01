@@ -38,7 +38,9 @@ class RecallRefreshSpec extends AnyFlatSpec with should.Matchers with SparkTestS
       "20240901",
       "20240911",
       None,
-      Seq("6809")
+      Seq("6809"),
+      None,
+      None
     )
 
   behavior of "RecallRefresh"
