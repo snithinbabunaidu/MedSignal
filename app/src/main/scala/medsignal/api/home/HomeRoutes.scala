@@ -253,7 +253,8 @@ object HomeRoutes extends RouteGroup:
       s.tier,
       HomeRules.why(s.tier),
       s.triageStatus,
-      mark
+      mark,
+      s.closeOnLabel
     )
 
   /** The days of the change stage's newest runs; a run id starts with its day. */

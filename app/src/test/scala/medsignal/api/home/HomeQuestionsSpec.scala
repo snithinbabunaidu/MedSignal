@@ -96,6 +96,18 @@ class HomeQuestionsSpec extends SignInSpecBase with OneInstancePerTest:
     )
   }
 
+  it should "name the close reaction the label states without moving the row" in {
+    unlabeled("6809", "ANAPHYLACTIC SHOCK", 9.0)
+    val before = page().signals.getOrElse(fail("no signals"))
+    sql("""INSERT INTO labeled_reaction VALUES ('6809', 'set', 1, 'ANAPHYLACTIC REACTION', 'x1', '43685-7',
+          'Anaphylaxis has been reported.', 0, 11, FALSE)""")
+    val after = page().signals.getOrElse(fail("no signals"))
+    after.top.map(s => s.term -> s.closeOnLabel).head shouldBe
+      ("ANAPHYLACTIC SHOCK" -> List("anaphylactic reaction"))
+    after.top.map(_.copy(closeOnLabel = Nil)) shouldBe before.top
+    after.count shouldBe before.count
+  }
+
   it should "say a decision made on a signal it lists" in {
     sql("""INSERT INTO triage_event (event_id, rxcui, term, decision, user_name, decided_at)
           VALUES ('e', '1373458', 'KETOACIDOSIS', 'review', 'zb', TIMESTAMP '2026-12-30 09:00:00')""")

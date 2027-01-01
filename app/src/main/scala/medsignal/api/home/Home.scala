@@ -67,7 +67,8 @@ final case class SignalHead(
     tier: Option[Int],
     why: Option[String],
     status: String,
-    ai: Option[String] = None // where the AI and the rules differ: `waiting`, `confirm` or `reject`
+    ai: Option[String] = None, // where the AI and the rules differ: `waiting`, `confirm` or `reject`
+    closeOnLabel: List[String] = Nil // close reactions the label does state
 ) derives Codec.AsObject
 
 /** What the AI reading says about the reactions the answer counts. `unchecked` of them it found on the label
@@ -236,9 +237,12 @@ object HomeRules:
   private val Lettered = "\\b(vitamin|hepatitis|factor) ([a-ek]\\d{0,2}|[ivx]+)\\b".r
 
   /** A reaction term, stored in capitals, as a sentence would write it. */
-  def reaction(term: String): String =
+  def reaction(term: String): String = inSentence(term).capitalize
+
+  /** The same inside a sentence, where only a name starts with a capital. */
+  def inSentence(term: String): String =
     val words = term.trim.toLowerCase.split(" ").map(w => Capitals.getOrElse(w, w)).mkString(" ")
-    Lettered.replaceAllIn(words, m => s"${m.group(1)} ${m.group(2).toUpperCase}").capitalize
+    Lettered.replaceAllIn(words, m => s"${m.group(1)} ${m.group(2).toUpperCase}")
 
   /** Why a signal stands where it does in the queue, from its tier. */
   def why(tier: Option[Int]): Option[String] = tier.collect {

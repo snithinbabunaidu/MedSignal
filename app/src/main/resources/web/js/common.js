@@ -600,6 +600,14 @@ const MedSignal = (() => {
     return el("a", { href: `drug.html?${query}`, text: label });
   }
 
+  /** The close reactions the label does state, under a reaction it was not found to state; null for none. */
+  function closeNote(names) {
+    if (!names || !names.length) return null;
+    const shown = names.slice(0, 2).join(" and ");
+    return el("span", { class: "close-note", title: "Close, not the same. Read the label before you decide.",
+      text: `Label names ${shown}${names.length > 2 ? ` and ${names.length - 2} more` : ""}` });
+  }
+
   function sectionName(code) {
     return SECTION_NAMES[code] ? `${SECTION_NAMES[code]} (${code})` : code;
   }
@@ -607,7 +615,7 @@ const MedSignal = (() => {
   return {
     DISCLAIMER, HttpError, getJson, postJson, escapeHtml, el, clear, header, disclaimer, showError,
     triage, reasonText, badge, classBadge, statusText, empty, tile, icon, fmt, percent, int, compact, when,
-    drugLink, sectionName, currentUser,
+    drugLink, sectionName, closeNote, currentUser,
     me, can, signOut, errorText, toast, confirm: confirmDialog, answerBadge, itemAnswer, ago,
   };
 })();

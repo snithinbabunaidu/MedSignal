@@ -87,6 +87,7 @@ object SignalsRoutes extends RouteGroup:
       .query[(Columns.SignalColumns, String, Option[String])]
       .map((s, name, drugClass) => SignalRow(Columns.toSignal(s), name, drugClass))
       .to[List]
+      .flatMap(CloseWordings.noteRows)
 
   /** How many signals the same list holds, with no limit. */
   def count(
