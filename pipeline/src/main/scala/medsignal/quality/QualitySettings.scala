@@ -23,13 +23,19 @@ final case class RejectLimits(maxShare: Double, perStage: Map[String, Double]) {
 /** How far a score may fall below the last accepted one, and the floors used when there is none. */
 final case class ExtractionLimits(tolerance: Double, minPrecision: Double, minRecall: Double)
 
+/** When the AI second reader is warned about: the share of its quotes that are not in the label, the sections
+  * without a usable answer, and how far a score may fall below that of the model and prompt before.
+  */
+final case class AiLimits(maxQuotesMissingShare: Double, maxFailedSections: Int, scoreTolerance: Double)
+
 /** Everything `quality.checks` reads from configuration. Defaults are in `conf.d/C5.conf`. */
 final case class QualitySettings(
     rowCount: RowCountLimits,
     rejects: RejectLimits,
     maxAgeDays: Map[String, Int],
     extraction: ExtractionLimits,
-    tables: Seq[TableSpec]
+    tables: Seq[TableSpec],
+    ai: AiLimits = AiLimits(0.02, 0, 0.0)
 )
 
 object QualitySettings {
@@ -62,8 +68,15 @@ object QualitySettings {
           quality.getDouble("extraction.minRecall")
         )
       )
+      ai <- attempt(
+        AiLimits(
+          quality.getDouble("ai.maxQuotesMissingShare"),
+          quality.getInt("ai.maxFailedSections"),
+          quality.getDouble("ai.scoreTolerance")
+        )
+      )
       tables <- TableSpec.fromConfig(quality)
-    } yield QualitySettings(rowCount, rejects, maxAgeDays, extraction, tables))
+    } yield QualitySettings(rowCount, rejects, maxAgeDays, extraction, tables, ai))
       .leftMap(problem => s"$Section: $problem")
 
   /** A map from stage name to number. A stage name contains a dot, so it is one quoted key in the file

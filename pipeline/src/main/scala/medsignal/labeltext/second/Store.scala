@@ -2,6 +2,7 @@ package medsignal.labeltext.second
 
 import java.nio.charset.StandardCharsets.UTF_8
 import java.nio.file.{Files, Path, StandardCopyOption, StandardOpenOption}
+import java.time.Instant
 import java.util.UUID
 
 import scala.jdk.CollectionConverters._
@@ -54,6 +55,10 @@ final class ResponseCache(dir: Path) {
       )
     }
   }
+
+  /** When the answer was saved: the file is written once and not changed. */
+  def writtenAt(k: CacheKey): Option[Instant] =
+    Some(path(k)).filter(p => Files.isRegularFile(p)).map(p => Files.getLastModifiedTime(p).toInstant)
 
   /** Written to a temporary file first, so that a stopped run leaves no half answer. */
   def put(k: CacheKey, r: Reply): Unit = {

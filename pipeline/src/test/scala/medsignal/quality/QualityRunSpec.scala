@@ -82,8 +82,8 @@ class QualityRunSpec extends AnyFlatSpec with should.Matchers with SparkTestSess
 
     report.failure shouldBe None
     report.outcomes.collect { case (name, Ran(result, _)) => name -> result } shouldBe Seq(
-      // schema, row count and keys ran; rejects and extraction had nothing to read
-      "quality.checks" -> StageResult(rowsIn = 3L, rowsOut = 5L, rowsRejected = 0L),
+      // schema, row count and keys ran; rejects, extraction and the AI reader had nothing to read
+      "quality.checks" -> StageResult(rowsIn = 3L, rowsOut = 7L, rowsRejected = 0L),
       "publish.fake" -> StageResult(1L, 1L, 0L)
     )
     AfterChecks.calls.get() shouldBe 1
@@ -131,6 +131,6 @@ class QualityRunSpec extends AnyFlatSpec with should.Matchers with SparkTestSess
 
     AfterChecks.calls.get() shouldBe 1
     // three checks ran on clean.case (schema, row count, keys); the other results are skipped
-    printed.get().exists(_.matches("""quality\.checks\s+ran\s+in=3 out=54 rejected=0 .*""")) shouldBe true
+    printed.get().exists(_.matches("""quality\.checks\s+ran\s+in=3 out=56 rejected=0 .*""")) shouldBe true
   }
 }

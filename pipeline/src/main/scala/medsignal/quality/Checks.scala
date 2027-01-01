@@ -9,14 +9,24 @@ import scala.util.Try
 
 import medsignal.common.RunMetric
 import org.apache.spark.sql.{DataFrame, Dataset}
-import org.apache.spark.sql.functions.{col, count, lit, max, struct}
+import org.apache.spark.sql.functions.{col, count, lit, max, struct, sum, when}
 import org.apache.spark.sql.types.{ArrayType, DataType, MapType, StructField, StructType}
 
 /** One row of `extraction_score`, reduced to what the extraction check reads. */
 final case class Score(precision: Double, recall: Double, regressed: Boolean, scoredAt: Timestamp)
 
-/** The six kinds of check. Each takes plain inputs (a dataset, numbers, limits) and returns result rows; none
-  * of them writes anything or knows about the stage. An input that is not there yet gives `skipped`.
+/** One row of `ai_score`, reduced to what the AI check reads. */
+final case class AiScoreRow(
+    model: String,
+    promptVersion: Int,
+    checkedSet: String,
+    precision: Double,
+    recall: Double,
+    scoredAt: Timestamp
+)
+
+/** The seven kinds of check. Each takes plain inputs (a dataset, numbers, limits) and returns result rows;
+  * none of them writes anything or knows about the stage. An input that is not there yet gives `skipped`.
   */
 object Checks {
 
@@ -26,12 +36,15 @@ object Checks {
   val Freshness: String = "freshness"
   val Keys: String = "keys"
   val Extraction: String = "extraction"
+  val AiReader: String = "ai_reader"
 
   /** The checks made on every listed table. */
   val perTable: Seq[String] = Seq(Schema, RowCount, Keys)
 
   val MetricsTable: String = "run_metrics"
   val ScoreTable: String = "extraction_score"
+  val AiReadTable: String = "ai_section_read"
+  val AiScoreTable: String = "ai_score"
 
   // ---- schema
 
@@ -365,6 +378,114 @@ object Checks {
           measure("recall", _.recall, limits.minRecall)
         )
     }
+
+  // ---- AI second reader
+
+  /** Warns, and never fails: the second reader changes no signal. `reads` is `ai_section_read` and `scores`
+    * is `ai_score`, read by column name.
+    */
+  def ai(
+      run: CheckRun,
+      reads: Option[DataFrame],
+      scores: Option[DataFrame],
+      limits: AiLimits
+  ): Seq[CheckResult] =
+    aiReads(run, reads, limits) ++ aiScores(run, scores, limits)
+
+  private def aiReads(run: CheckRun, reads: Option[DataFrame], limits: AiLimits): Seq[CheckResult] =
+    reads match {
+      case None        => Seq(run.skipped(AiReader, AiReadTable, s"table $AiReadTable does not exist"))
+      case Some(table) =>
+        val totals = table
+          .agg(
+            sum(col("claims")).cast("long"),
+            sum(col("quotesMissing")).cast("long"),
+            sum(when(col("status") === "failed", 1).otherwise(0)).cast("long")
+          )
+          .head()
+        def total(i: Int): Long = if (totals.isNullAt(i)) 0L else totals.getLong(i)
+        val (claims, missing, failed) = (total(0), total(1), total(2))
+        def warned(ok: Boolean, target: String, observed: Double, threshold: Double, message: String) =
+          if (ok) run.pass(AiReader, target, Some(observed), Some(threshold), message)
+          else run.warn(AiReader, target, Some(observed), Some(threshold), message)
+        val quotes =
+          if (claims == 0L)
+            run.skipped(AiReader, s"$AiReadTable.quotes_missing", "the second reader has made no claim")
+          else {
+            val share = missing.toDouble / claims
+            warned(
+              share <= limits.maxQuotesMissingShare,
+              s"$AiReadTable.quotes_missing",
+              share,
+              limits.maxQuotesMissingShare,
+              s"$missing of ${plural(claims, "claim")} quote words that are not in the label " +
+                s"(${percent(share)}, allowed ${percent(limits.maxQuotesMissingShare)})"
+            )
+          }
+        val failures = warned(
+          failed <= limits.maxFailedSections,
+          s"$AiReadTable.failed",
+          failed.toDouble,
+          limits.maxFailedSections.toDouble,
+          s"${plural(failed, "section")} without a usable answer (allowed ${limits.maxFailedSections})"
+        )
+        Seq(quotes, failures)
+    }
+
+  private def aiScores(run: CheckRun, scores: Option[DataFrame], limits: AiLimits): Seq[CheckResult] =
+    scores match {
+      case None        => Seq(run.skipped(AiReader, AiScoreTable, s"table $AiScoreTable does not exist"))
+      case Some(table) =>
+        val spark = table.sparkSession
+        import spark.implicits._
+        val rows = table
+          .select("model", "promptVersion", "checkedSet", "precision", "recall", "scoredAt")
+          .as[AiScoreRow]
+          .collect()
+          .toSeq
+        aiScoresOf(run, rows, limits)
+    }
+
+  /** For each checked set, the newest score against that of the model and prompt scored before it. */
+  def aiScoresOf(run: CheckRun, scores: Seq[AiScoreRow], limits: AiLimits): Seq[CheckResult] =
+    if (scores.isEmpty) Seq(run.skipped(AiReader, AiScoreTable, "no score is recorded"))
+    else
+      scores.groupBy(_.checkedSet).toSeq.sortBy(_._1).flatMap { case (set, rows) =>
+        val newestFirst = rows.sortBy(-_.scoredAt.getTime)
+        val newest = newestFirst.head
+        val before =
+          newestFirst.find(r => r.model != newest.model || r.promptVersion != newest.promptVersion)
+        def measure(name: String, value: AiScoreRow => Double): CheckResult = {
+          val target = s"$AiScoreTable.$set.$name"
+          val observed = value(newest)
+          before match {
+            case None =>
+              run.skipped(AiReader, target, s"$name ${number(observed)}, no earlier model or prompt")
+            case Some(earlier) =>
+              val lowest = value(earlier) - limits.scoreTolerance
+              val basis =
+                s"${earlier.model} prompt ${earlier.promptVersion} had ${number(value(earlier))}, " +
+                  s"tolerance ${number(limits.scoreTolerance)}"
+              if (observed >= lowest)
+                run.pass(
+                  AiReader,
+                  target,
+                  Some(observed),
+                  Some(lowest),
+                  s"$name ${number(observed)} ($basis)"
+                )
+              else
+                run.warn(
+                  AiReader,
+                  target,
+                  Some(observed),
+                  Some(lowest),
+                  s"$name ${number(observed)} is below ${number(lowest)} ($basis)"
+                )
+          }
+        }
+        Seq(measure("precision", _.precision), measure("recall", _.recall))
+      }
 
   // ---- wording
 

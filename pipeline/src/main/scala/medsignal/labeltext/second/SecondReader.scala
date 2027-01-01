@@ -1,5 +1,7 @@
 package medsignal.labeltext.second
 
+import java.time.Instant
+
 import scala.jdk.CollectionConverters._
 import scala.util.Try
 
@@ -165,6 +167,8 @@ final class SecondReader(
     CacheKey(s.setId, s.version, s.loinc, model.id, effort, Prompt.Version, CacheKey.hash(s.text))
 
   def isCached(s: LabelSection): Boolean = cache.get(key(s)).isDefined
+
+  def readAt(s: LabelSection): Option[Instant] = cache.writtenAt(key(s))
 
   /** More than the request can cost: two characters per input token and the whole output allowance. */
   def worstCost(s: LabelSection): Double =
