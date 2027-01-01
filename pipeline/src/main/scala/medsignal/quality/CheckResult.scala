@@ -5,12 +5,12 @@ import java.sql.Timestamp
 /** One check on one target in one run. Row of `check_result`.
   *
   * @param check
-  *   `schema`, `row_count`, `rejects`, `freshness`, `keys` or `extraction`
+  *   `schema`, `row_count`, `rejects`, `freshness`, `keys`, `extraction` or `ai_reader`
   * @param target
   *   what was checked: a table such as `clean.case`, a stage such as `raw.faers`, or a measure such as
   *   `extraction_score.recall`. One run has at most one row per check and target
   * @param status
-  *   `pass`, `fail` or `skipped`
+  *   `pass`, `fail`, `warn` or `skipped`; only `fail` stops the run
   * @param observed
   *   the measured number, when there is one
   * @param threshold
@@ -31,6 +31,8 @@ final case class CheckResult(
 
   def skipped: Boolean = status == CheckResult.Skipped
 
+  def warned: Boolean = status == CheckResult.Warn
+
   /** The line shown when the check fails, for example `keys clean.case: 3 duplicated keys (allowed 0)`. */
   def line: String = s"$check $target: $message"
 }
@@ -38,6 +40,7 @@ final case class CheckResult(
 object CheckResult {
   val Pass: String = "pass"
   val Fail: String = "fail"
+  val Warn: String = "warn"
   val Skipped: String = "skipped"
 }
 
@@ -63,6 +66,16 @@ final case class CheckRun(runId: String, checkedAt: Timestamp) {
       message: String
   ): CheckResult =
     CheckResult(runId, check, target, CheckResult.Fail, observed, threshold, message, checkedAt)
+
+  /** Worth a look, and no reason to stop the run. */
+  def warn(
+      check: String,
+      target: String,
+      observed: Option[Double],
+      threshold: Option[Double],
+      message: String
+  ): CheckResult =
+    CheckResult(runId, check, target, CheckResult.Warn, observed, threshold, message, checkedAt)
 
   /** `pass` when `ok`, otherwise `fail`. */
   def judged(

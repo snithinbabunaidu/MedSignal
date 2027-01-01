@@ -81,6 +81,8 @@ class QualityStageSpec
 
     // the rows were written before the throw: the failures and the passes
     statuses(resultsOf(ctx.runId)) shouldBe Seq(
+      ("ai_reader", "ai_score", "skipped"),
+      ("ai_reader", "ai_section_read", "skipped"),
       ("extraction", "extraction_score", "skipped"),
       ("keys", "clean.widget", "fail"),
       ("keys", "results.Part", "pass"),
@@ -99,7 +101,7 @@ class QualityStageSpec
 
     // clean.widget was never written
     stageFor(widgetTable, partTable)
-      .run(ctx) shouldBe StageResult(rowsIn = 3L, rowsOut = 8L, rowsRejected = 0L)
+      .run(ctx) shouldBe StageResult(rowsIn = 3L, rowsOut = 10L, rowsRejected = 0L)
 
     val results = resultsOf(ctx.runId)
     statuses(results.filter(_.target == "clean.widget")) shouldBe Seq(
@@ -145,10 +147,12 @@ class QualityStageSpec
     )
     val settings = limits.copy(tables = Seq(widgetTable), maxAgeDays = Map("raw.widgets" -> 7))
 
-    stage(settings).run(ctx) shouldBe StageResult(rowsIn = 7L, rowsOut = 7L, rowsRejected = 0L)
+    stage(settings).run(ctx) shouldBe StageResult(rowsIn = 7L, rowsOut = 9L, rowsRejected = 0L)
 
     val results = resultsOf(ctx.runId)
     statuses(results) shouldBe Seq(
+      ("ai_reader", "ai_score", "skipped"),
+      ("ai_reader", "ai_section_read", "skipped"),
       ("extraction", "extraction_score.precision", "pass"),
       ("extraction", "extraction_score.recall", "pass"),
       ("freshness", "raw.widgets", "pass"),
@@ -158,7 +162,7 @@ class QualityStageSpec
       ("schema", "clean.widget", "pass")
     )
     results.map(_.check).toSet shouldBe
-      Set("schema", "row_count", "rejects", "freshness", "keys", "extraction")
+      Set("schema", "row_count", "rejects", "freshness", "keys", "extraction", "ai_reader")
     results.map(_.checkedAt.toInstant).distinct shouldBe Seq(noon)
     // freshness is measured from the date of the run: 1 December to 3 December
     results.find(_.check == "freshness").flatMap(_.observed) shouldBe Some(2.0)
@@ -216,7 +220,7 @@ class QualityStageSpec
     val shipped = StageRunner.load("quality.checks").value
 
     // 16 tables times 3 checks, rejects, 4 freshness limits, extraction
-    shipped.run(ctx) shouldBe StageResult(rowsIn = 0L, rowsOut = 54L, rowsRejected = 0L)
+    shipped.run(ctx) shouldBe StageResult(rowsIn = 0L, rowsOut = 56L, rowsRejected = 0L)
     resultsOf(ctx.runId).map(_.status).distinct shouldBe Seq("skipped")
   }
 }
