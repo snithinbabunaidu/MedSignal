@@ -24,7 +24,11 @@ class QualitySettingsSpec extends AnyFlatSpec with should.Matchers with EitherVa
     )
     settings.rejects shouldBe RejectLimits(
       maxShare = 0.01,
-      perStage = Map("labeltext.extract" -> 0.03, "clean.case_drug" -> 0.03)
+      perStage = Map(
+        "labeltext.extract" -> 0.03,
+        "clean.case_drug" -> 0.03,
+        "raw.fda_safety_communication" -> 0.2
+      )
     )
     settings.rejects.allowed("labeltext.extract") shouldBe 0.03
     settings.rejects.allowed("raw.faers") shouldBe 0.01
