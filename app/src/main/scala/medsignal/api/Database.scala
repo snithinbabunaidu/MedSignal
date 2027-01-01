@@ -41,7 +41,10 @@ object Database:
     sql"""CREATE TABLE IF NOT EXISTS triage_event (
             event_id VARCHAR PRIMARY KEY, rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL,
             decision VARCHAR NOT NULL, note VARCHAR, user_name VARCHAR NOT NULL,
-            decided_at TIMESTAMP NOT NULL)""".update.run
+            decided_at TIMESTAMP NOT NULL)""".update.run *>
+      // added after the table: why a signal was dismissed, and its cases when the decision was made
+      sql"ALTER TABLE triage_event ADD COLUMN IF NOT EXISTS reason VARCHAR".update.run *>
+      sql"ALTER TABLE triage_event ADD COLUMN IF NOT EXISTS cases BIGINT".update.run
 
   /** True when every named table exists. Names are compared without regard to case. */
   def tablesExist(names: String*): ConnectionIO[Boolean] =

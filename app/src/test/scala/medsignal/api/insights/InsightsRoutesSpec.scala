@@ -138,7 +138,7 @@ class InsightsRoutesSpec extends ApiSpecBase:
 
   it should "show a triage decision made after the publish" in {
     sql(
-      """INSERT INTO triage_event VALUES ('e-1', '1373458', 'KETOACIDOSIS', 'review', NULL, 'tester',
+      """INSERT INTO triage_event (event_id, rxcui, term, decision, note, user_name, decided_at) VALUES ('e-1', '1373458', 'KETOACIDOSIS', 'review', NULL, 'tester',
         TIMESTAMP '2026-12-08 09:00:00')"""
     )
     read[List[SignalRow]]("/api/insights/growing").map(_.signal.triageStatus) shouldBe List("review")

@@ -3,6 +3,7 @@ package medsignal.backtest.asof
 import medsignal.clean.casedetail.{CaseIndication, LargeJoins}
 import medsignal.clean.cases.{Case, CaseStage}
 import medsignal.clean.labels.{LabelVersion, LabelVersionStage}
+import medsignal.signals.group.TermGroups
 import medsignal.common.{Cadence, Delta, RunContext, Settings, SparkSessions, Stage, StageResult, Tables}
 import medsignal.labeltext.labeled.{ExtractorVersion, LabeledReaction, LabeledReactionStage}
 import medsignal.raw.labels.LabelSection
@@ -75,8 +76,9 @@ object AsOfStage {
   def countInputs(implicit spark: SparkSession): CountInputs = {
     import spark.implicits._
     val formulary = Delta.read[FormularyDrug](Tables.raw("formulary"))
-    val indications = Delta
-      .read[CaseIndication](Tables.clean("case_indication"))
+    val indications = TermGroups
+      .load()
+      .apply(Delta.read[CaseIndication](Tables.clean("case_indication")))
       .join(broadcast(formulary.select(col("rxcui")).distinct()), Seq("rxcui"), "left_semi")
       .join(Delta.read[Case](CaseStage.path).select(col("caseid"), col("quarter")), Seq("caseid"))
       .select(col("caseid"), col("rxcui"), col("term"), col("quarter"))
@@ -114,9 +116,13 @@ object AsOfStage {
         LabelInputs(
           Delta.read[LabelVersion](LabelVersionStage.path).collect().toSeq,
           codes,
-          Delta
-            .read[LabeledReaction](LabeledReactionStage.path)
-            .filter(col("extractorVersion") === lit(version)),
+          TermGroups
+            .load()
+            .labeled(
+              Delta
+                .read[LabeledReaction](LabeledReactionStage.path)
+                .filter(col("extractorVersion") === lit(version))
+            ),
           LabeledReactionStage.extracted(version)
         )
       )

@@ -1,6 +1,7 @@
 package medsignal.labeltext.labeled
 
 import medsignal.clean.labels.LabelVersion
+import medsignal.signals.group.TermGroups
 import medsignal.common.{Cadence, Delta, RunContext, SparkSessions, Stage, StageResult, Tables}
 import medsignal.raw.labels.LabelSection
 import medsignal.signals.signal.Signal
@@ -31,10 +32,14 @@ final class LabeledStatusStage extends Stage {
     if (several > 0L) log.warn(s"$name: $several ingredients have more than one reference setId")
     val extracted = LabeledReactionStage.extracted(v)
     val keys = refs.map(r => (r.setId, r.version)).toSet
-    val reactions = Delta
-      .readOrEmpty[LabeledReaction](LabeledReactionStage.path)
-      .filter(col("extractorVersion") === v)
-      .filter(r => keys.contains((r.setId, r.version)))
+    val reactions = TermGroups
+      .load()
+      .labeled(
+        Delta
+          .readOrEmpty[LabeledReaction](LabeledReactionStage.path)
+          .filter(col("extractorVersion") === v)
+          .filter(r => keys.contains((r.setId, r.version)))
+      )
       .collect()
       .toSeq
     val waiting = LabeledStatus.pending(signals, refs, extracted)

@@ -7,6 +7,9 @@
   const classSelect = document.getElementById("f-class");
   const labeledSelect = document.getElementById("f-labeled");
   const statusSelect = document.getElementById("f-status");
+  const categorySelect = document.getElementById("f-category");
+  const clusterSelect = document.getElementById("f-clusters");
+  const queueSelect = document.getElementById("f-queue");
   const count = document.getElementById("count");
   const knownClasses = new Set();
   const rateHead = document.getElementById("rate-head");
@@ -25,7 +28,11 @@
 
   function flags(s) {
     return [s.indicationFlag ? el("span", { class: "flag", title: "The reaction may be the condition treated", text: "indication" }) : null,
-      s.spikeFlag ? el("span", { class: "flag", title: "Reports rose sharply in one quarter", text: "spike" }) : null];
+      s.spikeFlag ? el("span", { class: "flag", title: "Reports rose sharply in one quarter", text: "spike" }) : null,
+      s.groupedTerms ? el("div", { class: "small muted", text: `also ${s.groupedTerms.toLowerCase()}` }) : null,
+      s.tier === 1 ? el("span", { class: "flag", title: "On the list of important medical events", text: "important event" }) : null,
+      s.singleSender ? el("span", { class: "flag", title: `Nearly every case was sent by ${s.singleSender}`, text: "one sender" }) : null,
+      s.copyShare ? el("span", { class: "flag", title: `${M.percent(s.copyShare)} of the cases carry nearly the same list of reactions`, text: "copied reports" }) : null];
   }
 
   function row(r) {
@@ -49,8 +56,10 @@
     const tr = el("tr", {}, [
       el("td", {}, M.drugLink(s.rxcui, s.term, r.drugName)),
       el("td", { text: r.drugClass ?? "–" }),
-      el("td", { class: "term" }, M.drugLink(s.rxcui, s.term, s.term)),
-      el("td", { class: "num", text: M.int(s.a) }),
+      el("td", { class: "term" }, [M.drugLink(s.rxcui, s.term, s.term),
+        s.category ? el("span", { class: "flag", title: "Not a clinical reaction", text: s.category.replace("_", " ") }) : null]),
+      el("td", { class: "num" }, [M.int(s.a),
+        s.setAsideCases > 0 ? el("div", { class: "small muted", title: "Cases with them, in reports listing 30 or more drugs", text: `${M.int(s.a + s.setAsideCases)} with` }) : null]),
       el("td", { class: "num", text: M.fmt(s.prr, 1) }),
       el("td", { class: "num", text: M.fmt(s.rorLower, 1) }),
       el("td", { class: "num", text: M.percent(s.seriousShare) }),
@@ -129,6 +138,9 @@
     if (classSelect.value) query.set("class", classSelect.value);
     if (labeledSelect.value) query.set("labeled", labeledSelect.value);
     if (statusSelect.value) query.set("status", statusSelect.value);
+    query.set("category", categorySelect.value);
+    if (clusterSelect.value) query.set("clusters", clusterSelect.value);
+    if (queueSelect.value) query.set("queue", queueSelect.value);
     M.clear(body).append(el("tr", {}, el("td", { colspan: columns(), class: "muted", text: "Loading…" })));
     items = [];
     try {
@@ -156,6 +168,13 @@
     if (items.length > 0) await loadRates(query, current);
   }
 
+  M.getJson("/api/signals/scope").then(scope => {
+    if (!scope.setAsideManyDrugs) return;
+    const note = document.getElementById("scope-note");
+    note.textContent = `${M.int(scope.setAsideManyDrugs)} reports listing 30 or more drugs are set aside from every count. Where one mentions a row's drug and reaction, the count with them is shown under Cases.`;
+    note.hidden = false;
+  }).catch(() => {});
+
   rateSort.addEventListener("click", () => {
     rateOrder = rateOrder === null ? "descending" : rateOrder === "descending" ? "ascending" : null;
     applyOrder();
@@ -173,5 +192,5 @@
       .then(rows => rows.forEach(r => r.drugClass && knownClasses.add(r.drugClass)))
       .catch(() => {}))
     .finally(load_);
-  [classSelect, labeledSelect, statusSelect].forEach(s => s.addEventListener("change", load_));
+  [classSelect, labeledSelect, statusSelect, categorySelect, clusterSelect, queueSelect].forEach(s => s.addEventListener("change", load_));
 })();

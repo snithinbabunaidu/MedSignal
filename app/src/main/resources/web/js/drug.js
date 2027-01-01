@@ -27,6 +27,23 @@
     for (const [k, v] of facts) components.append(el("dt", { text: k }), el("dd", { text: v }));
   }
 
+  /** Every decision made on the signal, newest first. */
+  async function history_(s) {
+    const box = document.getElementById("history");
+    try {
+      const events = await M.getJson(`/api/triage?${new URLSearchParams({ rxcui, term: s.term })}`);
+      if (selected !== s) return;
+      M.clear(box);
+      if (!events.length) { box.append(el("p", { class: "muted small", text: "No decision yet." })); return; }
+      box.append(el("ul", { class: "small" }, events.map(e => el("li", {}, [
+        M.badge(e.decision), ` ${M.when(e.decidedAt)} by ${e.user}`,
+        e.cases != null ? `, at ${M.int(e.cases)} cases` : "",
+        e.reason ? `. ${M.reasonText(e.reason)}` : "",
+        e.note ? `. ${e.note}` : "",
+      ]))));
+    } catch (error) { M.showError(error); }
+  }
+
   function evidence_(s) {
     M.clear(evidence);
     evidence.append(el("p", {}, [el("strong", { text: s.term }), " ", M.badge(s.labeledStatus), " ", M.badge(s.triageStatus)]));
@@ -90,6 +107,7 @@
     chart_(s);
     trials_(s);
     triageStatus.textContent = "";
+    history_(s);
     history.replaceState(null, "", `drug.html?${new URLSearchParams({ rxcui, term: s.term })}`);
   }
 
@@ -103,6 +121,7 @@
           selected.triageStatus = stored.decision;
           triageStatus.textContent = `Recorded: ${M.statusText(stored.decision)} by ${stored.user}`;
           evidence_(selected);
+          history_(selected);
         }
       } catch (e) { M.showError(e); } finally { button.disabled = false; }
     });
@@ -120,13 +139,22 @@
   if (detail.signals.length === 0) {
     list.append(M.empty("No signals for this drug.", "No reaction is reported for it more often than expected."));
   }
-  for (const s of detail.signals) {
-    list.append(el("button", { type: "button", class: "item", role: "option", "data-term": s.term, onclick: () => select(s) }, [
-      el("span", { text: s.term }),
-      el("span", {}, [M.badge(s.labeledStatus), " ", el("span", { class: "small muted", text: M.fmt(s.score, 2) })]),
-    ]));
+  const item = s => el("button", { type: "button", class: "item", role: "option", "data-term": s.term, onclick: () => select(s) }, [
+    el("span", { text: s.term }),
+    el("span", {}, [M.badge(s.labeledStatus), " ", el("span", { class: "small muted", text: M.fmt(s.score, 2) })]),
+  ]);
+  // terms that are not reactions, and signals that look like one source, are listed only on request
+  const unranked = s => Boolean(s.category || s.singleSender || s.copyShare);
+  const clinical = detail.signals.filter(s => !unranked(s));
+  const other = detail.signals.filter(unranked);
+  list.append(...clinical.map(item));
+  if (other.length > 0) {
+    const show = el("button", { type: "button", class: "item", text: `Show ${M.int(other.length)} unranked signal${other.length === 1 ? "" : "s"}`,
+      onclick: () => show.replaceWith(...other.map(item)) });
+    list.append(show);
+    if (other.some(s => s.term === wantedTerm)) show.click();
   }
-  const first = detail.signals.find(s => s.term === wantedTerm) || detail.signals[0];
+  const first = detail.signals.find(s => s.term === wantedTerm) || clinical[0] || other[0];
   if (first) select(first);
 
 })();

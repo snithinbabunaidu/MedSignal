@@ -691,3 +691,7 @@ td .meter { width: 56px; display: inline-block; vertical-align: middle; margin-r
   header.top .brand small { display: none; }
   header.top .user .who span { display: none; }
 }
+
+.badge.reopened { background: var(--warn-bg); color: var(--warn); }
+.dismiss-dialog { border: 1px solid var(--ink-3); border-radius: 8px; padding: 1.25rem; width: min(26rem, 90vw); }
+.dismiss-dialog form { display: grid; gap: 0.5rem; }
