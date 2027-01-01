@@ -1,6 +1,6 @@
 # Demo script
 
-> **Draft, not rehearsed.** Nithin's blocks (0 to 1, 10 to 13, 15 to 19), his answers and the Docker fallback were written on 2026-12-10 from the results notes on `main`, where publish (A1), Docker Compose (A6), the optimization log (C6) and the backtest (V2) now are; every number in them is in `docs/acceptance-report.md` or the results note named beside it. Zenish's blocks were checked on 2026-12-11 against the published serving database on Zenish's machine (daily run `20261211-005142-edd9e3`, after the label reload of PRs #23 and #25). The rehearsal is with both presenters, on the Docker Compose stack ([A6](results/A6.md)). Commands are copied from `docs/runbook.md`.
+> **Draft, not rehearsed.** Nithin's blocks (0 to 1, 10 to 13, 15 to 19), his answers and the Docker fallback were written on 2026-12-10 from the results notes on `main`, where publish (A1), Docker Compose (A6), the optimization log (C6) and the backtest (V2) now are; every number in them is in `docs/acceptance-report.md` or the results note named beside it. Zenish's blocks were checked on 2026-12-11 against the published serving database on Zenish's machine (daily run `20261211-005142-edd9e3`, after the label reload of PRs #23 and #25). The rehearsal is with both presenters, on the Docker Compose stack ([A6](results/A6.md)). Commands are copied from `docs/runbook.md`. Page names and what the pages show were updated on 2027-01-01 from the code; those changes were not rehearsed.
 
 Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization, backtest), **Z** = Zenish (labels, extraction, recalls, change feed, app).
 
@@ -15,10 +15,10 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
    - `git clone https://github.com/snithinbabunaidu/MedSignal && cd MedSignal`
    - `. ~/tools/medsignal-env.sh` (JDK 21, sbt)
    - `sbt test` once, so the build is compiled and warm.
-2. **Data state:** the full data under `data/`; the last `run daily` and `run weekly` succeeded and were published (`publish.serving` is the last stage of each). The demo machine must be the one that holds the label, recall and change tables. Nithin's laptop has the label tables (republished 2026-12-12) but no recall or change tables: there the Recalls page and the change list on Today are empty. If the data folder is not `data/` of the demo checkout, set the serving URL too ([runbook, Publishing from another folder](runbook.md#publishing-from-another-folder)).
+2. **Data state:** the full data under `data/`; the last `run daily` and `run weekly` succeeded and were published (`publish.serving` is the last stage of each). The demo machine must be the one that holds the label, recall and change tables. Nithin's laptop has the label tables (republished 2026-12-12) but no recall or change tables: there the Recalls page and the change list on This morning are empty. If the data folder is not `data/` of the demo checkout, set the serving URL too ([runbook, Publishing from another folder](runbook.md#publishing-from-another-folder)).
 3. **Prepared label version:** hold back one new label version of a formulary drug, so that `scripts/run-labels.sh` fetches exactly that one live. Write its `setId`, version and drug here at rehearsal.
 4. **Prepared failing check:** the setting `medsignal.quality.rejects.maxShare=-1`, passed as `JAVA_TOOL_OPTIONS`. `run / fork := true` means a plain `sbt -D...` does not reach the run. It makes the `rejects` check fail for every stage that read rows and has no limit of its own, whatever the data. The run publishes nothing; it does append its rows to `data/ops/run_metrics` and `data/ops/check_result`. Keep a second terminal in the repository folder with the command of block 15 to 16 typed and not yet run.
-5. **App:** `sbt app/run` in its own terminal, started before the audience arrives.
+5. **App:** `sbt app/run` in its own terminal, started before the audience arrives. Sign in before the demo; on the first visit you create the first administrator. Decisions are recorded under the signed-in name.
 6. **Browser tabs, in order:**
    - `http://localhost:8080/`
    - `http://localhost:8080/signals.html`
@@ -35,23 +35,23 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 | Minute | Part | Presenter | Shows |
 |---|---|---|---|
 | 0 to 1 | Opening | N | The officer, her formulary, her three questions |
-| 1 to 3 | What changed since yesterday | Z | Today page: change events, freshness per source |
+| 1 to 3 | What changed since yesterday | Z | This morning page: change events; Data health: newest data per stage |
 | 3 to 6 | Reported but not on the label | Z | Signals page, filter unlabeled; drill-down: counts by quarter, score parts, "not found in sections searched"; one labeled signal with its highlighted passage |
 | 6 to 8 | Active recalls | Z | Recalls page; open Class I; link to source |
 | 8 to 10 | Triage | Z | Dismiss one signal with a note; it stays dismissed |
 | 10 to 11 | Layers | N | The data flow diagram from the architecture note |
 | 11 to 13 | Identity | N | `drug_xref`: one drug's raw names, the methods, the resolved share |
-| 13 to 15 | Incremental run | Z | `scripts/run-labels.sh` then `run daily` with the prepared label version; only that version is extracted; a new change event appears; a second run does nothing |
-| 15 to 16 | A failing quality check | N | Run with the bad input; the run stops at `quality.checks`; nothing was published, so the Pipeline health page still shows the last good run |
+| 13 to 15 | Incremental run | Z | `scripts/run-labels.sh` then `run daily` with the prepared label version; only that version is extracted; a new change event appears; a second run loads nothing |
+| 15 to 16 | A failing quality check | N | Run with the bad input; the run stops at `quality.checks`; nothing was published, so the Data health page still shows the last good run |
 | 16 to 17 | Optimization log | N | One before and after from `docs/optimization-log.md`, and one thing that did not help |
 | 17 to 19 | Backtest | N | `docs/results/V2.md`: share flagged before the FDA, median lead, one warning as an example, and the limits |
-| 19 to 20 | Close | Z | Acceptance summary: met and not met; what was left out (any LLM step) and why |
+| 19 to 20 | Close | Z | Acceptance summary: met and not met; what was left out of the course version (any LLM step) and why |
 
 ## Script
 
 ### 0 to 1 · Opening (N)
 
-- **Show:** the Today page, without clicking yet.
+- **Show:** the This morning page, without clicking yet.
 - **Say:** "A hospital pharmacy safety officer watches the 152 drugs on her formulary. Each morning she asks three questions:
   - Which drugs have adverse events being reported that the label does not mention?
   - Which have an active recall?
@@ -61,16 +61,17 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 
 ### 1 to 3 · What changed since yesterday (Z)
 
-- **Click:** Today (`/`). Read the change list, then the freshness per source.
-- **Say:** "These are the change events since the last run. Here they are new label versions, and signals that became labeled because a new label version now names the reaction. A new recall or a newly opened signal shows up here the same way. FAERS is published quarterly, so 'since yesterday' is mostly labels and recalls; the page says so. Freshness shows the newest data of each source and when it was last loaded; the limits per source are enforced by the freshness check."
-- **The audience sees:** change events with their dates, and freshness per source. In the published database of 2026-12-11: 249 `signal_labeled` events (reactions found on the new reference labels after the label reload) and 2 `recall_opened` events for that day. Re-read at rehearsal and say what is on the page.
+- **Click:** This morning (`/`), third question, "What changed since yesterday". Read the change list (if the data update is older than yesterday, open "Show what it found"). Then Data health (tab 6), "Last run per stage", column "Newest data".
+- **Say:** "These are the change events since the last run. Here they are new label versions, and signals that became labeled because a new label version now names the reaction. A new recall or a newly opened signal shows up here the same way. FAERS is published quarterly, so 'since yesterday' is mostly labels and recalls. Data health shows the newest data of each stage and when it last ran; the limits per source are enforced by the freshness check."
+- **The audience sees:** change events with the date of the data update, and the newest data per stage. In the published database of 2026-12-11: 249 `signal_labeled` events (reactions found on the new reference labels after the label reload) and 2 `recall_opened` events for that day. Re-read at rehearsal and say what is on the page.
 
 ### 3 to 6 · Reported but not on the label (Z)
 
 - **Click:**
-  - Signals, then set the labeled filter to unlabeled. Find empagliflozin, EUGLYCAEMIC DIABETIC KETOACIDOSIS.
+  - Signals. The filter "On the label" already reads "Not on the label". Find empagliflozin, EUGLYCAEMIC DIABETIC KETOACIDOSIS.
   - Open it from that row (tab 3 is the same page). It is the drug's top signal, so the drill-down opens on it.
   - Then click DIABETIC KETOACIDOSIS in the same list (tab 4 is the same page).
+  - If an AI reading is published, the label evidence shows "The rules" and "The AI reader" side by side.
 - **Say:**
   - "Every signal is ranked by a score, with all its parts shown: the 2 by 2 counts, PRR, chi-square and the lower bound of the odds ratio.
   - This one is unlabeled. The drill-down lists the sections we searched, so she can check that we looked.
@@ -81,15 +82,15 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 
 ### 6 to 8 · Active recalls (Z)
 
-- **Click:** Recalls (it lists open recalls only). Pick a row with the red Class I badge, then follow its link to the FDA source.
-- **Say:** "Recalls come from openFDA's enforcement reports and are refreshed weekly. Each one is matched to the formulary drug by name and RxNorm. Class I is the most serious; 20 are ongoing for formulary drugs. The link goes to the FDA record, so she never has to trust our copy. The checkbox shows recalls we could not match to a formulary drug, so nothing is hidden."
+- **Click:** Recalls, then the tab "All FDA recalls" (open recalls only), and set Class to "Class I". Pick a card, then follow its link to the FDA record.
+- **Say:** "Recalls come from openFDA's enforcement reports and are refreshed weekly. Each one is matched to the formulary drug by name and RxNorm. Class I is the most serious; 20 are ongoing for formulary drugs. The link goes to the FDA record, so she never has to trust our copy. This tab lists every open FDA recall, and those matched to the site's records say so, so nothing is hidden."
 - Numbers from the published database of 2026-12-11: on the formulary, 20 Class I, 543 Class II and 47 Class III recalls are ongoing. Re-read at rehearsal.
-- **The audience sees:** a recall with its drug name, class, status and source link.
+- **The audience sees:** a recall card with its class, firm, product, reason, report date and the link to the FDA record.
 
 ### 8 to 10 · Triage (Z)
 
 - **Click:** on the drill-down of one signal (not one of the two empagliflozin examples), type a note, then press Dismiss. The other two buttons are Review and Escalate.
-- Reload the page; then find the same signal on the Signals page.
+- Reload the page; then find the same signal on the Signals page (set "Triage status" to Dismissed).
 - **Say:** "Triage is hers. A dismissed signal stays dismissed after reload, and after the next pipeline run, because decisions are appended to their own table and never overwritten by a run."
 - Decisions are appended to `triage_event` in the serving database; the next run's `triage.merge` and `triage.status` carry them into the signals, and a rebuild keeps them ([A4](results/A4.md)). At rehearsal, run once after a dismissal and check it is still dismissed: on Zenish's machine no decision has gone through a run yet (2026-12-11: `results.TriageDecision` does not exist, and its checks are skipped), so this claim is not yet seen on real data.
 - **The audience sees:** the status change, kept after reload, with her note.
@@ -132,10 +133,10 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 - **Say:**
   - "The label download fetched one new version, the one we held back.
   - The daily run extracts only that version. Look at `labeltext.extract`: one version in.
-  - `changes.events` wrote one new `label_updated` event, `quality.checks` passed, and `publish.serving` put it on the Today page. Reload it."
-- The daily plan has 13 stages, the last `publish.serving`. The run took 70 to 80 s with no new label (runbook section 3); allow longer for sbt's start in front of an audience.
-- **Then run** `sbt "pipeline/runMain medsignal.run.Main run daily"` again. It ends with: `No new data: nothing to do.`
-- **The audience sees:** the stage lines with small `in=` counts; one new event on Today; a second run that does nothing.
+  - `changes.events` wrote one new `label_updated` event, `quality.checks` passed, and `publish.serving` put it on the This morning page. Reload it."
+- The daily plan has 17 stages, the last `publish.serving`. The run took 70 to 80 s with no new label (runbook section 3); allow longer for sbt's start in front of an audience.
+- **Then run** `sbt "pipeline/runMain medsignal.run.Main run daily"` again. `raw.labels` and `labeltext.extract` now show `in=0 out=0`: nothing new was read.
+- **The audience sees:** the stage lines with small `in=` counts; one new event on This morning; a second run that loads nothing.
 
 ### 15 to 16 · A failing quality check (N)
 
@@ -149,7 +150,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 - **Timing:** a daily run takes 94 to 108 s on the Apple M4 ([C3](results/C3.md)), more than this block's minute. So start it in the second terminal at 15:00, speak for half a minute, present the optimization log while it runs, and come back to the terminal for 20 seconds at about 17:00, before the backtest. Start it only after the second run of block 13 to 15 has ended: two runs must not write the same data folder at once.
 - **Say, at 15:00, while it starts:** "Checks run after the data stages and before publish: schema, row counts, keys, rejects, freshness and the extraction scores. This is a daily run with one threshold set so that no stage can meet it: the share of rejected rows it allows is below zero. It needs about a minute and a half, so we look at it again after the next block."
 - **Say, at about 17:00, on the terminal:** "The run stopped at the checks. Publish is the stage after them, so it never ran. The health page still shows the last good run, and she keeps yesterday's numbers instead of wrong ones."
-- **Click:** Pipeline health (tab 6). It reads the published database, so it shows the last published run (the one of block 13 to 15, if that run published), not the failed one. The failed results are in `data/ops/check_result`.
+- **Click:** Data health (tab 6). It reads the published database, so it shows the last published run (the one of block 13 to 15, if that run published), not the failed one. The failed results are in `data/ops/check_result`.
 - **The audience sees:** `quality.checks               failed   rejects raw.formulary: 0% of 152 rows rejected (allowed -100%)` (one such line for each stage that read rows), then `Run stopped at quality.checks. Later stages were not run.`; the health page unchanged.
 - **Not yet verified:** the lines above are how the same setting failed on 2026-12-03 with 77 formulary rows ([C5](results/C5.md)). That the health page does not show a failed run is read from the code (the page reads `check_result` from the serving database, which only publish fills); confirm both at rehearsal.
 
@@ -183,7 +184,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 - **Show:** the Summary of `docs/acceptance-report.md`.
 - **Say:**
   - "Here are the criteria we met and the ones we did not, with the numbers. Two of mine are honest misses: the interaction ranking's top 50 pairs are not named in any label, 0 against 3.1% for random pairs, because they are report clusters rather than interactions; and extraction: on labels the reader was not developed on, precision is 89.5% against a target of 90% and recall 78.6% against 75%. Pages answer in 70 ms at the 95th percentile on the real data.
-  - We left out any LLM step in the pipeline. Every labeled or unlabeled decision has to be traceable to a passage or a list of sections, and the reader is scored against a reference set, whose annotations were generated by AI, not by people. A rule-based reader gives that; it misses wording it does not know, as you saw with euglycaemic ketoacidosis."
+  - In the course version we left out any LLM step in the pipeline. Every labeled or unlabeled decision has to be traceable to a passage or a list of sections, and the reader is scored against a reference set, whose annotations were generated by AI, not by people. A rule-based reader gives that; it misses wording it does not know, as you saw with euglycaemic ketoacidosis."
 
 ## Fallbacks
 
@@ -199,7 +200,7 @@ Presenters: **N** = Nithin (FAERS, identity, signals, runs, checks, optimization
 
 | Question | Answer (at most three sentences) | Answers |
 |---|---|---|
-| Why no LLM for reading labels, and what does the rule-based reader miss? | Every decision must point to a passage or a list of sections and be scored against a checked set, and rules make that exact and repeatable. The reader misses wording outside its dictionary (for example "euglycaemic diabetic ketoacidosis") and mentions spread across sentences. A curated synonym list closes part of the first: adding 39 rows raised recall on the development labels from 76.4% to 81.6%. | Z |
+| Why no LLM for reading labels, and what does the rule-based reader miss? | The rules still decide. An AI second reader was added after the course; it only raises doubts for a pharmacist ([E11](results/E11.md)). Every decision must point to a passage or a list of sections and be scored against a checked set, and rules make that exact and repeatable. The reader misses wording outside its dictionary (for example "euglycaemic diabetic ketoacidosis") and mentions spread across sentences. A curated synonym list closes part of the first: adding 39 rows raised recall on the development labels from 76.4% to 81.6%. | Z |
 | Is a signal proof that the drug causes the reaction? | No. Reports are not proof of cause: they are unverified, duplicated, and shaped by publicity and by who reports. A signal says which pairs are reported more than expected, so the officer knows what to review. | N |
 | Why PRR with chi-square, and why rank by the lower bound of the odds ratio? | PRR of at least 2 with chi-square of at least 4 and at least 3 cases is the standard screening rule; 159,788 pairs pass it (G3). We no longer rank by the lower bound of the odds ratio: it put terms that are hardly ever reported without the drug at the top, and 1 known FDA warning in the top 100. The score is now IC025, the lower end of the 95% interval of the information component, chosen by a rule fixed before the numbers were seen: 6 known warnings in the top 100 (G4). | N |
 | How do you know the incremental result equals a full rebuild? | A two-way row comparison found no differing row in any of the seven clean and result tables: 47 quarters loaded the full way and two loaded incrementally, against a full rebuild of all 49 (C2); a test does the same with three fixture quarters loaded one by one. One caveat: a drug name is resolved once, when it first appears, so against a rebuild that resolves every name in one go 5,391 of 159,788 signal rows differ. A full rebuild removes that difference. | N |

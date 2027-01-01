@@ -113,11 +113,11 @@ The publish job copies formulary-scoped result tables to the serving database ov
 
 | Page | Shows |
 |---|---|
-| Today | Change events since the last run; freshness per source; open Class I recalls |
-| Signals | Unlabeled candidates ranked by score; filters for class and triage status |
-| Drug drill-down | Counts by quarter beside the label passage with the matched term highlighted, or the sections searched |
-| Recalls | Open recalls for formulary drugs, linked to the FDA record |
-| Pipeline health | Last run per source, row counts, rejects, check results, extraction scores |
+| This morning | In order: reactions reported but not found on the label, with what the AI reader found; active recalls; what changed since yesterday. Overdue work above; package check, pulls and setup below |
+| Signals | Unlabeled candidates ranked by score; filters for class and triage status; "AI: needs a check" marks and filter |
+| Drug drill-down | Counts by quarter beside the label passage with the matched term highlighted, or the sections searched; the AI reading side by side when published |
+| Recalls | Recalls that concern the site, and all open FDA recalls, linked to the FDA record |
+| Data health | The FDA recall feed and jobs; last run per stage, row counts, rejects, check results, extraction scores; the AI reader's scores |
 
 ## 10. Evaluation and advanced analysis
 
