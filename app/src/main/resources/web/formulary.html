@@ -18,11 +18,13 @@
 </div>
 <section class="panel">
   <h2>Upload</h2>
-  <p class="muted small">CSV with any of the columns <code>name,ndc,rxcui</code>, one drug on each line. Write NDCs with dashes or as 11 digits. Stock, lots and quantities stay in your inventory system.</p>
-  <form id="formulary-form">
-    <input type="file" id="formulary-file" accept=".csv,text/csv" aria-label="Formulary file" required>
-    <button type="submit">Upload formulary</button>
+  <p class="muted small">CSV with any of the columns <code>name,ndc,rxcui</code>, one drug on each line. Write NDCs with dashes or as 11 digits. Stock, lots and quantities stay in your inventory system. <a href="help.html#uploads">Help with files</a></p>
+  <form id="formulary-form" data-needs="pharmacist">
+    <label for="formulary-file" class="sr-only">Formulary file</label>
+    <input type="file" id="formulary-file" accept=".csv,text/csv" required>
+    <button type="submit" class="primary">Upload formulary</button>
   </form>
+  <p id="viewer-note" class="muted" hidden>Your account can read the formulary. A pharmacist uploads it.</p>
   <p id="formulary-current" class="muted" aria-live="polite">Loading…</p>
   <div id="formulary-errors"></div>
 </section>

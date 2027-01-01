@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortages · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/shortages.css">
+</head>
+<body data-page="shortages.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow" id="eyebrow">Drug shortages</p>
+    <h1 id="title">Shortages</h1>
+    <p class="lead" id="lead">What the FDA lists as short now. Lines that concern your formulary come first.</p>
+  </div>
+  <p class="actions" id="back" hidden><a href="shortages.html">Back to the shortage list</a></p>
+</div>
+
+<div id="error"></div>
+
+<form class="filters" id="name-form" role="search">
+  <label>Other products by active ingredient
+    <input type="text" id="name" maxlength="100" placeholder="e.g. vancomycin" autocomplete="off">
+  </label>
+  <button type="submit">Find products</button>
+</form>
+
+<section id="list-view" hidden>
+  <form class="filters" id="filters">
+    <label>Search the shortage list
+      <input type="text" id="q" maxlength="100" placeholder="Drug, company or NDC" autocomplete="off">
+    </label>
+    <label class="check"><input type="checkbox" id="formulary"> Only my formulary</label>
+    <label class="check"><input type="checkbox" id="discontinued"> Also products being discontinued</label>
+    <span class="count" id="count" role="status"></span>
+  </form>
+  <p class="muted small" id="as-of"></p>
+  <div id="list" aria-live="polite"></div>
+</section>
+
+<section id="alt-view" hidden>
+  <div id="alternatives" aria-live="polite"></div>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/shortages.js"></script>
+</body>
+</html>

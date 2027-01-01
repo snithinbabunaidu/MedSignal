@@ -1,0 +1,31 @@
+/* Shortages and other products: cards that stack, so that they read on a phone. */
+
+.cards { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
+.item { min-width: 0; overflow-wrap: anywhere; }
+.item.ours { border-left: 6px solid var(--rust); }
+.item .ours-why { font-weight: 600; color: var(--bad); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+.links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: var(--s-3) 0 0; }
+
+.advice { font-weight: 500; }
+.recalled { border-left: 6px solid var(--rust); }
+#alternatives h4 { margin: var(--s-4) 0 var(--s-1); font-size: var(--fs-md); }
+#alternatives .tier { border-bottom: 2px solid var(--maple); padding-bottom: var(--s-1); }
+.source { background: var(--surface-2); border-radius: var(--radius-sm); padding: var(--s-1) var(--s-4) var(--s-2); }
+
+ul.plain.products li.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--s-2) var(--s-4);
+  overflow-wrap: anywhere;
+}
+.product .what { display: flex; flex-direction: column; }
+.product .strength { font-size: var(--fs-lg); }
+.product .state p { margin: 0 0 var(--s-1); }
+ul.plain.marks li { padding: 0 0 var(--s-1); border: 0; }
+.banner button { margin-left: auto; }
+
+@media (max-width: 640px) {
+  ul.plain.products li.product { grid-template-columns: minmax(0, 1fr); }
+  .badge { white-space: normal; }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulls · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pulls.css">
+</head>
+<body data-page="pulls.html">
+<main class="pulls">
+<div id="offline" role="status"></div>
+<div id="app">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Take off the shelf</p>
+      <h1>Pulls</h1>
+    </div>
+  </div>
+  <p class="unit-pick"><label for="unit">My unit</label><select id="unit"></select></p>
+  <div id="confirmed-message" role="status"></div>
+  <h2 id="todo-title">To pull</h2>
+  <div id="todo"><p class="muted">Loading…</p></div>
+  <p><a id="print-list" hidden>Print my list</a></p>
+  <details id="done-box"><summary>Already recorded</summary><ul id="done" class="plain"></ul></details>
+  <details id="units">
+    <summary>Manage units</summary>
+    <p class="muted small">Turning a unit off keeps its history. Requests already sent to it stay until cancelled.</p>
+    <form id="add-unit" class="record">
+      <label>New unit<input type="text" id="new-unit" maxlength="80" required placeholder="ICU, ED, OR, Main pharmacy"></label>
+      <button type="submit">Add unit</button>
+    </form>
+    <ul id="unit-list" class="plain"></ul>
+    <div id="unit-error" aria-live="assertive"></div>
+  </details>
+</div>
+<div id="sheet" hidden>
+  <p class="no-print"><button type="button" class="primary" id="print">Print</button> <a href="pulls.html">Back to pulls</a></p>
+  <div id="sheets"><p class="muted">Loading…</p></div>
+</div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/case-words.js"></script>
+<script src="js/pulls.js"></script>
+</body>
+</html>

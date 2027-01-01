@@ -6,6 +6,7 @@
 <title>Recall case · MedSignal</title>
 <link rel="icon" type="image/png" href="icons/medsignal.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pulls.css">
 </head>
 <body data-page="recalls.html">
 <main>
@@ -15,33 +16,66 @@
     <h1 id="title">Loading…</h1>
     <p class="lead" id="lead"></p>
   </div>
+  <div class="actions no-print" id="links" hidden>
+    <a id="record-link">Printable record</a>
+    <a id="sheet-link">Pull sheets</a>
+    <a id="alternatives-link">Alternatives</a>
+  </div>
 </div>
-<div class="grid halves">
-  <section class="panel">
-    <h2>What is recalled</h2>
-    <p class="muted small">Check these against your own inventory system. Codes are read from the recall's text and can be incomplete, so read the text too.</p>
-    <div id="recall"></div>
+<div id="offline" role="status"></div>
+<div id="content" hidden>
+  <div class="grid halves">
+    <section class="panel">
+      <h2>What is recalled</h2>
+      <div id="recall"></div>
+    </section>
+    <section class="panel">
+      <h2>Does it affect this site?</h2>
+      <div id="site"><p class="muted">Checking…</p></div>
+    </section>
+  </div>
+
+  <section class="panel section-gap" aria-labelledby="steps-title">
+    <h2 id="steps-title">Steps</h2>
+    <ol id="path" class="steps"></ol>
+    <div id="next"></div>
+    <div id="step-error" aria-live="assertive"></div>
+    <details id="other" class="no-print">
+      <summary>Record another step</summary>
+      <div id="other-body"></div>
+    </details>
+    <p class="muted small">Nothing is erased. To correct a step, record it again: the newest assessment counts.</p>
   </section>
-  <section class="panel">
-    <h2>Record a step</h2>
-    <form id="step-form">
-      <p><label for="step">Step<br><select id="step"></select></label></p>
-      <p id="assessment-field"><label for="assessment">Does it affect us?<br><select id="assessment">
-        <option value="affects_us">Affects us</option>
-        <option value="not_us">Not us</option>
-        <option value="cannot_tell">Cannot tell</option>
-      </select></label></p>
-      <p><label for="note">Note<br><textarea id="note" rows="3" cols="40" maxlength="1000"></textarea></label></p>
-      <p class="muted small">Do not enter patient data. A step cannot be edited or removed.</p>
-      <button type="submit">Record</button>
+
+  <section class="panel section-gap" aria-labelledby="units-title">
+    <h2 id="units-title">Units</h2>
+    <p id="pull-summary" class="summary" aria-live="polite"></p>
+    <ul id="board" class="board"></ul>
+    <div id="board-error" aria-live="assertive"></div>
+    <details id="more" class="no-print" hidden>
+      <summary>Ask more units</summary>
+      <div id="more-body"></div>
+    </details>
+  </section>
+
+  <section class="panel section-gap no-print" aria-labelledby="notes-title">
+    <h2 id="notes-title">Add a note</h2>
+    <form id="note-form">
+      <label for="note">Note. Do not enter patient data.</label>
+      <textarea id="note" rows="2" maxlength="1000" required></textarea>
+      <button type="submit">Save note</button>
     </form>
-    <div id="step-error"></div>
+    <div id="note-error" aria-live="assertive"></div>
+  </section>
+
+  <section class="section-gap" aria-labelledby="history-title">
+    <h2 id="history-title">Full history</h2>
+    <div class="table-wrap"><table id="history">
+      <thead><tr><th scope="col">What</th><th scope="col">Note</th><th scope="col">By</th><th scope="col">When (your time)</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
   </section>
 </div>
-<div class="table-wrap section-gap"><table id="history">
-  <thead><tr><th scope="col">Step</th><th scope="col">Note</th><th scope="col">By</th><th scope="col">When (UTC)</th></tr></thead>
-  <tbody></tbody>
-</table></div>
 </main>
 <script src="js/common.js"></script>
 <script src="js/case-words.js"></script>

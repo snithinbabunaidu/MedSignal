@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pipeline health · MedSignal</title>
+<title>Data health · MedSignal</title>
 <link rel="icon" type="image/png" href="icons/medsignal.png">
 <link rel="stylesheet" href="css/app.css">
 </head>
@@ -12,15 +12,23 @@
 <div class="page-head">
   <div>
     <p class="eyebrow">Operations</p>
-    <h1>Pipeline health</h1>
-    <p class="lead">The last run of each stage, the data checks, and how well the label extractor scores on the checked labels.</p>
+    <h1>Data health</h1>
+    <p class="lead">Is the FDA recall list up to date here?</p>
   </div>
+  <div class="actions"><button type="button" id="refresh" data-needs="pharmacist">Check the FDA now</button></div>
 </div>
+<p class="banner" id="feed-note" role="status" hidden></p>
+<section class="tiles" id="feed" aria-label="Recall list"></section>
+<section class="panel section-gap" aria-labelledby="j-h"><h2 id="j-h">Automatic checks</h2><div id="jobs"></div></section>
+<p class="muted small section-gap" id="no-pipeline" hidden>The analysis pipeline has not run here. Recall checks do not need it.</p>
+<div id="pipeline" hidden>
+<h2 class="section-gap">Analysis pipeline</h2>
 <section class="tiles" id="tiles" aria-label="Pipeline summary"></section>
 <section class="panel" aria-labelledby="m-h"><h2 id="m-h">Last run per stage</h2><div id="metrics"><p class="muted">Loading…</p></div></section>
 <div class="grid two section-gap">
   <section class="panel" aria-labelledby="c-h"><h2 id="c-h">Checks</h2><div id="checks"></div></section>
   <section class="panel" aria-labelledby="e-h"><h2 id="e-h">Extraction scores</h2><div id="scores"></div></section>
+</div>
 </div>
 </main>
 <script src="js/common.js"></script>
