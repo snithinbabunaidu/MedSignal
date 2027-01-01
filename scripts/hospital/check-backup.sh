@@ -26,8 +26,10 @@ for t in $EVENT_TABLES; do
   live="$(rows_of medsignal "$t")" || die "could not count $t in the live database"
   if [ "$back" = - ] && [ "$live" = - ]; then
     result="not in this install"
+  elif [ "$back" = - ] && [ "$live" = 0 ]; then
+    result="ok, empty table of a newer version"
   elif [ "$back" = - ]; then
-    result="FAIL: table is not in the backup"
+    result="FAIL: table is not in the backup, make a new one"
     failed=1
   elif [ "$live" = - ]; then
     result="FAIL: table is gone from the live database"
