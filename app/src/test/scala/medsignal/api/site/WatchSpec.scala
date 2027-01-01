@@ -83,3 +83,13 @@ class WatchSpec extends AnyFlatSpec with Matchers:
     found.map(r => (r.recallNumber, r.drugs)) shouldBe
       List(("D-2", List("metformin")), ("D-1", List("metformin", "sitagliptin")))
   }
+
+  // D-0279-2017 writes "Pyridoxine HCL"
+  it should "find a drug whose salt the recall writes another way" in {
+    val open = Seq(notice("D-0279-2017", "Pyridoxine HCL 100 mg/ml, (30 ML).  Compounded"))
+    for name <- List("Pyridoxine Hydrochloride", "pyridoxine HCl", "Pyridoxine") do
+      withClue(name)(
+        Watch.recalls(Seq(line(name = Some(name))), open, Nil).map(_.recallNumber) shouldBe
+          List("D-0279-2017")
+      )
+  }

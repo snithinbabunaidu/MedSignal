@@ -11,6 +11,7 @@ import doobie.implicits.*
 import doobie.implicits.javatimedrivernative.*
 import io.circe.Codec
 import medsignal.api.{Database, Respond, RouteGroup}
+import medsignal.api.auth.Identity
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.circe.CirceEntityDecoder.*
 import org.http4s.dsl.io.*
@@ -118,7 +119,7 @@ object SiteRoutes extends RouteGroup:
     yield upload
 
   private def upload(xa: Transactor[IO], request: UploadRequest, clock: Clock) =
-    SiteLists.formulary(request.csv) match
+    IO.blocking(SiteLists.formulary(request.csv)).flatMap {
       case Left(errors) =>
         Respond.json(
           Status.BadRequest,
@@ -130,6 +131,7 @@ object SiteRoutes extends RouteGroup:
             .transact(xa)
             .flatMap(Respond.json(Status.Created, _))
         )
+    }
 
   private def guarded(response: IO[org.http4s.Response[IO]]) =
     response.handleErrorWith { e =>
@@ -152,7 +154,8 @@ object SiteRoutes extends RouteGroup:
     case request @ POST -> Root / "api" / "site" / Formulary =>
       request.attemptAs[UploadRequest].value.flatMap {
         case Left(_)     => Respond.error(Status.BadRequest, "body must be {user, fileName, csv}")
-        case Right(body) =>
+        case Right(sent) =>
+          val body = sent.copy(user = Identity.name(request, sent.user))
           refusal(body) match
             case Some(message) => Respond.error(Status.BadRequest, message)
             case None          => upload(xa, body, clock)

@@ -14,6 +14,7 @@ object Csv:
     val cell = new StringBuilder
     var cells = Vector.empty[String]
     var quoted = false
+    var blank = true // nothing but spaces in `cell`; asking the cell itself each time is slow
     var line = 1
     var startLine = 1
     var i = 0
@@ -21,6 +22,11 @@ object Csv:
     def endCell(): Unit =
       cells :+= cell.toString
       cell.clear()
+      blank = true
+
+    def add(c: Char): Unit =
+      cell += c
+      if c > ' ' then blank = false
 
     def endRecord(): Unit =
       endCell()
@@ -31,13 +37,13 @@ object Csv:
       val c = s.charAt(i)
       if quoted then
         if c == '"' && i + 1 < s.length && s.charAt(i + 1) == '"' then
-          cell += '"'
+          add('"')
           i += 1
         else if c == '"' then quoted = false
         else
           if c == '\n' then line += 1
-          cell += c
-      else if c == '"' && cell.toString.trim.isEmpty then
+          add(c)
+      else if c == '"' && blank then
         cell.clear()
         quoted = true
       else if c == ',' then endCell()
@@ -45,7 +51,7 @@ object Csv:
         endRecord()
         line += 1
         startLine = line
-      else if c != '\r' then cell += c
+      else if c != '\r' then add(c)
       i += 1
 
     if quoted then Left(s"a quoted field starting on line $startLine is never closed")
