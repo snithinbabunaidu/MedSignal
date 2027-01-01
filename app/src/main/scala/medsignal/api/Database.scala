@@ -2,13 +2,18 @@ package medsignal.api
 
 import java.sql.DriverManager
 
+import scala.concurrent.duration.*
+
 import cats.effect.{IO, Resource}
 import cats.syntax.all.*
+import com.zaxxer.hikari.HikariConfig
 import doobie.*
+import doobie.hikari.HikariTransactor
 import doobie.implicits.*
 
 object Database:
 
+  /** A connection of its own for every transaction: for tests and one-off tools. The app uses `pool`. */
   def transactor(config: AppConfig): Transactor[IO] =
     Transactor.fromDriverManager[IO](
       driver = driverFor(config.url),
@@ -18,10 +23,43 @@ object Database:
       logHandler = None
     )
 
-  /** Holds one idle connection to an H2 file database while the app runs. Each request opens its own
-    * connection, and H2 closes a database when its last connection closes, so without this a request that
-    * arrives alone re-opens the whole file (about 300 ms on the full formulary, measured in A5). The publish
-    * job still reaches the file through `AUTO_SERVER`. Other databases need nothing.
+  val PoolSize: Int = 10
+
+  /** How long a request waits for a free or new connection before it fails. */
+  val ConnectionTimeout: FiniteDuration = 10.seconds
+
+  /** The pool's settings. On PostgreSQL the socket also times out, so that a database that stops answering
+    * cannot hold a connection for ever.
+    */
+  def poolSettings(config: AppConfig): HikariConfig =
+    val settings = new HikariConfig()
+    settings.setPoolName("medsignal")
+    settings.setDriverClassName(driverFor(config.url))
+    settings.setJdbcUrl(config.url)
+    settings.setUsername(config.user)
+    settings.setPassword(config.password)
+    settings.setMaximumPoolSize(PoolSize)
+    settings.setMinimumIdle(2)
+    settings.setConnectionTimeout(ConnectionTimeout.toMillis)
+    settings.setValidationTimeout(5.seconds.toMillis)
+    settings.setIdleTimeout(10.minutes.toMillis)
+    settings.setMaxLifetime(30.minutes.toMillis)
+    if config.url.startsWith("jdbc:postgresql:") then
+      settings.addDataSourceProperty("connectTimeout", "10")
+      settings.addDataSourceProperty("socketTimeout", "120")
+      settings.addDataSourceProperty("tcpKeepAlive", "true")
+    settings
+
+  /** A pool of connections, closed when the resource is released. */
+  def pool(config: AppConfig): Resource[IO, Transactor[IO]] =
+    Resource
+      .eval(IO(poolSettings(config)))
+      .flatMap(settings => HikariTransactor.fromHikariConfig[IO](settings, None))
+
+  /** Holds one idle connection to an H2 file database while the app runs. Without a pool each request opens
+    * its own connection, and H2 closes a database when its last connection closes, so without this a request
+    * that arrives alone re-opens the whole file (about 300 ms on the full formulary, measured in A5). The
+    * publish job still reaches the file through `AUTO_SERVER`. Other databases need nothing.
     */
   def keepOpen(config: AppConfig): Resource[IO, Unit] =
     if !config.url.startsWith("jdbc:h2:file:") then Resource.unit
