@@ -6,6 +6,7 @@ import java.time.{Instant, ZoneOffset}
 import cats.syntax.all._
 import medsignal.common.{Cadence, Delta, RunContext, RunMetric, Settings, Stage, StageResult, Tables}
 import org.apache.spark.sql.SparkSession
+import org.slf4j.LoggerFactory
 
 /** The stage `quality.checks`: runs every check, appends every result to `check_result`, then fails the run
   * when a check failed. It runs after the data stages and before publishing, so bad data stops here.
@@ -26,6 +27,8 @@ class QualityStage(settings: () => Either[String, QualitySettings], clock: () =>
 
   val cadences: Set[Cadence] = Set(Cadence.Daily, Cadence.Weekly, Cadence.Quarterly, Cadence.Full)
 
+  private val log = LoggerFactory.getLogger(classOf[QualityStage])
+
   def run(ctx: RunContext): StageResult = {
     implicit val spark: SparkSession = ctx.spark
     import spark.implicits._
@@ -43,19 +46,20 @@ class QualityStage(settings: () => Either[String, QualitySettings], clock: () =>
     val resultPath = Tables.ops(QualityStage.ResultTable)
     val previous = Checks.previousRowCounts(Delta.readOrEmpty[CheckResult](resultPath), ctx.runId)
     val metrics = Delta.readOrEmpty[RunMetric](Tables.ops(Checks.MetricsTable))
-    val scores =
-      Some(Tables.ops(Checks.ScoreTable))
-        .filter(Delta.exists)
-        .map(path => spark.read.format("delta").load(path))
+    def stored(name: String) =
+      Some(Tables.ops(name)).filter(Delta.exists).map(path => spark.read.format("delta").load(path))
+    val scores = stored(Checks.ScoreTable)
 
     val results =
       tables.flatMap { case (spec, path) => tableChecks(run, spec, path, previous, limits.rowCount) } ++
         Checks.rejects(run, metrics, limits.rejects) ++
         Checks.freshness(run, metrics, limits.maxAgeDays, now.atZone(ZoneOffset.UTC).toLocalDate) ++
-        Checks.extraction(run, scores, limits.extraction)
+        Checks.extraction(run, scores, limits.extraction) ++
+        Checks.ai(run, stored(Checks.AiReadTable), stored(Checks.AiScoreTable), limits.ai)
 
     // every result is written, passes included, before the run is failed
     Delta.append(results.toDS(), resultPath)
+    results.filter(_.warned).foreach(r => log.warn(s"$name: ${r.line}"))
 
     val failures = results.filter(_.failed)
     if (failures.nonEmpty) throw new QualityCheckFailed(failures)
