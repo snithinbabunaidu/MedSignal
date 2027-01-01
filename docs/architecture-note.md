@@ -49,7 +49,7 @@ Objects link by `rxcui`, the RxNorm ingredient identifier; a recall or a change 
 
 ## 4. What we chose not to do
 
-- **No LLM or other AI step.** A rule-based reader matches a reaction dictionary with negation rules and stores the passage and offsets, so every result can be checked.
+- **No LLM in the pipeline.** A rule-based reader matches a reaction dictionary with negation rules and stores the passage and offsets, so every result can be checked. An LLM second reader was added after the course and is run by hand ([E11](results/E11.md)).
 - **No streaming.** The fastest source changes daily.
 - **No user accounts.** The officer types a name, which is stored with each triage decision.
 - **No case-level rows in results.** The app never shows a single report, and aggregates keep serving small.

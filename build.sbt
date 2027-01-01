@@ -105,6 +105,7 @@ lazy val pipeline = (project in file("pipeline"))
       "com.typesafe" % "config" % configV,
       "com.h2database" % "h2" % h2V,
       "org.postgresql" % "postgresql" % postgresV,
+      "com.anthropic" % "anthropic-java" % "3.27.0",
       "org.scalatest" %% "scalatest" % scalatestV % Test,
       "org.scalatestplus" %% "scalacheck-1-16" % scalacheck116V % Test,
       "org.typelevel" %% "cats-laws" % catsV % Test,

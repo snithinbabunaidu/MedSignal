@@ -60,7 +60,7 @@ The app reads the serving database that the last stage of every run, `publish.se
 
 ## How it works
 
-FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, with no LLM or other AI step, so every result stores the sentence it came from. A publish step copies the formulary's results into a small database that an http4s API and six web pages read.
+FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, so every result stores the sentence it came from. An optional LLM second reader is run by hand and is not part of the pipeline ([E11](docs/results/E11.md)). A publish step copies the formulary's results into a small database that an http4s API and six web pages read.
 
 ```mermaid
 flowchart LR

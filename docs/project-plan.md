@@ -23,7 +23,7 @@ The plan is ordered by dependency, not by date. A phase starts when the phase be
 
 ### Out of scope
 
-- Any LLM or other AI integration.
+- Any LLM or other AI integration. Changed after the course: see [E11](results/E11.md).
 - Streaming. The fastest source updates daily, so batch runs are enough.
 - User accounts and access control in the app.
 - PubMed case reports.
