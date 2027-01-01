@@ -4,7 +4,7 @@ import scala.util.{Try, Using}
 
 import medsignal.publish.ServingDb
 import org.apache.spark.sql.{Dataset, SparkSession}
-import org.apache.spark.sql.functions.col
+import org.apache.spark.sql.functions.{col, lit}
 import org.slf4j.LoggerFactory
 
 /** Reads the one serving table the application writes: `triage_event`, every decision ever made. The
@@ -40,8 +40,8 @@ object TriageEventReader {
     if (!tableExists(url, user, password)) {
       log.info(s"no $Table table in the serving database yet: no triage decisions to read")
       spark.emptyDataset[TriageDecision]
-    } else
-      spark.read
+    } else {
+      val events = spark.read
         .format("jdbc")
         .option("url", url)
         .option("dbtable", Table)
@@ -49,6 +49,10 @@ object TriageEventReader {
         .option("password", password)
         .option("driver", ServingDb.driverFor(url))
         .load()
+      // a database the application has not opened since cases were stored has no such column
+      val cases =
+        if (events.columns.exists(_.equalsIgnoreCase("cases"))) col("cases") else lit(null)
+      events
         .select(
           col("event_id").cast("string").as("eventId"),
           col("rxcui").cast("string").as("rxcui"),
@@ -56,8 +60,10 @@ object TriageEventReader {
           col("decision").cast("string").as("decision"),
           col("note").cast("string").as("note"),
           col("user_name").cast("string").as("user"),
-          col("decided_at").cast("timestamp").as("decidedAt")
+          col("decided_at").cast("timestamp").as("decidedAt"),
+          cases.cast("long").as("cases")
         )
         .as[TriageDecision]
+    }
   }
 }

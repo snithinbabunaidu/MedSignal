@@ -94,5 +94,15 @@ class SignalsRoutesSpec extends ApiSpecBase:
       (one.rxcui, one.term, Some(2))
     )
     signals("?queue=all").length should be > 1
+    // a dismissed signal has left the queue, so asking for dismissed signals lists them all
+    val other = signals("?queue=all").map(_.signal).find(_.term != one.term).get
+    sql(
+      "INSERT INTO triage_event (event_id, rxcui, term, decision, user_name, decided_at) VALUES " +
+        s"('q5', '${other.rxcui}', '${other.term.replace("'", "''")}', 'dismiss', 'nb', CURRENT_TIMESTAMP)"
+    )
+    signals("?status=dismiss").map(r => (r.signal.rxcui, r.signal.term)) should contain(
+      (other.rxcui, other.term)
+    )
+    sql("DELETE FROM triage_event WHERE event_id = 'q5'")
     sql("DELETE FROM signal_priority")
   }

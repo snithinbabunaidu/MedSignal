@@ -9,12 +9,13 @@ import medsignal.signals.category.{TermCategory, TermCategoryStage}
 import medsignal.signals.flags.{PairFlag, PairFlagStage}
 import medsignal.signals.group.TermGroups
 import medsignal.signals.signal.{Signal, SignalStage}
+import medsignal.triage.{TriageDecision, TriageMergeStage, TriageStatus}
 import org.apache.spark.sql.SparkSession
 import org.apache.spark.sql.functions.{broadcast, coalesce, col, lit, max}
 import org.slf4j.LoggerFactory
 
 /** Puts the signals of `results.Signal` in tiers and picks the default review queue. It reads the label
-  * status, so it runs after it.
+  * status, so it runs after it, and the triage decisions, so it runs after `triage.merge`.
   *
   * The important medical events are read from `<dataDir>/reference/important_medical_events.csv` (one column,
   * `term`), which each pharmacy supplies: the published list is written in MedDRA terms, so it is not part of
@@ -54,14 +55,20 @@ final class PriorityStage extends Stage {
           coalesce(col("seriousShare"), lit(0.0)).as("seriousShare"),
           coalesce(col("growth4q"), lit(0.0)).as("growth4q"),
           col("firstFlaggedQuarter"),
-          coalesce(col("score"), lit(0.0)).as("score")
+          coalesce(col("score"), lit(0.0)).as("score"),
+          col("a").as("cases")
         )
         .as[Candidate]
         .collect()
         .toSeq
       val latest = Option(signals.agg(max(col("firstFlaggedQuarter"))).as[String].head())
       val groups = TermGroups.load()
-      val ranked = Priority.rank(candidates, important().map(groups.of), latest, settings)
+      val decided = TriageStatus
+        .latest(Delta.readOrEmpty[TriageDecision](TriageMergeStage.Path))
+        .collect()
+        .map(d => (d.rxcui, d.term) -> Decided(d.decision, d.cases))
+        .toMap
+      val ranked = Priority.rank(candidates, important().map(groups.of), latest, settings, decided)
       Delta.overwrite(ranked.toDS().coalesce(1), Path)
       val queued = ranked.count(_.queued)
       log.info(

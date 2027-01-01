@@ -73,6 +73,29 @@ class TriageMergeStageSpec extends AnyFlatSpec with Matchers with TriageFixture 
       Seq(("e1", "X"), ("e2", "X"), ("e3", "Y"), ("e5", "Z"))
   }
 
+  it should "store the cases of a decision, also for a table that was stored without them" in {
+    val db = databaseWithEvents("a4_merge_cases")
+    stage(db).run(testContext())
+    spark.read
+      .format("delta")
+      .load(TriageMergeStage.Path)
+      .drop("cases")
+      .write
+      .format("delta")
+      .mode("overwrite")
+      .option("overwriteSchema", "true")
+      .save(TriageMergeStage.Path)
+    execute(
+      db,
+      "ALTER TABLE triage_event ADD COLUMN cases BIGINT",
+      "UPDATE triage_event SET cases = 12 WHERE event_id = 'e2'"
+    )
+
+    stage(db).run(testContext()).rowsOut shouldBe 1L
+
+    storedDecisions.map(d => (d.eventId, d.cases)) shouldBe Seq(("e1", None), ("e2", Some(12L)), ("e3", None))
+  }
+
   it should "fail with a message naming the database when it cannot be reached" in {
     // IFEXISTS makes H2 refuse to create the file, so the connection fails
     val db = ServingDb(s"jdbc:h2:file:${dataDir.resolve("absent/serving")};IFEXISTS=TRUE", "sa", "")
