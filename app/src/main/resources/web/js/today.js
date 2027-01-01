@@ -1,8 +1,9 @@
+// The signal summary of the home page: headline figures, changes of the last run and open Class I recalls.
+// Shown only when signals are published; js/home.js calls `SignalsToday.show` when the section is opened.
 "use strict";
-(async () => {
+
+const SignalsToday = (() => {
   const M = MedSignal, { el } = M;
-  M.header("index.html");
-  document.getElementById("disclaimer").append(M.disclaimer());
 
   const KINDS = [
     ["new_signal", "New signals"],
@@ -23,12 +24,11 @@
     }
   }
 
-  async function changes() {
-    const box = M.clear(document.getElementById("changes"));
+  async function changes(box) {
     const events = await M.getJson("/api/changes");
+    M.clear(box);
     if (events.length === 0) {
-      box.append(M.empty("No changes since the last run.",
-        "New signals, label updates and recalls are listed here after a pipeline run finds a difference from the run before it."));
+      box.append(M.empty("No changes since the last run."));
       return;
     }
     box.append(el("p", { class: "small muted", text: `Run of ${events[0].runDate}` }));
@@ -43,48 +43,51 @@
     }
   }
 
-  async function freshness() {
-    const box = M.clear(document.getElementById("freshness"));
-    const health = await M.getJson("/api/health");
-    if (health.metrics.length === 0) {
-      box.append(M.empty("No pipeline run recorded yet.", "Each stage writes its row counts and the date of its newest data when it runs."));
-      return health;
-    }
-    const rows = health.metrics.filter(m => m.newestSourceDate || m.stage.startsWith("raw."));
-    box.append(el("div", { class: "table-wrap" }, el("table", { class: "compact" }, [
-      el("thead", {}, el("tr", {}, [el("th", { scope: "col", text: "Stage" }), el("th", { scope: "col", text: "Newest data" }), el("th", { scope: "col", text: "Last run" })])),
-      el("tbody", {}, (rows.length ? rows : health.metrics).map(m => el("tr", {}, [
-        el("td", { text: m.stage }), el("td", { text: m.newestSourceDate ?? "–" }), el("td", { class: "num nowrap", text: M.when(m.recordedAt) }),
-      ]))),
-    ])));
-    return health;
-  }
-
-  async function classOne() {
-    const box = M.clear(document.getElementById("class1"));
+  async function classOne(box) {
     const recalls = (await M.getJson("/api/recalls?status=open")).filter(r => r.classification === "Class I");
+    M.clear(box);
     if (recalls.length === 0) {
-      box.append(M.empty("No open Class I recalls.",
-        "Class I is the FDA's most serious recall class. Open recalls of every class are on the Recalls page."));
+      box.append(M.empty("No open Class I recalls are listed."));
       return;
     }
-    box.append(el("ul", { class: "plain" }, recalls.map(r => el("li", {}, [
+    box.append(el("ul", { class: "plain" }, recalls.slice(0, 20).map(r => el("li", {}, [
       M.classBadge("Class I"), " ",
       r.rxcui ? M.drugLink(r.rxcui, null, r.productText || r.recallNumber) : (r.productText || r.recallNumber),
       el("div", { class: "small muted", text: `${r.reason ?? ""} · ${r.firm ?? ""} · reported ${r.reportDate}` }),
     ]))));
   }
 
-  // the headline tiles need the overview; the health answer only fills two of them, so its failure is not one here
-  async function tiles(healthAnswer) {
-    const box = document.getElementById("tiles");
+  async function tiles(box) {
     const overview = await M.getJson("/api/insights/overview");
-    const health = await healthAnswer.catch(() => null);
+    let health = null;
+    try { health = await M.getJson("/api/health"); } catch (e) { health = null; }
     M.clear(box).append(...Summary.tiles(overview, health, false));
   }
 
-  const healthAnswer = freshness();
-  const results = await Promise.allSettled([changes(), classOne(), healthAnswer, tiles(healthAnswer)]);
-  const failed = results.find(r => r.status === "rejected");
-  if (failed) M.showError(failed.reason);
+  /** Builds the summary inside `container` and loads it. */
+  async function show(container) {
+    const tileBox = el("section", { class: "tiles six", "aria-label": "Signal figures" });
+    const changeBox = el("div", {}, el("p", { class: "muted", text: "Loading…" }));
+    const recallBox = el("div", {}, el("p", { class: "muted", text: "Loading…" }));
+    M.clear(container).append(
+      M.disclaimer(),
+      tileBox,
+      el("div", { class: "grid halves" }, [
+        el("section", { class: "panel" }, [
+          el("div", { class: "panel-head" }, [el("h2", { text: "Changes since the last run" }), el("a", { class: "panel-link", href: "signals.html", text: "All signals" })]),
+          changeBox,
+        ]),
+        el("section", { class: "panel" }, [
+          el("div", { class: "panel-head" }, [el("h2", { text: "Open Class I recalls, all drugs" }), el("a", { class: "panel-link", href: "insights.html", text: "All insights" })]),
+          recallBox,
+        ]),
+      ]));
+    const parts = [tiles(tileBox), changes(changeBox), classOne(recallBox)];
+    const results = await Promise.allSettled(parts);
+    [changeBox, recallBox].forEach((box, i) => {
+      if (results[i + 1].status === "rejected") M.clear(box).append(M.empty("This could not be loaded.", M.errorText(results[i + 1].reason)));
+    });
+  }
+
+  return { show };
 })();

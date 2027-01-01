@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="help.html">
+<main class="help">
+<div class="page-head">
+  <div>
+    <h1>Help</h1>
+    <p class="lead">Short answers, by task.</p>
+  </div>
+</div>
+<nav class="panel section-gap no-print" aria-label="Help topics">
+  <ul class="plain">
+    <li><a href="#recall">A recall arrives</a></li>
+    <li><a href="#check">Check a package</a></li>
+    <li><a href="#answers">What the three answers mean</a></li>
+    <li><a href="#pulls">Units and pulls</a></li>
+    <li><a href="#surveyor">Showing a surveyor</a></li>
+    <li><a href="#uploads">Uploading files</a></li>
+    <li><a href="#data">Where the data comes from, and its limits</a></li>
+  </ul>
+</nav>
+
+<section class="panel section-gap" id="recall">
+  <h2>A recall arrives</h2>
+  <ol>
+    <li>Open <a href="index.html">Home</a>. Recalls that concern you are listed under “Needs action now”, the most serious first.</li>
+    <li>Choose “Open case”. Read the recall text, not only the summary.</li>
+    <li>Record your assessment: it affects you, it does not, or you cannot tell.</li>
+    <li>Look for the stock in your own system and on the shelves. Ask units to pull it.</li>
+    <li>Record what you did: pulled, people told, returned, replaced. Then close the case.</li>
+  </ol>
+  <p>Nothing you record is changed or deleted later. To correct a step, record a new one.</p>
+</section>
+
+<section class="panel section-gap" id="check">
+  <h2>Check a package</h2>
+  <ol>
+    <li>Put the cursor in “Check a package” on <a href="index.html">Home</a> or open <a href="scan.html">Check a package</a>.</li>
+    <li>Scan the barcode, or type the NDC from the label.</li>
+    <li>Give the lot number when asked. Without it the answer is often “Cannot tell”.</li>
+    <li>Read the answer and the words of the recall it rests on.</li>
+  </ol>
+</section>
+
+<section class="panel section-gap" id="answers">
+  <h2>What the three answers mean, and do not mean</h2>
+  <dl>
+    <dt><span class="answer answer-affected">Affected</span></dt>
+    <dd>The recall names this product, and this lot or all lots. Take the stock out of use and follow the recall.</dd>
+    <dt><span class="answer answer-cannot_tell">Cannot tell</span></dt>
+    <dd>A recall may include it, but the words do not settle it: no lot was given, a lot range, or no readable code. Read the recall text. Until you know, treat the stock as possibly recalled.</dd>
+    <dt><span class="answer answer-no_match">No match found</span></dt>
+    <dd>Nothing was found in the recall data on that date. <strong>It does not mean the product is safe.</strong> A newer recall, a supplier notice or a code that could not be read may still apply.</dd>
+  </dl>
+</section>
+
+<section class="panel section-gap" id="pulls">
+  <h2>Units and pulls</h2>
+  <ul>
+    <li>A unit is a ward, clinic or store room that holds stock. Add yours once on <a href="pulls.html">Pulls</a>.</li>
+    <li>On a recall case, ask units to pull the stock. Each request is a pull with a due time.</li>
+    <li>The unit confirms how many it removed. Enter 0 when it looked and found none: that is an answer too.</li>
+    <li>A pull with no confirmation stays on Home until somebody confirms or cancels it.</li>
+  </ul>
+</section>
+
+<section class="panel section-gap" id="surveyor">
+  <h2>Showing a surveyor</h2>
+  <ul>
+    <li>Open <a href="reports.html">Reports</a> for the report of one recall, or for the packet of a month.</li>
+    <li>It shows when the recall was seen, who assessed it, which units confirmed and when the case was closed.</li>
+    <li>Print it, or save it as a PDF from the print window.</li>
+    <li>The report states what was recorded here. Keep supplier and returns paperwork with it.</li>
+  </ul>
+</section>
+
+<section class="panel section-gap" id="uploads">
+  <h2>Uploading files</h2>
+  <ul>
+    <li><strong>Formulary</strong> (<a href="formulary.html">Formulary</a>): a CSV file with any of <code>name,ndc,rxcui</code>, one drug on each line. Each upload replaces the list.</li>
+    <li><strong>Purchases</strong> (<a href="purchases.html">Purchases</a>): follow the columns shown on that page. Lot numbers make answers much more exact.</li>
+    <li>Write NDCs with dashes, or as 11 digits. Spreadsheets drop leading zeros: format the column as text before saving.</li>
+    <li>Never upload patient data. Files with other columns are refused.</li>
+    <li>When a file is refused, the list in use does not change. Fix the lines named and upload again.</li>
+  </ul>
+</section>
+
+<section class="panel section-gap" id="data">
+  <h2>Where the data comes from, and its limits</h2>
+  <ul>
+    <li>Recalls come from openFDA drug enforcement reports. The FDA publishes them <strong>weekly</strong>, after a recall is classified, so a recall can be days or weeks old before it appears.</li>
+    <li>Early notices are FDA announcements made before classification. Not every recall has one.</li>
+    <li>NDCs and lot numbers are <strong>read from free text</strong> in the recall. The list can be incomplete or wrong. The recall text is what counts.</li>
+    <li>Only what you upload is matched. A drug or a lot that is missing from your files is not found.</li>
+    <li><strong>Always follow supplier, wholesaler and manufacturer notices too.</strong> This tool does not replace them.</li>
+  </ul>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/help.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Sign-in and admin pages, on the tokens of app.css. */
+
+.field { display: flex; flex-direction: column; gap: var(--s-1); margin-bottom: var(--s-4); }
+.field label { font-weight: 600; font-size: var(--fs-sm); }
+.field .hint { margin: 0; color: var(--ink-3); font-size: var(--fs-xs); }
+.field input, .field select, .row-actions button, td select {
+  min-height: 40px;
+}
+.field input, .field select { width: 100%; font-size: var(--fs-lg); }
+input[type="password"] {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+input[type="password"]:hover, input[type="password"]:focus { border-color: var(--accent-ring); }
+
+body.sign-in main { max-width: 27rem; padding: var(--s-6) var(--s-4); }
+.sign-brand { display: flex; align-items: center; gap: var(--s-3); font-weight: 600; font-size: 1.2rem; }
+.sign-brand img { border-radius: 10px; }
+.sign-card h1 { font-size: var(--fs-xl); margin-bottom: var(--s-2); }
+.sign-card label.check { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-4); font-size: var(--fs-sm); }
+button.wide { width: 100%; min-height: 44px; }
+.sign-foot { margin: var(--s-4) 0 0; }
+
+.block { display: block; }
+.row-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+tr.disabled-user td:first-child strong { text-decoration: line-through; }
+
+dialog#confirm-dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: var(--s-5);
+  background: var(--surface);
+  color: var(--ink);
+}
+dialog#confirm-dialog::backdrop { background: rgba(55, 47, 54, 0.45); }
+.dialog-actions { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+
+/* on a phone each row becomes a card with its column names */
+@media (max-width: 700px) {
+  table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+  table.cards tr { padding: var(--s-2) 0; border-bottom: 1px solid var(--line-strong); }
+  table.cards td { border: 0; padding: var(--s-1) var(--s-3); white-space: normal; }
+  table.cards td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: var(--fs-xs); }
+}

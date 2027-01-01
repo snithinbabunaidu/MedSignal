@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a package · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/scan.css">
+</head>
+<body data-page="scan.html">
+<main class="scan">
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Check a package</p>
+    <h1>Scan or type a code</h1>
+    <p class="lead">Scan the barcode on the package, or type its NDC, and press Enter.</p>
+  </div>
+</div>
+
+<form id="check-form" class="panel" novalidate>
+  <label for="code">Barcode or NDC</label>
+  <input id="code" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="300" placeholder="Scan now, or type 0409-1234-01" autofocus>
+  <div class="scan-extra">
+    <label for="lot">Lot<input id="lot" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="300" placeholder="If the barcode has none"></label>
+    <label for="name">Drug name<input id="name" type="text" autocomplete="off" spellcheck="false" maxlength="300" placeholder="Optional"></label>
+  </div>
+  <div class="scan-buttons">
+    <button type="submit">Check</button>
+    <button type="button" id="camera-start" hidden>Use the camera</button>
+  </div>
+  <p class="muted small" id="camera-note" hidden></p>
+  <div id="camera" hidden>
+    <video id="video" muted playsinline aria-label="Camera view. Point it at the barcode."></video>
+    <p class="small">Point the camera at the barcode.</p>
+    <button type="button" id="camera-stop">Stop the camera</button>
+  </div>
+</form>
+
+<p class="visually-hidden" id="announce" role="status" aria-live="assertive"></p>
+<div id="result" class="section-gap"></div>
+
+<section class="panel section-gap">
+  <h2>This session's checks</h2>
+  <ul id="history" class="scan-history"></ul>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/scan.js"></script>
+</body>
+</html>

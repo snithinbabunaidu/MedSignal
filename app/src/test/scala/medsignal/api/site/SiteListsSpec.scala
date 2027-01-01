@@ -14,6 +14,13 @@ class SiteListsSpec extends AnyFlatSpec with Matchers:
     read.map(_.map(_.cells.toList)) shouldBe Right(Vector(List("name", "ndc"), List("a, \"b\"", "1")))
   }
 
+  it should "read a cell full of quotes in a moment" in {
+    val cell = "a" + "\"" * 2000000
+    val started = System.nanoTime()
+    Csv.parse(s"name\n$cell\n").map(_.size) shouldBe Right(2)
+    (System.nanoTime() - started) / 1000000000L should be < 5L
+  }
+
   behavior of "ndc"
 
   it should "read each dashed form and 11 digits" in {

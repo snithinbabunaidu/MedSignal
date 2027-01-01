@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchases · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/recalls.css">
+</head>
+<body data-page="purchases.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Your purchases</p>
+    <h1>Purchases</h1>
+    <p class="lead">Upload the purchase file of any wholesaler. Recalls are then checked against what you bought.</p>
+  </div>
+  <div class="actions"><a class="btn-link" href="recalls.html">See recalls</a></div>
+</div>
+
+<section class="panel">
+  <h2>Upload a file</h2>
+  <p class="small">A CSV with an NDC column. Description, lot, invoice date, quantity and supplier are used when present. Dates are read as yyyy-mm-dd or month/day/year. Export NDC and lot as text.</p>
+  <p class="small"><strong>No patient data.</strong> A file with patient columns is refused.</p>
+  <label class="drop" id="drop" for="file">
+    <strong>Drop the CSV here</strong>
+    <span>or choose a file</span>
+    <input type="file" id="file" accept=".csv,text/csv">
+  </label>
+  <p><button type="button" id="template">Download a template CSV</button></p>
+</section>
+
+<div id="message" aria-live="polite"></div>
+
+<section class="panel section-gap" id="preview" hidden>
+  <h2 id="preview-title">Check before you add it</h2>
+  <p id="preview-counts"></p>
+  <div id="preview-errors"></div>
+  <h3>Columns read</h3>
+  <ul class="plain small" id="mapping"></ul>
+  <p class="small muted" id="ignored"></p>
+  <h3>First lines</h3>
+  <div class="table-wrap"><table id="preview-rows">
+    <thead><tr><th scope="col">Line</th><th scope="col">NDC</th><th scope="col">Description</th><th scope="col">Lot</th><th scope="col">Date</th><th scope="col">Quantity</th><th scope="col">Supplier</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="confirm">
+    <button type="button" class="primary" id="confirm">Add to purchase history</button>
+    <button type="button" id="cancel">Cancel</button>
+  </p>
+</section>
+
+<section class="panel section-gap">
+  <h2>Purchase history</h2>
+  <p id="summary">Loading…</p>
+  <div class="table-wrap"><table id="uploads">
+    <thead><tr><th scope="col">File</th><th scope="col">By</th><th scope="col">When (UTC)</th><th scope="col">Lines</th><th scope="col">Added</th><th scope="col">Already on file</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="muted small">The history only grows. The same line uploaded again is not counted twice.</p>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/purchases.js"></script>
+</body>
+</html>

@@ -12,8 +12,49 @@
   const num = v => (v === null || v === undefined ? "–" : Number(v).toLocaleString("en-US"));
   const tone = status => (status === "pass" ? "pass" : status === "fail" ? "fail" : "skipped");
 
+  const JOBS = { "recall-feed": "FDA recalls", "early-notices": "Early notices on fda.gov", shortages: "FDA drug shortages", alerts: "Matching with your purchases" };
+  const every = minutes => (minutes % 60 === 0 ? `every ${minutes === 60 ? "hour" : `${minutes / 60} hours`}` : `every ${minutes} minutes`);
+
+  async function showFeed() {
+    const [feed, jobs] = await Promise.all([M.getJson("/api/feed"), M.getJson("/api/jobs")]);
+    const note = document.getElementById("feed-note");
+    note.textContent = feed.message;
+    note.classList.toggle("note", !feed.stale && feed.recalls > 0);
+    note.hidden = false;
+    M.clear(document.getElementById("feed")).append(
+      M.tile("clock", "yellow", "Last checked with the FDA", feed.lastSuccessAt ? M.when(feed.lastSuccessAt) : "Never", "the time of the last load that worked"),
+      M.tile("list", "slate", "Newest FDA report", feed.latestReportDate ?? "–", "the date the FDA gives"),
+      M.tile("layers", "", "Recalls loaded", M.int(feed.recalls), `${M.int(feed.open)} still open`));
+    M.clear(document.getElementById("jobs")).append(table([["What"], ["Runs"], ["Result"], ["Last run (UTC)"], ["Last success (UTC)"], ["Message"]],
+      jobs.map(j => el("tr", {}, [
+        el("td", { text: JOBS[j.name] ?? j.name }), el("td", { class: "nowrap", text: every(j.everyMinutes) }),
+        el("td", {}, j.lastOk === null ? "Not run yet" : M.badge(j.lastOk ? "Worked" : "Failed", tone(j.lastOk ? "pass" : "fail"))),
+        el("td", { class: "nowrap", text: M.when(j.lastAt) }), el("td", { class: "nowrap", text: M.when(j.lastSuccessAt) }), el("td", { text: j.message ?? "" }),
+      ]))));
+  }
+
+  const refresh = document.getElementById("refresh");
+  refresh.addEventListener("click", async () => {
+    refresh.disabled = true;
+    try {
+      const answer = await M.postJson("/api/feed/refresh", {});
+      M.toast(answer.message);
+      // the page follows the run for a while; it can also be left
+      for (let i = 0; i < 24; i += 1) {
+        await new Promise(r => setTimeout(r, 5000));
+        await showFeed();
+      }
+    } catch (e) { M.showError(e); } finally { refresh.disabled = false; }
+  });
+
+  try { await showFeed(); } catch (e) { M.showError(e); }
+
   try {
     const health = await M.getJson("/api/health");
+    const ran = health.metrics.length + health.checks.length + health.extractionScores.length > 0;
+    document.getElementById("no-pipeline").hidden = ran;
+    document.getElementById("pipeline").hidden = !ran;
+    if (!ran) return;
     const failed = health.checks.filter(c => c.status === "fail").length;
     const passed = health.checks.filter(c => c.status === "pass").length;
     const lastRun = health.metrics.map(m => m.recordedAt).filter(Boolean).sort().pop();

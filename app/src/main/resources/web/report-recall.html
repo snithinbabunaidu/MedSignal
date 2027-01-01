@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall record · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/reports.css">
+</head>
+<body data-page="reports.html">
+<main class="doc">
+<div class="toolbar no-print">
+  <a class="button-link" href="reports.html">All reports</a>
+  <a class="button-link" id="case-link" hidden>Open the case</a>
+  <a class="button-link" id="csv" hidden download>Timeline as CSV</a>
+  <button type="button" class="primary" id="print" disabled>Print or save as PDF</button>
+</div>
+<div id="document" aria-live="polite"><p class="muted">Loading the record…</p></div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/report-common.js"></script>
+<script src="js/report-recall.js"></script>
+</body>
+</html>

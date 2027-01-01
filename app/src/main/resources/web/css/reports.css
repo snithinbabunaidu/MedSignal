@@ -1,0 +1,69 @@
+/* Reports: the documents are read on screen and, above all, printed on A4 or US Letter. */
+.doc { max-width: 1000px; }
+.doc-head { border-bottom: 2px solid var(--ink); padding-bottom: var(--s-3); margin-bottom: var(--s-4); }
+.doc-head h1 { margin-bottom: var(--s-2); }
+.doc-head p { margin: 0; }
+.doc section { margin: 0 0 var(--s-5); }
+.doc h2 { border-bottom: 1px solid var(--line-strong); padding-bottom: var(--s-1); }
+.doc .table-wrap { max-height: none; }
+.doc th { position: static; white-space: normal; }
+.doc td { vertical-align: top; overflow-wrap: anywhere; }
+.doc .missing { font-weight: 700; font-style: italic; }
+.doc .flag { font-weight: 700; text-decoration: underline; }
+.doc .define { font-size: var(--fs-xs); color: var(--ink-2); }
+.doc .quote mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+.doc dl.record { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: var(--s-1) var(--s-4); margin: 0; }
+.doc dl.record dt { font-weight: 600; }
+.doc dl.record dd { margin: 0; overflow-wrap: anywhere; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--s-3); padding: 0; margin: 0 0 var(--s-3); list-style: none; }
+.figures li { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: var(--s-3); background: var(--surface); }
+.figures strong { display: block; font-size: var(--fs-xl); font-family: var(--font-num); }
+.comment label { display: block; font-weight: 600; margin-top: var(--s-3); }
+.comment textarea { width: 100%; }
+.comment-print, .print-only { display: none; }
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: flex-end; margin-bottom: var(--s-4); }
+.toolbar label, .report-form label { display: flex; flex-direction: column; gap: var(--s-1); font-weight: 600; font-size: var(--fs-sm); }
+.report-form { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: flex-end; }
+input[type="month"], input[type="date"] { font: inherit; padding: 0.4rem 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
+a.button-link { display: inline-block; padding: 0.42rem 0.95rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); font-weight: 500; text-decoration: none; }
+@media (max-width: 600px) {
+  .doc dl.record { grid-template-columns: 1fr; gap: 0; }
+  .doc dl.record dd { margin-bottom: var(--s-2); }
+}
+
+/* No paper size is set, so the same rules serve A4 and US Letter. */
+@page { margin: 14mm 12mm; }
+
+@media print {
+  :root {
+    --ink: #000; --ink-2: #000; --ink-3: #222; --line: #999; --line-strong: #666;
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --accent: #000; --accent-strong: #000;
+    background: #fff;
+  }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  body { font-size: 10pt; background: #fff; min-width: 0; }
+  header.top, .no-print, .disclaimer, .comment textarea { display: none !important; }
+  main, .doc { max-width: none; margin: 0; padding: 0; }
+  .print-only { display: block; }
+  thead tr.print-only { display: table-row; }
+  h1 { font-size: 16pt; }
+  h2 { font-size: 12pt; break-after: avoid; page-break-after: avoid; }
+  h2::before { display: none; }
+  h3 { break-after: avoid; page-break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  a { color: #000; }
+  .doc .table-wrap { overflow: visible; border: 0; border-radius: 0; background: #fff; }
+  .doc table { border-collapse: collapse; font-size: 9pt; }
+  .doc thead { display: table-header-group; }
+  .doc tr { break-inside: avoid; page-break-inside: avoid; }
+  .doc th, .doc td { border: 1px solid #666; padding: 3pt 4pt; background: #fff !important; color: #000; }
+  .doc th { font-size: 8pt; border-bottom: 2px solid #000; }
+  .doc tbody tr:hover td:first-child { box-shadow: none; }
+  .figures { grid-template-columns: repeat(2, 1fr); }
+  .figures li { break-inside: avoid; page-break-inside: avoid; background: #fff; }
+  .comment { break-inside: avoid; page-break-inside: avoid; }
+  .comment label { display: none; }
+  .comment-print:not(:empty) { display: block; white-space: pre-wrap; border: 1px solid #666; padding: 4pt 6pt; margin-top: 6pt; }
+  .comment-print:not(:empty)::before { content: "Committee comment: "; font-weight: 700; }
+  .sign-off { break-inside: avoid; page-break-inside: avoid; margin-top: 24pt; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="sign-in">
+<main>
+  <div class="sign-card panel">
+    <p class="sign-brand"><img src="icons/medsignal.png" alt="" width="44" height="44"><span>MedSignal</span></p>
+    <h1 id="title">Sign in</h1>
+    <p class="muted" id="lead">Checking the server…</p>
+    <noscript><p class="banner error">Signing in needs JavaScript. Turn it on and reload.</p></noscript>
+    <div id="message" role="alert"></div>
+    <button type="button" id="retry" class="primary wide" hidden>Try again</button>
+
+    <form id="sign-form" method="post" hidden>
+      <div class="field" id="name-field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-help">
+        <p class="hint" id="name-help">Recorded with every decision you make. Use your real name.</p>
+      </div>
+      <div class="field" id="code-field">
+        <label for="code">Setup code</label>
+        <input type="password" id="code" name="code" autocomplete="off" maxlength="200" aria-describedby="code-help">
+        <p class="hint" id="code-help">The value of MEDSIGNAL_SETUP_CODE on the server. Whoever installed MedSignal has it.</p>
+      </div>
+      <div class="field" id="username-field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64">
+      </div>
+      <div class="field" id="current-field">
+        <label for="current">Current password</label>
+        <input type="password" id="current" name="current" autocomplete="current-password" maxlength="256">
+      </div>
+      <div class="field">
+        <label for="password" id="password-label">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" maxlength="256">
+        <p class="hint" id="password-help">At least 12 characters. A few unrelated words work well. It must not contain your username.</p>
+      </div>
+      <div class="field" id="confirm-field">
+        <label for="confirm">Password again</label>
+        <input type="password" id="confirm" name="confirm" autocomplete="new-password" maxlength="256">
+      </div>
+      <label class="check"><input type="checkbox" id="show"> Show password</label>
+      <button type="submit" class="primary wide" id="submit">Sign in</button>
+    </form>
+    <p class="sign-foot muted small" id="foot" hidden></p>
+  </div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

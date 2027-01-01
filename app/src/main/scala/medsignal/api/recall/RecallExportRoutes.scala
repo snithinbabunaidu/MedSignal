@@ -9,6 +9,7 @@ import doobie.implicits.*
 import doobie.implicits.javatimedrivernative.*
 import io.circe.Codec
 import medsignal.api.{Respond, RouteGroup}
+import medsignal.api.reports.CsvOut
 import medsignal.api.site.{Notice, WatchRoutes}
 import org.http4s.{Charset, HttpRoutes, MediaType, Response, Status}
 import org.http4s.dsl.io.*
@@ -125,7 +126,9 @@ object RecallExportRoutes extends RouteGroup:
     case "ndc9"  => s"${ndc.code.take(5)}-${ndc.code.drop(5)}"
     case _       => ndc.code
 
-  private def field(value: String): String =
+  /** Feed text that a spreadsheet would run as a formula is made plain text. */
+  private def field(text: String): String =
+    val value = CsvOut.safe(text)
     if value.exists(",\"\r\n".contains(_)) then "\"" + value.replace("\"", "\"\"") + "\"" else value
 
   def csv(rows: List[ExportRecall]): String =

@@ -1,7 +1,8 @@
 package medsignal.api.recall
 
 import java.sql.Timestamp
-import java.time.{Clock, LocalDateTime}
+import java.time.temporal.ChronoUnit
+import java.time.{Clock, LocalDate, LocalDateTime}
 
 import cats.effect.IO
 import cats.syntax.all.*
@@ -10,6 +11,10 @@ import doobie.implicits.*
 import doobie.implicits.javatimedrivernative.*
 import io.circe.Codec
 import medsignal.api.{Database, Respond, RouteGroup}
+import medsignal.api.alerts.Decisions
+import medsignal.api.auth.Identity
+import medsignal.api.pulls.{PullRules, PullStore, PullSummary}
+import medsignal.api.purchases.SiteImpact
 import medsignal.api.site.{Notice, WatchRoutes}
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.circe.CirceEntityDecoder.*
@@ -30,7 +35,8 @@ final case class CaseSummary(
     steps: List[String],
     lastStep: String,
     lastUser: String,
-    lastAt: String
+    lastAt: String,
+    pulls: PullSummary
 ) derives Codec.AsObject
 
 /** One recall with its case. `events` are oldest first; `allowed` are the steps that can be recorded now. */
@@ -40,7 +46,9 @@ final case class CaseDetail(
     assessment: Option[String],
     closed: Boolean,
     allowed: List[String],
-    closeNeedsNote: Boolean
+    closeNeedsNote: Boolean,
+    pulls: PullSummary,
+    newSince: List[String] // what is newer than the last decision, in words
 ) derives Codec.AsObject
 
 /** Recall cases: `GET /api/cases` lists them, `GET /api/cases/{recall}` gives one with the recall, and `POST
@@ -60,7 +68,7 @@ object CaseRoutes extends RouteGroup:
               step VARCHAR NOT NULL, assessment VARCHAR, note VARCHAR, user_name VARCHAR NOT NULL,
               recorded_at TIMESTAMP NOT NULL)""",
       sql"CREATE INDEX IF NOT EXISTS recall_case_event_recall ON recall_case_event(recall_number)"
-    ).traverse_(_.update.run)
+    ).traverse_(_.update.run) *> PullStore.ensureTables *> Decisions.ensureTables
 
   private type Row = (String, String, Option[String], Option[String], String, Timestamp)
 
@@ -70,8 +78,27 @@ object CaseRoutes extends RouteGroup:
   private def event(row: Row): CaseEvent =
     CaseEvent(row._2, row._3, row._4, row._5, row._6.toLocalDateTime.toString)
 
-  private def events(number: String): ConnectionIO[List[CaseEvent]] =
+  private[api] def events(number: String): ConnectionIO[List[CaseEvent]] =
     (Rows ++ fr"WHERE recall_number = $number ORDER BY event_no").query[Row].to[List].map(_.map(event))
+
+  /** Adds one step. The caller holds `PullStore.lock` and has checked that the step may follow. */
+  private[api] def append(
+      number: String,
+      step: String,
+      assessment: Option[String],
+      note: Option[String],
+      user: String,
+      at: LocalDateTime
+  ): ConnectionIO[Unit] =
+    sql"""INSERT INTO recall_case_event (recall_number, step, assessment, note, user_name, recorded_at)
+          VALUES ($number, $step, $assessment, $note, $user, ${Timestamp.valueOf(
+        at
+      )})""".update.run *> Decisions.stepped(number, step, at)
+
+  private[api] def exists(number: String): ConnectionIO[Boolean] =
+    sql"SELECT COUNT(*) FROM recall_notice WHERE recall_number = $number".query[Int].unique.map(_ > 0)
+
+  private def now(clock: Clock): LocalDateTime = LocalDateTime.now(clock).truncatedTo(ChronoUnit.SECONDS)
 
   /** The class and firm of each recall, when the recalls are published. */
   private val headlines: ConnectionIO[Map[String, (String, Option[String])]] =
@@ -86,8 +113,13 @@ object CaseRoutes extends RouteGroup:
     }
 
   /** Every case, open ones first, then the most recently worked on. */
-  private val summaries: ConnectionIO[List[CaseSummary]] =
-    ((Rows ++ fr"ORDER BY event_no").query[Row].to[List], headlines).mapN { (rows, recalls) =>
+  private def summaries(at: LocalDateTime): ConnectionIO[List[CaseSummary]] =
+    (
+      (Rows ++ fr"ORDER BY event_no").query[Row].to[List],
+      headlines,
+      PullStore.all(at)
+    ).mapN { (rows, recalls, tasks) =>
+      val byRecall = tasks.groupBy(_.recallNumber)
       rows
         .groupBy(_._1)
         .toList
@@ -103,7 +135,8 @@ object CaseRoutes extends RouteGroup:
             history.map(_.step).distinct,
             last.step,
             last.user,
-            last.at
+            last.at,
+            PullRules.summary(byRecall.getOrElse(number, Nil))
           )
         }
         .sortBy(c => (c.closed, c.lastAt))(using Ordering.Tuple2(Ordering.Boolean, Ordering.String.reverse))
@@ -116,14 +149,34 @@ object CaseRoutes extends RouteGroup:
             ORDER BY field, found_at, code""".query[ExportNdc].to[List]
     ).mapN((notice, codes) => notice.map(ExportRecall.of(_, codes)))
 
-  private def detail(recall: ExportRecall, history: List[CaseEvent]): CaseDetail =
+  /** What came to light after the case's last decision. */
+  private def newSince(
+      number: String,
+      history: List[CaseEvent],
+      today: LocalDate
+  ): ConnectionIO[List[String]] =
+    if Decisions.decidedAt(history).isEmpty then List.empty[String].pure[ConnectionIO]
+    else
+      SiteImpact
+        .concerns(today)
+        .flatMap(all => Decisions.fresh(all.map(_.recall).filter(_.recallNumber == number)))
+        .map(_.get(number).fold(Nil)(_.words))
+
+  private def detail(
+      recall: ExportRecall,
+      history: List[CaseEvent],
+      pulls: PullSummary,
+      news: List[String] = Nil
+  ): CaseDetail =
     CaseDetail(
       recall,
       history,
       CaseRules.assessment(history),
       CaseRules.closed(history),
       CaseRules.allowed(history),
-      CaseRules.closeNeedsNote(history)
+      CaseRules.closeNeedsNote(history, pulls.waiting),
+      pulls,
+      news
     )
 
   private def record(
@@ -139,18 +192,17 @@ object CaseRoutes extends RouteGroup:
       Respond.error(Status.BadRequest, s"the note is longer than $MaxNote characters")
     else
       Respond.published(xa, "recall_notice", "recall_code")(
-        recall(number).flatMap {
+        PullStore.lock *> recall(number).flatMap {
           case None        => Respond.error(Status.NotFound, s"no recall $number").pure[ConnectionIO]
           case Some(found) =>
-            events(number).flatMap { history =>
-              CaseRules.refusal(history, request.step, request.assessment, note) match
+            val at = now(clock)
+            (events(number), PullStore.ofRecall(number, at)).tupled.flatMap { (history, tasks) =>
+              val pulls = PullRules.summary(tasks)
+              CaseRules.refusal(history, request.step, request.assessment, note, pulls.waiting) match
                 case Some(reason) => Respond.error(Status.Conflict, reason).pure[ConnectionIO]
                 case None         =>
-                  val at = Timestamp.valueOf(LocalDateTime.now(clock))
-                  sql"""INSERT INTO recall_case_event
-                          (recall_number, step, assessment, note, user_name, recorded_at)
-                        VALUES ($number, ${request.step}, ${request.assessment}, $note, $user, $at)""".update.run *>
-                    events(number).map(now => Respond.json(Status.Created, detail(found, now)))
+                  append(number, request.step, request.assessment, note, user, at) *>
+                    events(number).map(now => Respond.json(Status.Created, detail(found, now, pulls)))
             }
         }
       )
@@ -164,17 +216,21 @@ object CaseRoutes extends RouteGroup:
 
   def routes(xa: Transactor[IO], clock: Clock): HttpRoutes[IO] = HttpRoutes.of[IO] {
     case GET -> Root / "api" / "cases" =>
-      guarded(summaries.transact(xa).flatMap(Respond.json(Status.Ok, _)))
+      guarded(summaries(now(clock)).transact(xa).flatMap(Respond.json(Status.Ok, _)))
     case GET -> Root / "api" / "cases" / number =>
       Respond.published(xa, "recall_notice", "recall_code")(
-        (recall(number), events(number)).mapN {
-          case (None, _)            => Respond.error(Status.NotFound, s"no recall $number")
-          case (Some(found), known) => Respond.json(Status.Ok, detail(found, known))
+        (recall(number), events(number), PullStore.ofRecall(number, now(clock))).tupled.flatMap {
+          case (None, _, _) => Respond.error(Status.NotFound, s"no recall $number").pure[ConnectionIO]
+          case (Some(found), known, tasks) =>
+            newSince(number, known, now(clock).toLocalDate).map(news =>
+              Respond.json(Status.Ok, detail(found, known, PullRules.summary(tasks), news))
+            )
         }
       )
     case request @ POST -> Root / "api" / "cases" / number / "steps" =>
       request.attemptAs[StepRequest].value.flatMap {
         case Left(_)     => Respond.error(Status.BadRequest, "body must be {step, assessment, note, user}")
-        case Right(body) => record(xa, number, body, clock)
+        case Right(body) =>
+          record(xa, number, body.copy(user = Identity.name(request, body.user)), clock)
       }
   }

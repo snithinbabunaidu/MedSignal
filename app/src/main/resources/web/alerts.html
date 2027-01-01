@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/alerts.css">
+</head>
+<body data-page="alerts.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Alerts</p>
+    <h1>Recalls waiting for you</h1>
+    <p class="lead">Most urgent first. Acknowledge an alert to say someone is on it. One that is not acknowledged when due is escalated.</p>
+  </div>
+  <div class="actions">
+    <label class="check"><input type="checkbox" id="show-all"> Show resolved too</label>
+    <button type="button" id="reload">Refresh</button>
+  </div>
+</div>
+<p class="muted small" id="rule">Every recall that matches your purchases gets its own alert. Older recalls we cannot tell about are grouped. A recall with no match found gets no alert. A new one is raised if the class rises or the answer becomes affected.</p>
+<p class="muted small" id="checked" role="status"></p>
+<div id="error"></div>
+<div id="summary" class="alert-summary" aria-live="polite"></div>
+<form id="bulk" class="filters" hidden>
+  <label class="check"><input type="checkbox" id="select-all"> Select all not yet acknowledged</label>
+  <label class="grow">One note for all (optional)<input type="text" id="bulk-note" maxlength="1000"></label>
+  <button type="submit" class="primary" id="bulk-button" disabled>Acknowledge selected</button>
+</form>
+<p id="bulk-result" role="status" class="small"></p>
+<div id="list" class="stack"><p class="muted">Loading…</p></div>
+<datalist id="people"></datalist>
+<section class="panel section-gap" id="settings" hidden>
+  <h2>Messages and due times</h2>
+  <p class="muted small">Alerts always show on this page. Messages can also go to Microsoft Teams, Slack or your own system. They hold the class, drug, recall number, answer, due time and a link: no patient data. Only alerts raised after an address is saved are sent.</p>
+  <form id="settings-form" class="settings-grid" novalidate>
+    <label>Kind of webhook
+      <select id="kind">
+        <option value="teams">Microsoft Teams workflow</option>
+        <option value="slack">Slack</option>
+        <option value="generic">Other (plain JSON)</option>
+      </select>
+    </label>
+    <label>Send messages for
+      <select id="minimum">
+        <option value="Class I">Class I only</option>
+        <option value="Class II">Class I and II</option>
+        <option value="Class III">Every alert</option>
+      </select>
+    </label>
+    <div class="wide">
+      <label for="webhook">Webhook address (https)</label>
+      <input type="url" id="webhook" autocomplete="off" spellcheck="false">
+      <p class="muted small" id="webhook-saved"></p>
+      <label class="check"><input type="checkbox" id="webhook-remove"> Remove the saved address</label>
+    </div>
+    <div class="wide">
+      <label for="escalation">Escalation address (optional; else the one above is used)</label>
+      <input type="url" id="escalation" autocomplete="off" spellcheck="false">
+      <p class="muted small" id="escalation-saved"></p>
+      <label class="check"><input type="checkbox" id="escalation-remove"> Remove the saved address</label>
+    </div>
+    <fieldset class="wide">
+      <legend>Hours to acknowledge, for new alerts</legend>
+      <label>Class I<input type="number" id="due-1" min="1" max="720" required></label>
+      <label>Class II<input type="number" id="due-2" min="1" max="720" required></label>
+      <label>Class III or not yet classified<input type="number" id="due-3" min="1" max="720" required></label>
+    </fieldset>
+    <div class="wide buttons">
+      <button type="submit" class="primary">Save</button>
+      <button type="button" id="test-webhook">Send a test</button>
+      <button type="button" id="test-escalation">Send a test to escalation</button>
+    </div>
+  </form>
+  <p class="muted small" id="public-url"></p>
+  <p id="settings-result" role="status"></p>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/alerts.js"></script>
+</body>
+</html>

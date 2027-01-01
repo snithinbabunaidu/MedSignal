@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="admin.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>People and access</h1>
+    <p class="lead">Give each person their own account. What they record carries their name.</p>
+  </div>
+  <div class="actions"><a href="login.html?change=1">Change my password</a></div>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="content" hidden>
+<div class="grid wide-narrow">
+  <section class="panel">
+    <h2>Users</h2>
+    <p class="muted small">A change takes effect at once. A disabled account is signed out and cannot sign in.</p>
+    <div class="table-wrap"><table id="users" class="cards">
+      <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+  <section class="panel">
+    <h2>Add a person</h2>
+    <form id="add-form" method="post">
+      <div class="field"><label for="new-name">Name</label>
+        <input type="text" id="new-name" autocomplete="off" maxlength="100" required></div>
+      <div class="field"><label for="new-username">Username</label>
+        <input type="text" id="new-username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" required></div>
+      <div class="field"><label for="new-role">Role</label>
+        <select id="new-role">
+          <option value="viewer">Viewer: reads, checks packages, confirms a pull</option>
+          <option value="pharmacist" selected>Pharmacist: does all the work</option>
+          <option value="admin">Admin: also manages users and alerts</option>
+        </select></div>
+      <div class="field"><label for="new-password">First password</label>
+        <input type="password" id="new-password" autocomplete="new-password" maxlength="256" required aria-describedby="new-password-help">
+        <p class="hint" id="new-password-help">At least 12 characters, without the username. Hand it over in person. They must choose their own at the first sign-in.</p></div>
+      <button type="submit" class="primary" id="add-submit">Add person</button>
+    </form>
+  </section>
+</div>
+<section class="panel section-gap">
+  <h2>Recent access events</h2>
+  <p class="muted small">Sign-ins, account changes and refusals. This record cannot be edited.</p>
+  <div class="table-wrap"><table id="audit" class="cards">
+    <thead><tr><th scope="col">When (UTC)</th><th scope="col">What</th><th scope="col">Who</th><th scope="col">About</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</section>
+</div>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="field" id="reset-field"><label for="reset-password">New password</label>
+      <input type="password" id="reset-password" autocomplete="new-password" maxlength="256">
+      <p class="hint">At least 12 characters, without the username.</p></div>
+    <div class="dialog-actions">
+      <button type="submit" value="ok" class="primary" id="confirm-ok">Confirm</button>
+      <button type="submit" value="cancel" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+</main>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

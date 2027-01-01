@@ -20,10 +20,14 @@
     ]);
   }
 
+  let inUse = null;
+
   function current(upload) {
+    inUse = upload;
+    M.clear(line);
     if (!upload) { line.textContent = "Nothing uploaded yet."; return; }
     const unmatched = upload.unmatched ? ` ${count(upload.unmatched, "drug name")} not recognised: they are only looked for as written in recall texts, so check the spelling.` : "";
-    line.textContent = `In use: ${upload.fileName}, ${count(upload.rows, "line")}, uploaded by ${upload.user} on ${M.when(upload.uploadedAt)} UTC.${unmatched}`;
+    line.append(`In use: ${upload.fileName}, ${count(upload.rows, "line")}, uploaded by ${upload.user} `, M.ago(upload.uploadedAt), `.${unmatched}`);
   }
 
   async function load() {
@@ -36,7 +40,11 @@
       else body.append(...rows.slice(0, SHOWN).map(row));
       more.hidden = rows.length <= SHOWN;
       more.textContent = `Showing the first ${M.int(SHOWN)} of ${M.int(rows.length)} lines.`;
-    } catch (e) { M.clear(body); M.showError(e); }
+    } catch (e) {
+      M.clear(body).append(el("tr", {}, el("td", { colspan: 3, text: "The formulary could not be loaded." })));
+      line.textContent = "";
+      M.showError(e);
+    }
   }
 
   function refused(message, lines) {
@@ -46,21 +54,22 @@
     ])));
   }
 
-  /** The request is made here rather than with M.postJson, to show which lines were refused. */
   async function upload(file) {
     M.clear(box);
-    const user = M.currentUser();
-    if (!user) { refused("Enter your name at the top right first: it is recorded with each upload."); return false; }
-    const response = await fetch("/api/site/formulary", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ user, fileName: file.name, csv: await file.text() }),
-    });
-    if (response.ok) return true;
-    let detail = null;
-    try { detail = await response.json(); } catch (e) { detail = null; }
-    refused(detail && detail.error ? detail.error : `HTTP ${response.status}`, detail && detail.lines);
-    return false;
+    if (inUse && !(await M.confirm({
+      title: "Replace the formulary?",
+      text: `${file.name} replaces ${inUse.fileName} (${count(inUse.rows, "line")}). Drugs left out are no longer watched.`,
+      confirmLabel: "Replace",
+    }))) return false;
+    await M.me();
+    try {
+      await M.postJson("/api/site/formulary", { user: M.currentUser(), fileName: file.name, csv: await file.text() });
+      return true;
+    } catch (e) {
+      // a refused file comes back with the lines that are wrong
+      refused(e.body && e.body.lines ? e.body.error : M.errorText(e), e.body && e.body.lines);
+      return false;
+    }
   }
 
   form.addEventListener("submit", async event => {
@@ -68,9 +77,14 @@
     const button = form.querySelector("button");
     button.disabled = true;
     try {
-      if (await upload(document.getElementById("formulary-file").files[0])) { form.reset(); await load(); }
+      if (await upload(document.getElementById("formulary-file").files[0])) {
+        form.reset();
+        M.toast("Formulary uploaded.");
+        await load();
+      }
     } catch (e) { M.showError(e); } finally { button.disabled = false; }
   });
 
+  M.me().then(() => { document.getElementById("viewer-note").hidden = M.can("pharmacist"); }).catch(() => {});
   load();
 })();

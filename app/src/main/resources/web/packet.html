@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly safety packet · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/reports.css">
+</head>
+<body data-page="reports.html">
+<main class="doc">
+<div class="toolbar no-print">
+  <a class="button-link" href="reports.html">All reports</a>
+  <label for="month">Month <input type="month" id="month"></label>
+  <button type="button" class="primary" id="print" disabled>Print or save as PDF</button>
+</div>
+<p class="muted small no-print">Comments are kept in this browser only and are printed with the packet. Do not enter patient data.</p>
+<div id="document" aria-live="polite"><p class="muted">Loading the packet…</p></div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/report-common.js"></script>
+<script src="js/packet.js"></script>
+</body>
+</html>

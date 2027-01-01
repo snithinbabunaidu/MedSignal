@@ -1,9 +1,12 @@
 package medsignal.api.site
 
 import java.time.LocalDate
+import java.util.Locale
 import java.util.regex.Pattern
 
 import io.circe.Codec
+import medsignal.api.impact.LotCell
+import medsignal.api.purchases.SiteImpact
 
 /** A published recall with its texts. */
 final case class Notice(
@@ -21,7 +24,17 @@ final case class Notice(
     lots: Int,
     allLots: Boolean,
     lotRange: Boolean
-)
+):
+  private lazy val texts: List[String] = List(codeText, productText).flatten
+  private lazy val upper: List[String] = texts.map(_.toUpperCase(Locale.ROOT))
+
+  /** The texts as `LotCell.fold` writes them, kept because every purchase of the product asks for them. */
+  lazy val folded: List[String] = texts.map(LotCell.fold)
+
+  /** True when the words stand in a text in either case: cheap, and false for most, before a real search. */
+  def holds(words: String): Boolean =
+    val wanted = words.toUpperCase(Locale.ROOT)
+    upper.exists(_.contains(wanted))
 
 /** An NDC read from a recall. */
 final case class NoticeCode(
@@ -101,8 +114,14 @@ object Watch:
     if at < 0 then Quote(code.field, "", code.found, "")
     else quote(code.field, text, at, at + code.found.length)
 
-  private def word(name: String): Pattern =
-    Pattern.compile(s"(?i)(?<![A-Z])${Pattern.quote(name)}(?![A-Z])")
+  /** The names a drug is looked for under: as written, and without its salt and dosage form, which recalls
+    * write their own way (`HCl` for `Hydrochloride`).
+    */
+  def searched(name: String): List[String] =
+    (name.trim :: SiteImpact.drugNames(name)).filter(_.length >= 3).distinctBy(_.toLowerCase)
+
+  def word(name: String): Pattern =
+    Pattern.compile(s"(?i)(?<![A-Z])(?:${searched(name).map(Pattern.quote).mkString("|")})(?![A-Z])")
 
   /** One drug of the formulary: its lines' name, rxcui and NDCs. */
   private final case class Drug(

@@ -9,6 +9,7 @@ import cats.syntax.all.*
 import doobie.*
 import doobie.implicits.*
 import medsignal.api.{Respond, RouteGroup, TriageDecision, TriageRequest}
+import medsignal.api.auth.Identity
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.circe.CirceEntityDecoder.*
 import org.http4s.dsl.io.*
@@ -103,7 +104,7 @@ object TriageRoutes extends RouteGroup:
         case Left(_) =>
           Respond.error(Status.BadRequest, "body must be {rxcui, term, decision, note, user, reason}")
         case Right(body) =>
-          validate(body) match
+          validate(body.copy(user = Identity.name(request, body.user))) match
             case Left(message) => Respond.error(Status.BadRequest, message)
             case Right(valid)  =>
               Respond.published(xa, "signal", "triage_event")(

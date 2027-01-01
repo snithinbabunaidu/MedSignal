@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · MedSignal</title>
+<link rel="icon" type="image/png" href="icons/medsignal.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/reports.css">
+</head>
+<body data-page="reports.html">
+<main>
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Reports</p>
+    <h1>Documents to hand over</h1>
+    <p class="lead">Made from what is already recorded. Nothing to retype.</p>
+  </div>
+</div>
+<div class="grid halves">
+  <section class="panel">
+    <h2>Monthly safety packet</h2>
+    <p class="muted small">For the medication safety or P&amp;T committee.</p>
+    <form id="packet-form" class="report-form">
+      <label for="month">Month <input type="month" id="month" required></label>
+      <button type="submit" class="primary">Open the packet</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>All recall activity as CSV</h2>
+    <p class="muted small">Every alert, case step, pull and package check that hit a recall, between two days.</p>
+    <form id="activity-form" class="report-form">
+      <label for="from">From <input type="date" id="from" required></label>
+      <label for="to">To <input type="date" id="to" required></label>
+      <button type="submit">Download CSV</button>
+    </form>
+    <div id="activity-error"></div>
+  </section>
+</div>
+<section class="panel section-gap">
+  <h2>Recall records</h2>
+  <p class="muted small">"Show me how you handled this recall." Cases are listed here. Any other recall can be opened by its number.</p>
+  <form id="record-form" class="report-form">
+    <label for="number">Recall number <input type="text" id="number" required autocomplete="off"></label>
+    <button type="submit">Open the record</button>
+  </form>
+  <div id="case-error" aria-live="polite"></div>
+  <div class="table-wrap section-gap"><table id="cases">
+    <thead><tr><th scope="col">Recall</th><th scope="col">Assessment</th><th scope="col">State</th><th scope="col">Last step (UTC)</th></tr></thead>
+    <tbody><tr><td colspan="4" class="muted">Loading the cases…</td></tr></tbody>
+  </table></div>
+</section>
+</main>
+<script src="js/common.js"></script>
+<script src="js/case-words.js"></script>
+<script src="js/report-common.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

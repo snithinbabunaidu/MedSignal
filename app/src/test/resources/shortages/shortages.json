@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "last_updated": "2026-12-31",
+  "results": {
+   "skip": 0,
+   "limit": 1000,
+   "total": 5
+  }
+ },
+ "results": [
+  {
+   "update_type": "Revised",
+   "initial_posting_date": "04/02/2020",
+   "package_ndc": "0409-2308-50",
+   "generic_name": "Midazolam Hydrochloride Injection",
+   "availability": "Unavailable",
+   "related_info": "Next Delivery and Estimated Recovery: December 2027",
+   "update_date": "12/21/2026",
+   "therapeutic_category": [
+    "Anesthesia",
+    "Neurology"
+   ],
+   "dosage_form": "Injection",
+   "presentation": "Midazolam Hydrochloride, Injection, 10 mg/2 mL (5 mg/mL) Single Dose Glass Fliptop Vial Novaplus (NDC 0409-2308-50)",
+   "company_name": "Hospira, Inc., a Pfizer Company",
+   "shortage_reason": "Demand increase for the drug",
+   "status": "Current"
+  },
+  {
+   "discontinued_date": "12/03/2026",
+   "update_type": "New",
+   "initial_posting_date": "12/03/2026",
+   "package_ndc": "72572-207-01",
+   "generic_name": "Vancomycin Hydrochloride Injection",
+   "related_info": "Discontinuation of the manufacture of the drug",
+   "update_date": "12/03/2026",
+   "therapeutic_category": [
+    "Anti-Infective"
+   ],
+   "dosage_form": "Injection",
+   "presentation": "Vancomycin Hydrochloride, Injection, 10 g Pharmacy Bulk Package Glass Vial CIVICA\u00ae (NDC 72572-207-01)",
+   "company_name": "Hospira, Inc., a Pfizer Company",
+   "status": "To Be Discontinued"
+  },
+  {
+   "discontinued_date": "05/05/2026",
+   "update_type": "New",
+   "initial_posting_date": "05/05/2026",
+   "package_ndc": "71288-723-52",
+   "generic_name": "Bupivacaine Hydrochloride Injection",
+   "related_info": "Discontinuation of the manufacture of the drug",
+   "update_date": "05/05/2026",
+   "therapeutic_category": [
+    "Anesthesia"
+   ],
+   "dosage_form": "Injection",
+   "presentation": "Bupivacaine Hydrochloride, Injection, 2.5 mg/1 mL (NDC 71288-723-52)",
+   "company_name": "Kindos Pharmaceuticals Co. Ltd.",
+   "status": "To Be Discontinued"
+  },
+  {
+   "update_type": "Revised",
+   "initial_posting_date": "02/20/2018",
+   "package_ndc": "71288-723-52",
+   "generic_name": "Bupivacaine Hydrochloride Injection",
+   "related_info_link": "https://www.accessdata.fda.gov/scripts/drugshortages/dsp_ActiveIngredientDetails.cfm?AI=Bupivacaine%20Hydrochloride%20Injection&st=d",
+   "availability": "Limited Availability",
+   "related_info": "Meitheal Pharmaceuticals is distributor/labeler",
+   "update_date": "05/05/2026",
+   "therapeutic_category": [
+    "Anesthesia"
+   ],
+   "dosage_form": "Injection",
+   "presentation": "Bupivacaine Hydrochloride, Injection, 2.5 mg/1 mL (NDC 71288-723-52)",
+   "company_name": "Kindos Pharmaceuticals Co. Ltd.",
+   "shortage_reason": "Discontinuation of the manufacture of the drug",
+   "status": "Current"
+  },
+  {
+   "update_type": "Revised",
+   "initial_posting_date": "12/13/2017",
+   "change_date": "09/30/2026",
+   "package_ndc": "83301-0081-2",
+   "generic_name": "Bumetanide Injection",
+   "resolved_note": "Available",
+   "update_date": "09/30/2026",
+   "therapeutic_category": [
+    "Cardiovascular"
+   ],
+   "dosage_form": "Injection",
+   "presentation": "Bumetanide, Injection, 2.5 mg/10 mL (0.25 mg/mL) (NDC 83301-0081-2)",
+   "company_name": "Mullan Pharmaceutical Inc.",
+   "status": "Resolved"
+  }
+ ]
+}
