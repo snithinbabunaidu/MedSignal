@@ -211,6 +211,15 @@ header.top .user button { padding: 0.35rem 0.85rem; background-color: #564b55; b
 header.top .user button:hover { color: var(--plum); }
 header.top a:focus-visible, header.top input:focus-visible, header.top button:focus-visible { outline-color: var(--avocado); }
 
+/* six pages and the name box on one row on a small laptop screen */
+@media (min-width: 1001px) and (max-width: 1200px) {
+  header.top { column-gap: var(--s-3); }
+  header.top nav { gap: 0; }
+  header.top nav a { padding-inline: 0.5rem; }
+  header.top .brand small { display: none; }
+  header.top .user input { width: 8.5rem; }
+}
+
 /* ---------- page frame ---------- */
 
 main { max-width: 1480px; margin: 0 auto; padding: var(--s-6) var(--s-5); }

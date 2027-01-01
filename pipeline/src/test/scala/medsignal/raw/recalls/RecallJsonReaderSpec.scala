@@ -53,6 +53,12 @@ class RecallJsonReaderSpec extends AnyFlatSpec with Matchers with SparkTestSessi
     rows("D-0179-2024").termination_date shouldBe Some("20240929")
   }
 
+  it should "carry code_info over, and read a missing one as None" in {
+    rows("D-0179-2024").code_info shouldBe Some("Lot #: A123, Exp 09/2025; NDC 0000-0000-01")
+    rows("D-0179-2024").more_code_info shouldBe None
+    rows.values.count(_.code_info.isEmpty) shouldBe 3
+  }
+
   it should "give an empty rxcui list when openfda has none" in {
     rows("D-0572-2024").openfda_rxcui shouldBe empty
   }

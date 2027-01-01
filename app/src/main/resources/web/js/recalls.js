@@ -16,7 +16,7 @@
       el("td", { text: r.productText ?? "–" }),
       el("td", { text: r.firm ?? "–" }),
       el("td", { class: "num nowrap", text: r.initiationDate ?? "–" }),
-      el("td", { class: "nowrap" }, r.sourceUrl ? el("a", { href: r.sourceUrl, target: "_blank", rel: "noopener", text: r.recallNumber }) : r.recallNumber),
+      el("td", { class: "nowrap" }, r.sourceUrl ? el("a", { href: r.sourceUrl, target: "_blank", rel: "noopener", text: r.recallNumber }) : r.recallNumber, el("br"), el("a", { class: "small", href: CaseWords.link(r.recallNumber), text: "Case" })),
     ]);
   }
 
