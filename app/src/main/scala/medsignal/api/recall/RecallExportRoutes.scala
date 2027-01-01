@@ -38,6 +38,28 @@ final case class ExportRecall(
     sourceUrl: Option[String]
 ) derives Codec.AsObject
 
+object ExportRecall:
+
+  /** `codes` are the recall's rows of `recall_code`; a `lot` row carries the lot as its code. */
+  def of(n: Notice, codes: List[ExportNdc]): ExportRecall =
+    val (lots, ndcs) = codes.partition(_.kind == "lot")
+    ExportRecall(
+      n.recallNumber,
+      n.classification,
+      n.status,
+      n.reportDate,
+      n.firm,
+      n.reason,
+      n.rxcui,
+      ndcs,
+      lots.map(_.code),
+      n.allLots,
+      n.lotRange,
+      n.productText,
+      n.codeText,
+      n.sourceUrl
+    )
+
 final case class RecallExport(
     note: String,
     latestReportDate: Option[LocalDate],
@@ -89,25 +111,12 @@ object RecallExportRoutes extends RouteGroup:
       codes.query[Code].to[List]
     ).mapN { (notices, found) =>
       val byRecall = found.groupBy(_.recallNumber)
-      notices.map { n =>
-        val (lots, ndcs) = byRecall.getOrElse(n.recallNumber, Nil).partition(_.kind == "lot")
-        ExportRecall(
-          n.recallNumber,
-          n.classification,
-          n.status,
-          n.reportDate,
-          n.firm,
-          n.reason,
-          n.rxcui,
-          ndcs.map(c => ExportNdc(c.kind, c.code, c.found)),
-          lots.map(_.code),
-          n.allLots,
-          n.lotRange,
-          n.productText,
-          n.codeText,
-          n.sourceUrl
+      notices.map(n =>
+        ExportRecall.of(
+          n,
+          byRecall.getOrElse(n.recallNumber, Nil).map(c => ExportNdc(c.kind, c.code, c.found))
         )
-      }
+      )
     }
 
   /** 11 digits as 5-4-2 and 9 as 5-4, so that a spreadsheet keeps the leading zeros. */

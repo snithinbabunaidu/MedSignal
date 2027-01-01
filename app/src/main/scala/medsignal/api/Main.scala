@@ -16,6 +16,7 @@ object Main extends IOApp:
     for
       _ <- Database.ensureTriageTable.transact(xa)
       _ <- medsignal.api.site.SiteRoutes.ensureTables.transact(xa)
+      _ <- medsignal.api.recall.CaseRoutes.ensureTables.transact(xa)
       port <- IO.fromOption(Port.fromInt(config.port))(
         new IllegalArgumentException(s"bad port ${config.port}")
       )

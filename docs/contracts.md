@@ -169,6 +169,8 @@ For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` hol
 | `GET /api/site`, `GET /api/site/formulary` | The formulary upload in use, and its lines |
 | `POST /api/site/formulary` | Body `{user, fileName, csv}`; replaces the list, or answers 400 with the refused lines ([R3](results/R3.md)) |
 | `GET /api/export/recalls?status=open\|all&format=json\|csv` | Every published recall with its NDCs, lots and texts, for an inventory system ([R7](results/R7.md)) |
+| `GET /api/cases`, `GET /api/cases/{recall}` | Recall cases, and one with its recall and recorded steps ([R5](results/R5.md)) |
+| `POST /api/cases/{recall}/steps` | Body `{step, assessment, note, user}`; adds a step, or answers 409 when it does not follow |
 | `GET /api/watched` | Open recalls of the drugs on the site's formulary, each with why it is listed |
 
 JSON field names are the camelCase case-class field names.

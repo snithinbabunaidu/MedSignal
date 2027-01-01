@@ -23,13 +23,22 @@
     ];
   }
 
-  function row(r) {
+  /** The case of a recall, or the way to open one. */
+  function caseLink(r, cases) {
+    const known = cases.get(r.recallNumber);
+    return el("p", { class: "small" }, known
+      ? [CaseWords.badge(known.assessment, known.closed), " ", el("a", { href: CaseWords.link(r.recallNumber), text: "See case" })]
+      : el("a", { href: CaseWords.link(r.recallNumber), text: "Open case" }));
+  }
+
+  function row(r, cases) {
     const link = r.sourceUrl ? el("a", { href: r.sourceUrl, target: "_blank", rel: "noopener", text: r.recallNumber }) : r.recallNumber;
     return el("tr", {}, [
       el("td", { text: r.drugs.join(", ") }),
       el("td", {}, M.classBadge(r.classification)),
       el("td", {}, [
         el("p", { class: "nowrap" }, link),
+        caseLink(r, cases),
         el("p", { class: "small", text: r.reason ?? "–" }),
         el("p", { class: "muted small", text: [r.firm, r.status, `reported ${r.reportDate}`].filter(Boolean).join(" · ") }),
       ]),
@@ -52,7 +61,11 @@
     note.textContent = `${count(answer.recalls.length, "recall")} for ${count(answer.formularyLines, "formulary line")}, out of ${M.int(answer.openRecalls)} open recalls. ` +
       `${M.int(answer.openWithoutNdc)} of the open recalls name no NDC.${ndcOnly} A recall not listed here may still concern you: check supplier notices too.`;
     if (answer.recalls.length === 0) body.append(el("tr", {}, el("td", { colspan: 4, class: "muted", text: "No open recall was found for your formulary." })));
-    else body.append(...answer.recalls.slice(0, SHOWN).map(row));
+    else {
+      let cases = new Map();
+      try { cases = new Map((await M.getJson("/api/cases")).map(c => [c.recallNumber, c])); } catch (e) { M.showError(e); }
+      body.append(...answer.recalls.slice(0, SHOWN).map(r => row(r, cases)));
+    }
     if (answer.recalls.length > SHOWN) note.textContent += ` Showing the first ${M.int(SHOWN)}.`;
   }
 
