@@ -2,6 +2,7 @@ package medsignal.signals.counts
 
 import com.typesafe.config.ConfigFactory
 import medsignal.clean.casedetail.{CaseDrug, CaseOutcome, CaseReaction}
+import medsignal.clean.caseprofile.{CaseProfile, CaseProfileStage}
 import medsignal.clean.cases.Case
 import medsignal.common.{Cadence, Delta, RunMetric, SparkTestSession, StageResult, StageRunner, Tables}
 import medsignal.raw.reference.formulary.FormularyDrug
@@ -130,5 +131,25 @@ class EventCountsStageSpec extends AnyFlatSpec with should.Matchers with SparkTe
       finally Delta.overwrite(drugs.toDS(), Tables.clean("case_drug"))
     failure.getMessage shouldBe "signals.counts: the counts do not reconcile: " +
       "1 drugs whose DrugQuarterTotal sum differs from their distinct cases in case_drug"
+  }
+
+  // last in the suite: it rebuilds the tables with a profile in place
+  it should "leave a case listing 30 drugs or more out of the counts and count it apart" in {
+    first._2.rowsOut shouldBe 3L
+    Delta.overwrite(
+      Seq(CaseProfile(1, None, 29L), CaseProfile(2, Some("TEVA"), 30L)).toDS(),
+      CaseProfileStage.Path
+    )
+    StageRunner.run(new EventCountsStage(), testContext(Cadence.Full))
+    Delta.read[AdverseEventStat](EventCountsStage.StatsPath).collect().toSet shouldBe Set(
+      AdverseEventStat(drugA, "NAUSEA", "2024Q1", 1L, 0L, 0L, 1L),
+      AdverseEventStat(drugA, "NAUSEA", "2024Q2", 1L, 1L, 0L, 2L)
+    )
+    Delta.read[SetAsidePair](EventCountsStage.SetAsidePath).collect().toSet shouldBe Set(
+      SetAsidePair(drugA, "NAUSEA", 1L),
+      SetAsidePair(drugA, "RASH", 1L)
+    )
+    Delta.read[SetAsideTotal](EventCountsStage.SetAsideTotalPath).collect().toSeq shouldBe
+      Seq(SetAsideTotal(SetAside.ManyDrugs, 1L))
   }
 }

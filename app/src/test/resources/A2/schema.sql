@@ -48,4 +48,21 @@ CREATE INDEX IF NOT EXISTS recall_status ON recall(status);
 
 CREATE TABLE IF NOT EXISTS triage_event (
   event_id VARCHAR PRIMARY KEY, rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL,
-  decision VARCHAR NOT NULL, note VARCHAR, user_name VARCHAR NOT NULL, decided_at TIMESTAMP NOT NULL);
+  decision VARCHAR NOT NULL, note VARCHAR, user_name VARCHAR NOT NULL, decided_at TIMESTAMP NOT NULL, reason VARCHAR, cases BIGINT);
+
+CREATE TABLE IF NOT EXISTS term_category (term VARCHAR PRIMARY KEY, category VARCHAR NOT NULL);
+
+CREATE TABLE IF NOT EXISTS set_aside (
+  rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL, cases BIGINT NOT NULL, PRIMARY KEY (rxcui, term));
+
+CREATE TABLE IF NOT EXISTS set_aside_total (reason VARCHAR PRIMARY KEY, cases BIGINT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS pair_flag (
+  rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL, single_sender VARCHAR, copy_share DOUBLE PRECISION,
+  PRIMARY KEY (rxcui, term));
+
+CREATE TABLE IF NOT EXISTS term_group (term VARCHAR PRIMARY KEY, members VARCHAR NOT NULL);
+
+CREATE TABLE IF NOT EXISTS signal_priority (
+  rxcui VARCHAR NOT NULL, term VARCHAR NOT NULL, tier INT NOT NULL, queued BOOLEAN NOT NULL,
+  PRIMARY KEY (rxcui, term));

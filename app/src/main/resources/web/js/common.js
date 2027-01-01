@@ -33,6 +33,7 @@ const MedSignal = (() => {
     review: "In review",
     escalate: "Escalated",
     dismiss: "Dismissed",
+    reopened: "Reopened",
   };
 
   // 24 by 24 outline icons, drawn here so that no file is fetched from outside
@@ -201,6 +202,46 @@ const MedSignal = (() => {
     main.prepend(el("div", { class: "banner error", role: "alert", text: message }));
   }
 
+  const REASONS = {
+    known_effect: "Known effect of the drug",
+    explained_by_condition: "Explained by the condition treated",
+    explained_by_other_drugs: "Explained by other drugs",
+    duplicate_reports: "Duplicate reports",
+    too_little_information: "Too little information",
+    not_clinically_relevant: "Not clinically relevant",
+    other: "Other (say why in the note)",
+  };
+
+  function reasonText(value) {
+    return REASONS[value] ?? value;
+  }
+
+  /** Asks why a signal is dismissed; resolves to { reason, note } or null when cancelled. */
+  function askReason(term, note) {
+    return new Promise(resolve => {
+      const select = el("select", { id: "dismiss-reason", required: "" },
+        [el("option", { value: "", text: "Choose a reason" }),
+          ...Object.entries(REASONS).map(([value, text]) => el("option", { value, text }))]);
+      const text = el("textarea", { id: "dismiss-note", rows: "2" });
+      text.value = note || "";
+      select.addEventListener("change", () => { text.required = select.value === "other"; });
+      const dialog = el("dialog", { class: "dismiss-dialog", "aria-label": `Dismiss ${term}` });
+      const cancel = el("button", { type: "button", text: "Cancel", onclick: () => dialog.close() });
+      dialog.append(el("form", { method: "dialog", onsubmit: () => dialog.close("ok") }, [
+        el("p", {}, el("strong", { text: `Dismiss ${term}` })),
+        el("label", { for: "dismiss-reason", text: "Reason" }), select,
+        el("label", { for: "dismiss-note", text: "Note" }), text,
+        el("div", { class: "triage" }, [el("button", { type: "submit", text: "Dismiss" }), cancel]),
+      ]));
+      dialog.addEventListener("close", () => {
+        dialog.remove();
+        resolve(dialog.returnValue === "ok" ? { reason: select.value, note: text.value.trim() } : null);
+      });
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+
   /** Posts a triage decision; resolves to the stored decision or null when cancelled. */
   async function triage(rxcui, term, decision, note) {
     const user = currentUser();
@@ -212,7 +253,13 @@ const MedSignal = (() => {
       document.getElementById("user-name")?.focus();
       return null;
     }
-    return postJson("/api/triage", { rxcui, term, decision, note: note || null, user });
+    let reason = null;
+    if (decision === "dismiss") {
+      const answer = await askReason(term, note);
+      if (!answer) return null;
+      ({ reason, note } = answer);
+    }
+    return postJson("/api/triage", { rxcui, term, decision, note: note || null, user, reason });
   }
 
   function statusText(value) {
@@ -297,7 +344,7 @@ const MedSignal = (() => {
 
   return {
     DISCLAIMER, HttpError, getJson, postJson, escapeHtml, el, clear, header, disclaimer, showError,
-    triage, badge, classBadge, statusText, empty, tile, icon, fmt, percent, int, compact, when,
+    triage, reasonText, badge, classBadge, statusText, empty, tile, icon, fmt, percent, int, compact, when,
     drugLink, sectionName, currentUser,
   };
 })();
