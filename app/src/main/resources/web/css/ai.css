@@ -6,6 +6,7 @@
 .ai-headline { font-weight: 600; }
 .ai-warning { padding: var(--s-2) var(--s-3); border-left: 4px solid var(--warn-fill); background: var(--warn-bg); color: var(--warn); border-radius: var(--radius-sm); }
 .ai-passage { position: relative; max-height: 16rem; overflow: auto; white-space: pre-wrap; }
+.ai-term { font-weight: 700; text-decoration: underline; }
 
 .ai-decision { margin-top: var(--s-4); overflow-wrap: anywhere; }
 .ai-standing { font-weight: 600; }

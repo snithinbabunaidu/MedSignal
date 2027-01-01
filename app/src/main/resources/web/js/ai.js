@@ -17,8 +17,9 @@ const AiReader = (() => {
   function headline(f) {
     switch (f.comparison) {
       case "ai_only":
+        // a denial is not a mention: it must never read as "the AI found it on the label"
         return f.negated
-          ? `Not found by the rules. The AI found it in ${section(f.loinc)}, in a sentence that says it does not happen. Confirm before relying on it.`
+          ? `Not found by the rules. The AI read a sentence in ${section(f.loinc)} as saying this did not occur. That is a denial, not a warning of it. Check the passage.`
           : `Not found by the rules. The AI found it in ${section(f.loinc)}. Confirm before relying on it.`;
       case "rules_only":
         return "The rules found this on the label but the AI did not. Check the passage.";
@@ -45,12 +46,21 @@ const AiReader = (() => {
     return end <= text.length ? [start, end] : null;
   }
 
+  /** The text with each place that names the reaction emphasised, to find it in a long list. */
+  function naming(text, term) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // splitting on a captured pattern puts the matches at the odd places
+    return text.split(new RegExp(`(${escaped})`, "i")).map((part, i) => (i % 2 ? el("strong", { class: "ai-term", text: part }) : part));
+  }
+
   /** The passage as text, with the AI's quote inside <mark>. */
-  function quoteBlock(passage, start, end, label) {
+  function quoteBlock(passage, start, end, label, term) {
     const text = String(passage);
     const range = quoteRange(text, start, end);
     const block = el("blockquote", { class: "passage ai-passage", tabindex: "0", "aria-label": label },
-      range ? [text.slice(0, range[0]), el("mark", { text: text.slice(range[0], range[1]) }), text.slice(range[1])] : [text]);
+      range
+        ? [text.slice(0, range[0]), el("mark", {}, naming(text.slice(range[0], range[1]), term)), text.slice(range[1])]
+        : naming(text, term));
     return { block, fits: range !== null };
   }
 
@@ -100,7 +110,7 @@ const AiReader = (() => {
     if (f.passage && !(f.comparison === "rules_only" && f.passage === rulesPassage)) {
       const found = f.comparison !== "rules_only";
       const { block, fits } = quoteBlock(f.passage, found ? f.startOffset : null, found ? f.endOffset : null,
-        found ? "The AI's quote from the label" : "Label passage to check");
+        found ? "The AI's quote from the label" : "Label passage to check", f.term);
       box.append(block);
       if (found && !fits) box.append(el("p", { class: "small muted", text: "The quoted words could not be marked in this passage." }));
     }
@@ -141,7 +151,7 @@ const AiReader = (() => {
           onDecide(view, decision, note.value).finally(() => box.querySelectorAll("button").forEach(b => { b.disabled = false; }));
         },
       });
-      box.append(el("p", { class: "ai-question", text: "Does the label state this reaction?" }),
+      box.append(el("p", { class: "ai-question", text: "Does the label say this reaction can happen?" }),
         el("label", { for: "ai-note", text: "Note (optional)" }), note,
         el("div", { class: "triage" }, [button("confirm", "It is on the label"), button("reject", "It is not")]));
     } else {
@@ -169,7 +179,7 @@ const AiReader = (() => {
     container.append(el("div", { class: "ai-compare" }, [left, aiColumn(reading, s, view, rulesPassage)]));
     if (view && view.finding.comparison !== "both") container.append(decisionBox(view, onDecide));
     for (const block of container.querySelectorAll(".ai-passage")) {
-      const mark = block.querySelector("mark");
+      const mark = block.querySelector(".ai-term") || block.querySelector("mark");
       if (mark) block.scrollTop = Math.max(0, mark.offsetTop - block.clientHeight / 3);
     }
     return container.querySelector(".ai-standing");

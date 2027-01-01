@@ -36,3 +36,10 @@ class HealthRoutesSpec extends ApiSpecBase:
     checks.map(c => (c.check, c.status)) shouldBe List(("keys", "fail"), ("row_count", "pass"))
     checks.head.observed shouldBe Some(3.0)
   }
+
+  it should "put a warning after the failures and before the passes" in {
+    sql(
+      "INSERT INTO check_result VALUES ('run-2', 'ai_reader', 'ai_label_read', 'warn', 1, 0, 'unread', TIMESTAMP '2026-12-07 06:00:00')"
+    )
+    as[Health](get("/api/health")._2).checks.map(_.status) shouldBe List("fail", "warn", "pass")
+  }

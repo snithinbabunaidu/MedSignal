@@ -72,7 +72,7 @@
     } else scores.append(table(
       [["Checked set"], ["Labels", true], ["Precision", true], ["Recall", true], ["Quotes not found", true], ["Model"], ["Scored"]],
       health.scores.map(x => el("tr", {}, [
-        el("td", { text: x.checkedSet }), el("td", { class: "num", text: num(x.labels) }),
+        el("td", { text: x.checkedSet.replace(/_/g, " ") }), el("td", { class: "num", text: num(x.labels) }),
         el("td", { class: "num", text: M.percent(x.precision) }), el("td", { class: "num", text: M.percent(x.recall) }),
         el("td", { class: "num", text: num(x.quotesMissing) }),
         el("td", { text: `${x.model}, prompt version ${x.promptVersion}` }),
@@ -89,6 +89,8 @@
     if (!ran) return;
     const failed = health.checks.filter(c => c.status === "fail").length;
     const passed = health.checks.filter(c => c.status === "pass").length;
+    // a warning never stops a run, but it is not a pass
+    const warned = health.checks.filter(c => c.status === "warn").length;
     const lastRun = health.metrics.map(m => m.recordedAt).filter(Boolean).sort().pop();
     const rejected = health.metrics.reduce((sum, m) => sum + (m.rowsRejected ?? 0), 0);
     M.clear(document.getElementById("tiles")).append(
@@ -97,7 +99,7 @@
       health.checks.length === 0
         ? M.tile("check", "slate", "Checks passed", "–", "No check results are published")
         : M.tile("check", failed > 0 ? "magenta" : "green", "Checks passed", `${M.int(passed)} of ${M.int(health.checks.length)}`,
-          failed > 0 ? `${M.int(failed)} failed` : "none failed"),
+          [failed > 0 ? `${M.int(failed)} failed` : "none failed", warned > 0 ? `${M.int(warned)} with a warning` : null].filter(Boolean).join(", ")),
       M.tile("alert", "orange", "Rows rejected", M.int(rejected), "across the newest run of every stage"));
 
     const metrics = M.clear(document.getElementById("metrics"));
@@ -118,7 +120,7 @@
       checks.append(el("p", { class: "small", text: `${health.checks.length} checks in the last run, ${failed} failed.` }));
       checks.append(table([["Check"], ["Target"], ["Result"], ["Observed", true], ["Message"]], health.checks.map(c => el("tr", {}, [
         el("td", { text: c.check }), el("td", { text: c.target }),
-        el("td", {}, M.badge(c.status, tone(c.status))),
+        el("td", {}, M.badge(c.status === "warn" ? "warning" : c.status, tone(c.status))),
         el("td", { class: "num", text: c.observed === null ? "–" : num(c.observed) }), el("td", { text: c.message ?? "" }),
       ]))));
     }
