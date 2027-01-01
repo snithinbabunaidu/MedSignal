@@ -1,93 +1,157 @@
-// The signal summary of the home page: headline figures, changes of the last run and open Class I recalls.
-// Shown only when signals are published; js/home.js calls `SignalsToday.show` when the section is opened.
+// Two of the three questions of the home page, drawn from /api/home: the reactions reported but not on the
+// label, and what changed since yesterday. js/home.js draws the recalls and calls `Morning`.
 "use strict";
 
-const SignalsToday = (() => {
+const Morning = (() => {
   const M = MedSignal, { el } = M;
 
-  const KINDS = [
-    ["new_signal", "New signals"],
-    ["signal_labeled", "Signals now on the label"],
-    ["label_updated", "Label updates"],
-    ["recall_opened", "Recalls opened"],
-    ["recall_closed", "Recalls closed"],
-  ];
+  const KINDS = {
+    new_signal: "New signals",
+    signal_labeled: "Signals now on the label",
+    label_updated: "Label updates",
+    recall_opened: "Recalls opened",
+    recall_closed: "Recalls closed",
+  };
 
-  function describe(e) {
-    switch (e.kind) {
-      case "new_signal": return `${e.objectKey.split("|")[1] || e.objectKey}, score ${e.after ?? "–"}`;
-      case "signal_labeled": return `${e.objectKey.split("|")[1] || e.objectKey} is now on the label`;
-      case "label_updated": return `label ${e.objectKey}: version ${e.before} to ${e.after}`;
-      case "recall_opened": return `recall ${e.objectKey} (${e.after ?? "open"})`;
-      case "recall_closed": return `recall ${e.objectKey}: ${e.before} to ${e.after}`;
-      default: return e.objectKey;
-    }
+  const count = (n, one, many) => `${M.int(n)} ${n === 1 ? one : many || `${one}s`}`;
+  const answer = text => el("p", { class: "q-answer", text });
+
+  // ---------- reported, but not on the label ----------
+
+  function signalRow(s) {
+    const numbers = [count(s.reports, "report"), s.serious === undefined || s.serious === null ? null : `${M.int(s.serious)} serious`]
+      .filter(Boolean).join(", ");
+    return el("li", {}, [
+      el("div", { class: "what" }, [
+        el("strong", {}, [s.drug, ": ", s.reaction]),
+        el("span", { class: "muted", text: `${numbers}.${s.why ? ` ${s.why}.` : ""}` }),
+        // a decision somebody made is said, so that the same row is not worked twice
+        s.status === "open" ? null : el("span", { class: "marks" }, M.badge(s.status)),
+      ]),
+      el("a", {
+        class: "button", href: `drug.html?${new URLSearchParams({ rxcui: s.rxcui, term: s.term })}`,
+        "aria-label": `Evidence for ${s.reaction}, ${s.drug}`, text: "Evidence",
+      }),
+    ]);
   }
 
-  async function changes(box) {
-    const events = await M.getJson("/api/changes");
-    M.clear(box);
-    if (events.length === 0) {
-      box.append(M.empty("No changes since the last run."));
-      return;
-    }
-    box.append(el("p", { class: "small muted", text: `Run of ${events[0].runDate}` }));
-    for (const [kind, title] of KINDS) {
-      const these = events.filter(e => e.kind === kind);
-      if (these.length === 0) continue;
-      box.append(el("h3", { text: `${title} (${these.length})` }));
-      box.append(el("ul", { class: "plain" }, these.map(e => {
-        const term = e.kind.startsWith("signal") || e.kind === "new_signal" ? e.objectKey.split("|")[1] : null;
-        return el("li", {}, e.rxcui ? M.drugLink(e.rxcui, term, describe(e)) : describe(e));
-      })));
-    }
-  }
-
-  async function classOne(box) {
-    const recalls = (await M.getJson("/api/recalls?status=open")).filter(r => r.classification === "Class I");
-    M.clear(box);
-    if (recalls.length === 0) {
-      box.append(M.empty("No open Class I recalls are listed."));
-      return;
-    }
-    box.append(el("ul", { class: "plain" }, recalls.slice(0, 20).map(r => el("li", {}, [
-      M.classBadge("Class I"), " ",
-      r.rxcui ? M.drugLink(r.rxcui, null, r.productText || r.recallNumber) : (r.productText || r.recallNumber),
-      el("div", { class: "small muted", text: `${r.reason ?? ""} · ${r.firm ?? ""} · reported ${r.reportDate}` }),
-    ]))));
-  }
-
-  async function tiles(box) {
-    const overview = await M.getJson("/api/insights/overview");
-    let health = null;
-    try { health = await M.getJson("/api/health"); } catch (e) { health = null; }
-    M.clear(box).append(...Summary.tiles(overview, health, false));
-  }
-
-  /** Builds the summary inside `container` and loads it. */
-  async function show(container) {
-    const tileBox = el("section", { class: "tiles six", "aria-label": "Signal figures" });
-    const changeBox = el("div", {}, el("p", { class: "muted", text: "Loading…" }));
-    const recallBox = el("div", {}, el("p", { class: "muted", text: "Loading…" }));
-    M.clear(container).append(
+  /** The list under the answer, or what to do when there is none. */
+  function signalBody(figures) {
+    if (!figures) return [el("p", { class: "muted", text: "Reload the page. If it happens again, tell your administrator." })];
+    if (!figures.published)
+      return [M.empty("This question cannot be answered yet.",
+        "Ask your administrator to run the data pipeline and publish the signals, then reload this page. Recalls do not depend on it.",
+        el("a", { class: "button", href: "health.html", text: "Data health" }))];
+    if (!figures.compared)
+      return [M.empty("No reaction could be compared with a label.",
+        "Ask your administrator to publish the results of the label-reading step, then reload this page.",
+        el("a", { class: "button", href: "health.html", text: "Data health" }))];
+    return [
+      figures.top.length ? el("ul", { class: "todo signal-rows" }, figures.top.map(signalRow)) : null,
+      figures.dataDate ? el("p", { class: "muted small", text: `From the data update of ${figures.dataDate}.` }) : null,
       M.disclaimer(),
-      tileBox,
-      el("div", { class: "grid halves" }, [
-        el("section", { class: "panel" }, [
-          el("div", { class: "panel-head" }, [el("h2", { text: "Changes since the last run" }), el("a", { class: "panel-link", href: "signals.html", text: "All signals" })]),
-          changeBox,
-        ]),
-        el("section", { class: "panel" }, [
-          el("div", { class: "panel-head" }, [el("h2", { text: "Open Class I recalls, all drugs" }), el("a", { class: "panel-link", href: "insights.html", text: "All insights" })]),
-          recallBox,
-        ]),
-      ]));
-    const parts = [tiles(tileBox), changes(changeBox), classOne(recallBox)];
-    const results = await Promise.allSettled(parts);
-    [changeBox, recallBox].forEach((box, i) => {
-      if (results[i + 1].status === "rejected") M.clear(box).append(M.empty("This could not be loaded.", M.errorText(results[i + 1].reason)));
-    });
+    ];
   }
 
-  return { show };
+  function signals(box, page) {
+    const figures = page.signals;
+    M.clear(box).append(...[answer(page.answers.signals), ...signalBody(figures)].filter(Boolean));
+    document.getElementById("all-signals").hidden = !(figures && figures.published);
+  }
+
+  // ---------- what changed since yesterday ----------
+
+  function changeText(c) {
+    switch (c.kind) {
+      case "new_signal":
+      case "signal_labeled": return [c.drug, c.reaction || c.key].filter(Boolean).join(": ");
+      case "label_updated": return `${c.drug || c.key}: label version ${c.before ?? "–"} to ${c.after ?? "–"}`;
+      case "recall_opened": return `Recall ${c.key} (${c.after ?? "open"})`;
+      case "recall_closed": return `Recall ${c.key}: ${c.before ?? "–"} to ${c.after ?? "–"}`;
+      default: return c.key;
+    }
+  }
+
+  function changeItem(c) {
+    const text = changeText(c);
+    if (c.kind.startsWith("recall_"))
+      return el("li", {}, el("a", { href: `case.html?${new URLSearchParams({ recall: c.key })}`, text }));
+    const term = c.kind === "label_updated" ? null : c.key.split("|")[1];
+    return el("li", {}, c.rxcui ? M.drugLink(c.rxcui, term, text) : text);
+  }
+
+  function part(title, children) {
+    return el("div", { class: "change-part" }, [el("h3", { text: title }), children]);
+  }
+
+  /** What the newest data update found: signals, labels and the recalls it compared. */
+  function dataPart(data, yesterday) {
+    if (!data) return part("Data update", el("p", { text: "The change record could not be read." }));
+    const groups = data.counts.map(({ kind, count: n }) => {
+      const these = data.items.filter(c => c.kind === kind);
+      return el("div", {}, [
+        el("p", { class: "change-kind", text: `${KINDS[kind] || kind} (${M.int(n)})` }),
+        el("ul", { class: "plain" }, these.map(changeItem)),
+        n > these.length ? el("p", { class: "muted small", text: `and ${M.int(n - these.length)} more` }) : null,
+      ]);
+    });
+    // an older update is not today's news: its list is there, closed
+    const old = data.checked && data.checked < yesterday;
+    return part("Data update", [
+      el("p", { text: data.line }),
+      !groups.length ? null : old ? el("details", {}, [el("summary", { text: "Show what it found" }), groups]) : groups,
+    ]);
+  }
+
+  function recallPart(page, yesterday) {
+    const news = page.recallNews;
+    if (!news) return part("Recalls", el("p", { text: "New recalls could not be read. Check the recall list." }));
+    const newest = page.freshness.newestReport;
+    const checked = news.checked
+      ? ["Last checked ", M.ago(news.checked), "."]
+      : ["They have not been checked yet."];
+    return part("Recalls", [
+      el("p", {}, [
+        news.count ? `${count(news.count, "new or reopened recall alert")} since ${yesterday}. ` : `No new or reopened recall alert since ${yesterday}. `,
+        checked,
+        newest ? ` FDA's newest recall report is ${newest}.` : "",
+      ]),
+      news.items.length ? el("ul", { class: "plain" }, news.items.map(r => el("li", {}, [
+        el("span", { class: "marks" }, [r.answer ? M.answerBadge(r.answer) : null, M.classBadge(r.classification)]),
+        el("a", { href: `case.html?${new URLSearchParams({ recall: r.recallNumber })}`, text: `${r.recallNumber}: ${r.what}` }),
+        el("span", { class: "muted small block", text: r.title }),
+      ]))) : null,
+      news.count > news.items.length
+        ? el("p", {}, el("a", { href: "alerts.html", text: `See all ${M.int(news.count)} in Alerts` })) : null,
+    ]);
+  }
+
+  function noticeItem(n) {
+    // only web addresses are linked: the text comes from a feed
+    const title = /^https?:\/\//i.test(n.link) ? el("a", { href: n.link, target: "_blank", rel: "noopener", text: n.title }) : n.title;
+    return el("li", {}, [title, " ", el("span", { class: "small muted" }, [n.company ? `${n.company} · ` : "", n.publishedAt ? M.ago(n.publishedAt) : ""])]);
+  }
+
+  function noticePart(page, yesterday) {
+    const day = page.newNotices, week = page.earlyNotices;
+    if (!day) return part("Early FDA notices", el("p", { text: "Early notices could not be read." }));
+    const older = week ? ` ${count(week.count, "notice")} published in the last 7 days.` : "";
+    return part("Early FDA notices", [
+      el("p", { text: day.count
+        ? `${count(day.count, "notice")} first seen since ${yesterday}, not yet classified.${older}`
+        : `No new early notice since ${yesterday}.${older}` }),
+      day.latest.length ? el("ul", { class: "plain" }, day.latest.map(noticeItem)) : null,
+    ]);
+  }
+
+  function changes(box, page) {
+    const yesterday = page.yesterday.slice(0, 10);
+    M.clear(box).append(
+      answer(page.answers.changes),
+      dataPart(page.changes, yesterday),
+      recallPart(page, yesterday),
+      noticePart(page, yesterday));
+  }
+
+  return { signals, changes };
 })();

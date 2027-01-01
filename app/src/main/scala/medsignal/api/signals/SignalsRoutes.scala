@@ -29,6 +29,44 @@ object SignalsRoutes extends RouteGroup:
   private object QueueQ extends OptionalQueryParamDecoderMatcher[String]("queue")
   private object LimitQ extends OptionalQueryParamDecoderMatcher[String]("limit")
 
+  /** The published tables the list reads. */
+  val Tables: List[String] =
+    List("signal", "drug", "term_category", "set_aside", "pair_flag", "term_group", "signal_priority")
+
+  /** The default list is the review queue; asking for terms, clusters or dismissed signals it leaves out
+    * lists everything.
+    */
+  private def queued(
+      status: Option[String],
+      category: Option[String],
+      clusters: Option[String],
+      queue: Option[String]
+  ): Boolean =
+    !queue.contains("all") && !status.contains("dismiss") &&
+      category.forall(c => c.isEmpty || c == "clinical") && clusters.forall(_.isEmpty)
+
+  /** What the list and the count of it both read: the signals and everything said about them, filtered. */
+  private def selection(
+      drugClass: Option[String],
+      status: Option[String],
+      labeled: Option[String],
+      category: Option[String],
+      clusters: Option[String],
+      queue: Option[String]
+  ): Fragment =
+    val where = Fragments.whereAndOpt(
+      // before the first ranking every signal is listed
+      Option.when(queued(status, category, clusters, queue))(
+        fr"(p.queued OR NOT EXISTS (SELECT 1 FROM signal_priority))"
+      ),
+      drugClass.map(c => fr"d.drug_class = $c"),
+      status.map(Columns.statusIs),
+      labeled.map(l => fr"s.labeled_status = $l"),
+      categoryFilter(category),
+      clusterFilter(clusters)
+    )
+    fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.notes ++ where
+
   def query(
       drugClass: Option[String],
       status: Option[String],
@@ -38,28 +76,28 @@ object SignalsRoutes extends RouteGroup:
       clusters: Option[String] = None,
       queue: Option[String] = None
   ): ConnectionIO[List[SignalRow]] =
-    // the default list is the review queue; asking for terms, clusters or dismissed signals it leaves out
-    // lists everything
-    val queued = !queue.contains("all") && !status.contains("dismiss") &&
-      category.forall(c => c.isEmpty || c == "clinical") && clusters.forall(_.isEmpty)
     val order =
-      if queued then fr"ORDER BY p.tier NULLS LAST, s.score DESC NULLS LAST, s.rxcui, s.term"
+      if queued(status, category, clusters, queue) then
+        fr"ORDER BY p.tier NULLS LAST, s.score DESC NULLS LAST, s.rxcui, s.term"
       else fr"ORDER BY s.score DESC NULLS LAST, s.rxcui, s.term"
-    val where = Fragments.whereAndOpt(
-      // before the first ranking every signal is listed
-      Option.when(queued)(fr"(p.queued OR NOT EXISTS (SELECT 1 FROM signal_priority))"),
-      drugClass.map(c => fr"d.drug_class = $c"),
-      status.map(Columns.statusIs),
-      labeled.map(l => fr"s.labeled_status = $l"),
-      categoryFilter(category),
-      clusterFilter(clusters)
-    )
     (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr"," ++ Columns.noteColumns ++ fr", d.name, d.drug_class" ++
-      fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.notes ++ where ++
-      order ++ fr"LIMIT $limit")
+      selection(drugClass, status, labeled, category, clusters, queue) ++ order ++ fr"LIMIT $limit")
       .query[(Columns.SignalColumns, String, Option[String])]
       .map((s, name, drugClass) => SignalRow(Columns.toSignal(s), name, drugClass))
       .to[List]
+
+  /** How many signals the same list holds, with no limit. */
+  def count(
+      drugClass: Option[String],
+      status: Option[String],
+      labeled: Option[String],
+      category: Option[String] = None,
+      clusters: Option[String] = None,
+      queue: Option[String] = None
+  ): ConnectionIO[Long] =
+    (fr"SELECT COUNT(*)" ++ selection(drugClass, status, labeled, category, clusters, queue))
+      .query[Long]
+      .unique
 
   private def clusterFilter(clusters: Option[String]): Option[Fragment] =
     clusters.filter(_.nonEmpty) match
@@ -92,16 +130,7 @@ object SignalsRoutes extends RouteGroup:
         case Some(None) => Respond.error(Status.BadRequest, "limit must be a whole number")
         case parsed     =>
           val limit = parsed.flatten.getOrElse(DefaultLimit).min(MaxLimit).max(1)
-          Respond.published(
-            xa,
-            "signal",
-            "drug",
-            "term_category",
-            "set_aside",
-            "pair_flag",
-            "term_group",
-            "signal_priority"
-          )(
+          Respond.published(xa, Tables*)(
             query(c, s, l, limit, k, f, u).map(Respond.json(Status.Ok, _))
           )
   }
