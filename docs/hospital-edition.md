@@ -55,7 +55,7 @@ only), Help.
 
 **Home page** ("This morning"): overdue work first; then "Reported, but not found on the label" with a line on what the
 AI found, "Active recalls" and "What changed since yesterday"; then the package check, what else is open and the setup
-steps.
+steps. Each row also names a close reaction the label does state.
 
 **AI review:** `ai_review_event` only grows. A pharmacist answers `confirm` (on the label) or `reject`; no answer changes
 a signal.
