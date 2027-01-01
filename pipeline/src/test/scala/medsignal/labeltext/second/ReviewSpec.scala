@@ -22,6 +22,18 @@ class ReviewSpec extends AnyFlatSpec with should.Matchers {
     Review.answers(Review.sheet(candidates)).left.map(_.size) shouldBe Left(2)
   }
 
+  it should "ask every differing row and a fixed sample of the agreed ones, without their answers" in {
+    def row(term: String) = Candidate("set", 1, "34084-4", "testin", term, "text")
+    val agreed = Seq("A", "B", "C").map(row(_).copy(reaction = "y", negated = "n"))
+    val (ask, trusted) = Review.shorter(Seq(row("D")), agreed, 2)
+    ask.size shouldBe 3
+    ask.map(_.reaction).distinct shouldBe Seq("")
+    trusted.map(c => (c.reaction, c.note)) shouldBe Seq("y" -> "not checked")
+    (ask ++ trusted).map(_.term).sorted shouldBe Seq("A", "B", "C", "D")
+    Review.shorter(Seq(row("D")), agreed.reverse, 2) shouldBe ((ask, trusted))
+    Review.answers(Review.sheet(trusted)).map(_.size) shouldBe Right(1)
+  }
+
   it should "become checked files that the scorer can read" in {
     val filled = Review
       .sheet(candidates)

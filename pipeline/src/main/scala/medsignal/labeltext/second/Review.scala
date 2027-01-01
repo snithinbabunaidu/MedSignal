@@ -1,6 +1,7 @@
 package medsignal.labeltext.second
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import medsignal.labeltext.dictionary.ReactionDictionary
 
 /** One candidate reaction a person is asked about. Nothing in it says who proposed it. */
 final case class Candidate(
@@ -9,7 +10,10 @@ final case class Candidate(
     loinc: String,
     drug: String,
     term: String,
-    passage: String
+    passage: String,
+    reaction: String = "",
+    negated: String = "",
+    note: String = ""
 )
 
 /** What the person wrote in one row; `reaction` and `negated` are blank until answered. */
@@ -41,8 +45,30 @@ object Review {
   def sheet(candidates: Seq[Candidate]): String = {
     val rows = candidates
       .sortBy(c => (c.drug, c.setId, c.loinc, c.term))
-      .map(c => Seq(c.drug, c.loinc, c.term, c.passage, "", "", "", c.setId, c.version.toString))
+      .map(c =>
+        Seq(c.drug, c.loinc, c.term, c.passage, c.reaction, c.negated, c.note, c.setId, c.version.toString)
+      )
     (Header +: rows).map(_.map(field).mkString(",")).mkString("\uFEFF", "\r\n", "\r\n")
+  }
+
+  /** For a shorter check. `agreed` are the candidates every source proposed alike, with that answer filled
+    * in; `differing` are the rest. A fixed sample of `agreed`, picked by the hash of each row, is asked again
+    * with the answer blanked. Returns the rows to ask and the rows taken on trust.
+    */
+  def shorter(
+      differing: Seq[Candidate],
+      agreed: Seq[Candidate],
+      sample: Int
+  ): (Seq[Candidate], Seq[Candidate]) = {
+    val (picked, trusted) = agreed
+      .sortBy(c =>
+        ReactionDictionary.sha256Hex(s"${c.setId}|${c.version}|${c.loinc}|${c.term}".getBytes("UTF-8"))
+      )
+      .splitAt(sample)
+    (
+      differing ++ picked.map(_.copy(reaction = "", negated = "", note = "")),
+      trusted.map(_.copy(note = "not checked"))
+    )
   }
 
   /** CSV as spreadsheets write it: quoted fields may hold separators, quotes and line breaks. */

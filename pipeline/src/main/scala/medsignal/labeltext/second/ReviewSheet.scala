@@ -17,8 +17,12 @@ import org.apache.spark.sql.SparkSession
   * candidates of the checked files, the rules and the second reader's cached answers, and the section texts.
   * It sends nothing to any model and stops if an answer is not cached.
   *
-  * `ReviewSheet import fresh_labels <filled.csv> <letter>` turns a filled sheet into checked files under
-  * `<referenceDir>/fresh_labels_checked/`, which `SecondReaderEval` then scores.
+  * It also writes a shorter check: `review_short.csv` (every row the three sources do not agree on, and a
+  * sample of 100 they do) and `assumed.csv` (the other agreed rows, not to be edited).
+  *
+  * `ReviewSheet import fresh_labels <filled.csv> <letter> [assumed.csv]` turns a filled sheet into checked
+  * files under `<referenceDir>/fresh_labels_checked/`, which `SecondReaderEval` then scores. The filled short
+  * sheet needs `assumed.csv` with it.
   */
 object ReviewSheet {
 
@@ -49,15 +53,20 @@ object ReviewSheet {
             .toMap
           val fromRules = sections
             .flatMap(LabelExtractor.mentionsOf(_, trie))
-            .map(m => (m.setId, m.version, m.loinc, m.term) -> m.passage)
+            .map(m => (m.setId, m.version, m.loinc, m.term) -> (m.passage, m.negated))
           val fromModel = sections
             .flatMap(reader.read(_).accepted)
-            .map(a => (a.setId, a.version, a.loinc, a.term) -> a.passage)
+            .map(a => (a.setId, a.version, a.loinc, a.term) -> (a.passage, a.negated))
           val fromFiles =
-            labels.flatMap(l => l.reactions.map(r => (l.setId, l.version, r.loinc, r.term) -> ""))
+            labels.flatMap(l =>
+              l.reactions.map(r => (l.setId, l.version, r.loinc, r.term) -> ("", r.negated))
+            )
           // the first passage found stands for the candidate, the rules' before the model's
           val pooled = (fromRules ++ fromModel ++ fromFiles).groupBy(_._1).map { case (key, rows) =>
-            key -> rows.map(_._2).find(_.nonEmpty).getOrElse("")
+            key -> rows.map(_._2._1).find(_.nonEmpty).getOrElse("")
+          }
+          val flags = Seq(fromRules, fromModel, fromFiles).map { source =>
+            source.groupBy(_._1).map { case (key, rows) => key -> rows.forall(_._2._2) }
           }
           val candidates = pooled.toSeq.map { case ((setId, version, loinc, term), passage) =>
             Candidate(setId, version, loinc, drugs((setId, version)), term, passage)
@@ -73,9 +82,24 @@ object ReviewSheet {
             )
           }
           Files.write(out.resolve("review.csv"), Review.sheet(candidates).getBytes(UTF_8))
+          val (agreed, differing) = candidates.partition { c =>
+            val said = flags.map(_.get((c.setId, c.version, c.loinc, c.term)))
+            said.forall(_.isDefined) && said.distinct.size == 1
+          }
+          val answered = agreed.map { c =>
+            val negated = flags.head((c.setId, c.version, c.loinc, c.term))
+            c.copy(reaction = "y", negated = if (negated) "y" else "n")
+          }
+          val (ask, trusted) = Review.shorter(differing, answered, 100)
+          Files.write(out.resolve("review_short.csv"), Review.sheet(ask).getBytes(UTF_8))
+          Files.write(out.resolve("assumed.csv"), Review.sheet(trusted).getBytes(UTF_8))
           println(s"review ${candidates.size} rows, ${sections.size} sections, ${labels.size} labels: $out")
+          println(s"review short ${ask.size} rows, ${differing.size} differing, ${trusted.size} assumed")
         case "import" =>
-          Review.answers(new String(Files.readAllBytes(Paths.get(args(2))), UTF_8)) match {
+          val files = args(2) +: args.toSeq.drop(4)
+          val read = files.map(f => Review.answers(new String(Files.readAllBytes(Paths.get(f)), UTF_8)))
+          val problems = read.flatMap(_.left.getOrElse(Nil))
+          Either.cond(problems.isEmpty, read.flatMap(_.getOrElse(Nil)), problems) match {
             case Left(errors) =>
               errors.take(20).foreach(println)
               println(s"review ${errors.size} problems, nothing written")
