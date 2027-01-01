@@ -28,21 +28,21 @@ const MedSignal = (() => {
     "34073-7": "Drug interactions",
   };
 
+  // [page, label, the role it needs, shown only when signals are published]
   const NAV = [
     ["index.html", "Home"],
-    ["scan.html", "Check a package"],
+    ["signals.html", "Signals", null, true],
     ["recalls.html", "Recalls"],
     ["alerts.html", "Alerts"],
+    ["scan.html", "Check a package"],
     ["pulls.html", "Pulls"],
     ["shortages.html", "Shortages"],
     ["reports.html", "Reports"],
   ];
 
-  // [page, label, the role it needs, shown only when signals are published]
   const MORE = [
     ["purchases.html", "Purchases"],
     ["formulary.html", "Formulary"],
-    ["signals.html", "Signals", null, true],
     ["insights.html", "Insights", null, true],
     ["health.html", "Data health"],
     ["admin.html", "Admin", "admin"],

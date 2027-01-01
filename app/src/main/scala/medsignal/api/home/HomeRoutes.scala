@@ -2,17 +2,22 @@ package medsignal.api.home
 
 import java.sql.Timestamp
 import java.time.{Clock, LocalDate, LocalDateTime}
+import java.time.format.DateTimeFormatter
 
-import cats.effect.IO
+import scala.util.Try
+
+import cats.effect.{IO, Ref}
 import cats.syntax.all.*
 import doobie.*
 import doobie.implicits.*
 import doobie.implicits.javatimedrivernative.*
-import medsignal.api.{Database, Respond, RouteGroup}
-import medsignal.api.alerts.Decisions
+import medsignal.api.{Database, Respond, RouteGroup, SignalRow}
+import medsignal.api.alerts.{AlertJob, Decisions}
+import medsignal.api.changes.ChangesRoutes
 import medsignal.api.feed.{RecallFeedJob, Staleness}
 import medsignal.api.purchases.{Concern, SiteImpact}
 import medsignal.api.recall.{CaseEvent, CaseRules}
+import medsignal.api.signals.SignalsRoutes
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.dsl.io.*
 import org.slf4j.LoggerFactory
@@ -78,12 +83,14 @@ object HomeRoutes extends RouteGroup:
       .query[Option[Timestamp]]
       .unique
 
-  private def notices(since: Timestamp): ConnectionIO[NoticeFigures] =
-    val recent = fr"FROM early_notice WHERE COALESCE(published_at, first_seen_at) >= $since"
+  /** Notices by when they were published (`seen` false) or first seen by this installation. */
+  private def notices(since: Timestamp, seen: Boolean = false): ConnectionIO[NoticeFigures] =
+    val day = if seen then fr"first_seen_at" else fr"COALESCE(published_at, first_seen_at)"
+    val recent = fr"FROM early_notice WHERE" ++ day ++ fr">= $since"
     (
       count(fr"SELECT COUNT(*)" ++ recent),
       (fr"SELECT title, company, link, published_at" ++ recent ++
-        fr"ORDER BY COALESCE(published_at, first_seen_at) DESC LIMIT 3")
+        fr"ORDER BY" ++ day ++ fr"DESC LIMIT 3")
         .query[(String, Option[String], String, Option[Timestamp])]
         .map((title, company, link, at) =>
           NoticeHead(title, company, link, at.map(_.toLocalDateTime.toString))
@@ -104,7 +111,156 @@ object HomeRoutes extends RouteGroup:
         ).mapN((listed, formulary) => Some(HomeRules.shortages(listed, formulary)))
     }
 
-  def page(xa: Transactor[IO], clock: Clock, impact: ConnectionIO[List[Concern]]): IO[HomePage] =
+  /** The signal figures last read, with what they were read from. */
+  private type Kept = Ref[IO, Option[(String, SignalFigures)]]
+
+  /** What the signal figures depend on: the publishes, and the decisions made since. None where publishes are
+    * not recorded, and then nothing is kept.
+    */
+  private val signalsVersion: ConnectionIO[Option[String]] =
+    Database.tablesExist("publish_state", "triage_event").flatMap {
+      case false => Option.empty[String].pure[ConnectionIO]
+      case true  =>
+        (
+          sql"SELECT table_name, published_at FROM publish_state ORDER BY table_name"
+            .query[(String, Option[Timestamp])]
+            .to[List],
+          sql"SELECT COUNT(*), MAX(decided_at) FROM triage_event".query[(Int, Option[Timestamp])].unique
+        ).mapN((publishes, decisions) => Some(s"$publishes $decisions"))
+    }
+
+  /** Counting the queue reads every signal, so the figures are kept until a publish or a decision. */
+  private def keptSignals(xa: Transactor[IO], kept: Kept): IO[Option[SignalFigures]] =
+    section(xa)(signalsVersion).map(_.flatten).flatMap {
+      case None          => signals(xa)
+      case Some(version) =>
+        kept.get.flatMap {
+          case Some((`version`, figures)) => IO.pure(Some(figures))
+          case _                          =>
+            signals(xa).flatTap(_.traverse_(figures => kept.set(Some(version -> figures))))
+        }
+    }
+
+  /** The top of the review queue as `GET /api/signals` lists it, limited to reactions not on the label. The
+    * queries are read side by side: each takes a connection, and none waits for another.
+    */
+  private def signals(xa: Transactor[IO]): IO[Option[SignalFigures]] =
+    val unlabeled = Some("unlabeled")
+    val notPublished = SignalFigures(false, 0, Nil, false, 0, None)
+    val loaded = Database
+      .tablesExist(SignalsRoutes.Tables*)
+      .flatMap(ok => if ok then any(fr"signal") else false.pure[ConnectionIO])
+    section(xa)(loaded).flatMap {
+      case None        => IO.pure(None)
+      case Some(false) => IO.pure(Some(notPublished))
+      case Some(true)  =>
+        (
+          section(xa)(SignalsRoutes.count(None, None, unlabeled)),
+          section(xa)(SignalsRoutes.query(None, None, unlabeled, HomeRules.Shown)),
+          section(xa)(
+            count(sql"SELECT COUNT(DISTINCT rxcui) FROM signal WHERE labeled_status = 'no_label'")
+          ),
+          section(xa, "publish_state")(
+            sql"SELECT MAX(published_at) FROM publish_state WHERE table_name = 'signal'"
+              .query[Option[Timestamp]]
+              .unique
+          ),
+          section(xa)(
+            sql"SELECT 1 FROM signal WHERE labeled_status <> 'no_label' LIMIT 1".query[Int].option
+          )
+        ).parMapN { (total, rows, unread, published, compared) =>
+          (total, rows, unread, compared).mapN { (n, top, without, read) =>
+            SignalFigures(
+              true,
+              n,
+              top.map(head),
+              read.isDefined,
+              without,
+              published.flatten.map(_.toLocalDateTime.toLocalDate.toString)
+            )
+          }
+        }
+    }
+
+  private def head(row: SignalRow): SignalHead =
+    val s = row.signal
+    SignalHead(
+      s.rxcui,
+      row.drugName,
+      s.term,
+      HomeRules.reaction(s.term),
+      s.a,
+      s.seriousShare.map(share => math.round(share * s.a)),
+      s.tier,
+      HomeRules.why(s.tier),
+      s.triageStatus
+    )
+
+  /** The days of the change stage's newest runs; a run id starts with its day. */
+  private val changeRuns: ConnectionIO[List[LocalDate]] =
+    Database.tablesExist("run_metrics").flatMap {
+      case false => List.empty[LocalDate].pure[ConnectionIO]
+      case true  =>
+        sql"""SELECT DISTINCT SUBSTRING(run_id, 1, 8) FROM run_metrics WHERE stage = 'changes.events'
+              ORDER BY 1 DESC LIMIT 2"""
+          .query[String]
+          .to[List]
+          .map(_.flatMap(d => Try(LocalDate.parse(d, DateTimeFormatter.BASIC_ISO_DATE)).toOption))
+    }
+
+  private val drugNames: ConnectionIO[Map[String, String]] =
+    Database.tablesExist("drug").flatMap {
+      case false => Map.empty[String, String].pure[ConnectionIO]
+      case true  => sql"SELECT rxcui, name FROM drug".query[(String, String)].to[List].map(_.toMap)
+    }
+
+  private def changes(yesterday: LocalDate): ConnectionIO[DataChanges] =
+    Database.tablesExist("change_event").flatMap {
+      case false => HomeRules.NoChangeRecord.pure[ConnectionIO]
+      case true  =>
+        (ChangesRoutes.latest, changeRuns, drugNames).mapN(HomeRules.dataChanges(_, _, _, yesterday))
+    }
+
+  /** Recall alerts raised since `since`, the most serious first. The grouped alert about older recalls, which
+    * the first run raises, is not news.
+    */
+  private def recallNews(since: Timestamp): ConnectionIO[RecallNews] =
+    val recent = fr"FROM alert WHERE kind = 'recall' AND raised_at >= $since AND recall_number IS NOT NULL"
+    (
+      count(fr"SELECT COUNT(*)" ++ recent),
+      (fr"SELECT recall_number, classification, title, answer, object_key, detail" ++ recent ++
+        // "Class I" is the shortest name, so the most serious sorts first
+        fr"ORDER BY LENGTH(classification), raised_at DESC, recall_number LIMIT ${HomeRules.Shown}")
+        .query[(String, String, String, Option[String], String, String)]
+        .map((number, cls, title, answer, key, detail) =>
+          RecallChange(number, cls, HomeRules.shortened(title), answer, HomeRules.what(key, detail))
+        )
+        .to[List],
+      Database.tablesExist("job_run").flatMap {
+        case false => Option.empty[Timestamp].pure[ConnectionIO]
+        case true  =>
+          sql"SELECT MAX(ran_at) FROM job_run WHERE ok AND name = ${AlertJob.name}"
+            .query[Option[Timestamp]]
+            .unique
+      }
+    ).mapN((n, items, checked) => RecallNews(n, items, checked.map(_.toLocalDateTime.toString)))
+
+  private def page(
+      xa: Transactor[IO],
+      clock: Clock,
+      impact: ConnectionIO[List[Concern]],
+      kept: Kept
+  ): IO[HomePage] =
+    // the signals are read while the rest is, so that the page is no slower for them
+    (rest(xa, clock, impact), keptSignals(xa, kept)).parMapN { (page, figures) =>
+      page.copy(
+        signals = figures,
+        signalsPublished = figures.exists(_.published),
+        answers = page.answers.copy(signals = HomeRules.signalsAnswer(figures))
+      )
+    }
+
+  private def rest(xa: Transactor[IO], clock: Clock, impact: ConnectionIO[List[Concern]]): IO[HomePage] =
     val now = LocalDateTime.now(clock)
     val at = Timestamp.valueOf(now)
     for
@@ -122,7 +278,10 @@ object HomeRoutes extends RouteGroup:
       success <- section(xa, "job_run")(lastSuccess)
       early <- section(xa, "early_notice")(notices(Timestamp.valueOf(now.minusDays(7))))
       short <- section(xa, "shortage", "shortage_load", "site_formulary")(shortages)
-      signals <- section(xa, "signal")(any(fr"signal"))
+      since = now.minusHours(24)
+      data <- section(xa)(changes(since.toLocalDate))
+      news <- section(xa, "alert")(recallNews(Timestamp.valueOf(since)))
+      newNotices <- section(xa, "early_notice")(notices(Timestamp.valueOf(since), seen = true))
       users <- section(xa, "app_user")(count(sql"SELECT COUNT(*) FROM app_user").map(_ > 1))
       formulary <- section(xa, "site_formulary")(any(fr"site_formulary"))
       purchases <- section(xa, "purchase")(any(fr"purchase"))
@@ -141,8 +300,23 @@ object HomeRoutes extends RouteGroup:
         Freshness(newest, succeeded.map(_.toString), current.stale, current.sourceQuiet),
         early,
         short.flatten,
-        signals.getOrElse(false),
-        Setup(users, formulary, purchases, units, checked)
+        false,
+        Setup(users, formulary, purchases, units, checked),
+        None,
+        data,
+        news,
+        newNotices,
+        since.withNano(0).toString,
+        Answers(
+          "",
+          HomeRules.recallsAnswer(
+            recalls,
+            formulary.contains(true) || purchases.contains(true),
+            newest,
+            current.stale
+          ),
+          HomeRules.changesAnswer(since, data, news, newNotices, current.stale)
+        )
       )
 
   def routes(xa: Transactor[IO]): HttpRoutes[IO] =
@@ -151,6 +325,7 @@ object HomeRoutes extends RouteGroup:
     routes(xa, clock, doobie.FC.delay(LocalDate.now(clock)).flatMap(SiteImpact.concerns(_)))
 
   def routes(xa: Transactor[IO], clock: Clock, impact: ConnectionIO[List[Concern]]): HttpRoutes[IO] =
+    val kept: Kept = Ref.unsafe[IO, Option[(String, SignalFigures)]](None)
     HttpRoutes.of[IO] { case GET -> Root / "api" / "home" =>
-      page(xa, clock, impact).flatMap(Respond.json(Status.Ok, _))
+      page(xa, clock, impact, kept).flatMap(Respond.json(Status.Ok, _))
     }

@@ -35,11 +35,21 @@ class HomeRoutesSpec extends ApiSpecBase:
 
   it should "answer with every section left out when no other part has tables" in {
     sql("DROP TABLE signal")
+    sql("DROP TABLE change_event")
     val empty = page(affected)
     (empty.recalls, empty.alerts, empty.pulls, empty.openCases) shouldBe (None, None, None, None)
     (empty.earlyNotices, empty.shortages, empty.signalsPublished) shouldBe (None, None, false)
     empty.setup shouldBe Setup(None, None, None, None, None)
     empty.freshness shouldBe Freshness(None, None, true, false)
+    // the questions are still answered: by saying what is not there
+    empty.signals.map(s => (s.published, s.count, s.top)) shouldBe Some((false, 0L, Nil))
+    empty.changes shouldBe Some(HomeRules.NoChangeRecord)
+    (empty.recallNews, empty.newNotices) shouldBe (None, None)
+    empty.answers shouldBe Answers(
+      "Signals are not published on this installation.",
+      "Recalls could not be matched.",
+      "Part of this could not be read, so it is not known whether anything changed."
+    )
   }
 
   it should "read the recalls, cases, feed run and formulary when they are there" in {
