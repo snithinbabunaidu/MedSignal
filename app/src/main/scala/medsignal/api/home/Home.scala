@@ -4,6 +4,7 @@ import java.time.{LocalDate, LocalDateTime}
 import java.util.regex.Pattern
 
 import io.circe.Codec
+import medsignal.api.ChangeEvent
 import medsignal.api.alerts.{Decisions, Fresh}
 import medsignal.api.impact.Answer
 import medsignal.api.purchases.{Concern, SiteRecall}
@@ -55,6 +56,73 @@ final case class NoticeHead(title: String, company: Option[String], link: String
 
 final case class NoticeFigures(count: Int, latest: List[NoticeHead]) derives Codec.AsObject
 
+/** One signal of the review queue whose reaction is not on the label. `tier` says why it ranks. */
+final case class SignalHead(
+    rxcui: String,
+    drug: String,
+    term: String,
+    reaction: String, // the term in normal case
+    reports: Long,
+    serious: Option[Long],
+    tier: Option[Int],
+    why: Option[String],
+    status: String
+) derives Codec.AsObject
+
+/** The review queue, limited to reactions that are not on the label. `published` is false until the signals
+  * are loaded; `compared` is false when no signal was compared with a label, so that no count means anything.
+  */
+final case class SignalFigures(
+    published: Boolean,
+    count: Long,
+    top: List[SignalHead],
+    compared: Boolean,
+    drugsWithoutLabel: Int,
+    dataDate: Option[String]
+) derives Codec.AsObject
+
+final case class KindCount(kind: String, count: Int) derives Codec.AsObject
+
+final case class ChangeLine(
+    kind: String,
+    key: String,
+    rxcui: Option[String],
+    drug: Option[String],
+    reaction: Option[String],
+    before: Option[String],
+    after: Option[String]
+) derives Codec.AsObject
+
+/** What the newest data update found. `checked` is its day and `since` the day it is compared with.
+  * `published` is false where no change record is published.
+  */
+final case class DataChanges(
+    published: Boolean,
+    checked: Option[String],
+    since: Option[String],
+    counts: List[KindCount],
+    items: List[ChangeLine],
+    line: String
+) derives Codec.AsObject
+
+/** A recall alert raised in the last 24 hours: a recall first seen, one that changed, or news that reopened a
+  * decided one.
+  */
+final case class RecallChange(
+    recallNumber: String,
+    classification: String,
+    title: String,
+    answer: Option[String],
+    what: String
+) derives Codec.AsObject
+
+/** `checked` is the last successful run of the matching, without which nothing new can be said. */
+final case class RecallNews(count: Int, items: List[RecallChange], checked: Option[String])
+    derives Codec.AsObject
+
+/** The one line that answers each question of the page. */
+final case class Answers(signals: String, recalls: String, changes: String) derives Codec.AsObject
+
 /** First-run steps. A missing value means that part of the app is not installed yet. */
 final case class Setup(
     users: Option[Boolean],
@@ -75,7 +143,13 @@ final case class HomePage(
     earlyNotices: Option[NoticeFigures],
     shortages: Option[Int],
     signalsPublished: Boolean,
-    setup: Setup
+    setup: Setup,
+    signals: Option[SignalFigures],
+    changes: Option[DataChanges],
+    recallNews: Option[RecallNews],
+    newNotices: Option[NoticeFigures], // first seen in the last 24 hours
+    yesterday: String, // what "since yesterday" compares with: 24 hours ago, UTC
+    answers: Answers
 ) derives Codec.AsObject
 
 /** The rules of the home page. Pure. */
@@ -83,6 +157,230 @@ object HomeRules:
 
   /** How many recalls the page lists one by one. */
   val Shown = 5
+
+  /** How many changes of each kind the page lists one by one. */
+  val ChangesShown = 5
+
+  // words of reaction terms that keep their capitals
+  private val Capitals: Map[String, String] = List(
+    "QT",
+    "HIV",
+    "INR",
+    "ECG",
+    "EEG",
+    "DNA",
+    "RNA",
+    "CSF",
+    "COVID-19",
+    "Stevens-Johnson",
+    "Guillain-Barre",
+    "Parkinson",
+    "Parkinson's",
+    "Alzheimer's",
+    "Crohn's",
+    "Cushing's",
+    "Cushingoid",
+    "Raynaud's",
+    "Sjogren's",
+    "Kounis",
+    "Epstein-Barr",
+    "Hodgkin's",
+    "Kaposi's",
+    "Quincke's",
+    "Lyell",
+    "Meniere's",
+    "Basedow's",
+    "Wolff-Parkinson-White",
+    "Fournier's",
+    "Peyronie's",
+    "Dupuytren's",
+    "Behcet's",
+    "Reye's",
+    "Brugada",
+    "Fanconi",
+    "Tourette's",
+    "Wernicke's",
+    "Korsakoff's",
+    "Lennox-Gastaut",
+    "Mallory-Weiss",
+    "Budd-Chiari",
+    "Addison's",
+    "Bell's",
+    "Horner's",
+    "Barrett's",
+    "Gilbert's",
+    "Henoch-Schonlein",
+    "Clostridium",
+    "Clostridioides",
+    "Pneumocystis",
+    "Candida",
+    "Aspergillus",
+    "Pseudomonas",
+    "Klebsiella",
+    "Escherichia",
+    "Staphylococcus",
+    "Streptococcus",
+    "Enterococcus",
+    "Helicobacter",
+    "Mycobacterium"
+  ).map(w => w.toLowerCase -> w).toMap
+
+  private val Lettered = "\\b(vitamin|hepatitis|factor) ([a-ek]\\d{0,2}|[ivx]+)\\b".r
+
+  /** A reaction term, stored in capitals, as a sentence would write it. */
+  def reaction(term: String): String =
+    val words = term.trim.toLowerCase.split(" ").map(w => Capitals.getOrElse(w, w)).mkString(" ")
+    Lettered.replaceAllIn(words, m => s"${m.group(1)} ${m.group(2).toUpperCase}").capitalize
+
+  /** Why a signal stands where it does in the queue, from its tier. */
+  def why(tier: Option[Int]): Option[String] = tier.collect {
+    case 1 => "Important medical event"
+    case 2 => "Mostly serious, and new or rising"
+  }
+
+  private def count(n: Long, one: String, many: String): String =
+    String.format(java.util.Locale.US, "%,d %s", Long.box(n), if n == 1 then one else many)
+
+  def signalsAnswer(signals: Option[SignalFigures]): String = signals match
+    case None                    => "The signals could not be read."
+    case Some(s) if !s.published => "Signals are not published on this installation."
+    case Some(s) if !s.compared  =>
+      "Not known: no signal has been compared with a drug label yet."
+    case Some(s) =>
+      val found =
+        if s.count == 0 then "The review queue holds no reaction that is missing from its drug's label."
+        else
+          count(s.count, "reaction in the review queue is", "reactions in the review queue are") +
+            " not on the drug's label."
+      val unread = s.drugsWithoutLabel
+      if unread == 0 then found
+      else found + " " + count(unread, "drug has", "drugs have") + " no label to compare with."
+
+  /** Never says that nothing is wrong: only what was matched, and when it could not be. */
+  def recallsAnswer(
+      recalls: Option[RecallFigures],
+      matchable: Boolean,
+      newestReport: Option[LocalDate],
+      stale: Boolean
+  ): String =
+    val answer = (recalls, newestReport) match
+      case (None, _)          => "Recalls could not be matched."
+      case _ if !matchable    => "Nothing can be matched yet."
+      case (_, None)          => "No recall data is loaded."
+      case (Some(r), Some(d)) =>
+        val affects = count(r.affected, "recall affects you", "recalls affect you")
+        (r.affected, r.cannotTell) match
+          case (0, 0) => s"No recall is waiting to be assessed or acted on. Data as of $d."
+          case (0, c) =>
+            "No recall is known to affect you, but " + count(c, "recall", "recalls") + " cannot be told."
+          case (_, 0) => s"$affects."
+          case (_, c) => s"$affects, and ${count(c, "more", "more")} cannot be told."
+    if stale && matchable && newestReport.isDefined then answer + " The recall list is out of date."
+    else answer
+
+  /** What the newest data update found. `runs` are the days of the change stage, newest first: a run that
+    * found nothing leaves no event, only its day.
+    */
+  def dataChanges(
+      events: List[ChangeEvent],
+      runs: List[LocalDate],
+      names: Map[String, String],
+      yesterday: LocalDate
+  ): DataChanges =
+    val found = events.headOption.map(_.runDate)
+    val checked = (found.toList ++ runs).maxByOption(_.toEpochDay)
+    val shown = if found == checked then events else Nil
+    val before = checked.flatMap(day => runs.filter(_.isBefore(day)).maxByOption(_.toEpochDay))
+    val since = before.orElse(checked.filter(_ => shown.isEmpty))
+    val line = checked match
+      case None                     => "No change in signals or labels has been recorded yet."
+      case Some(_) if shown.isEmpty =>
+        s"Signals, labels and recall data: nothing changed since ${since.fold("")(_.toString)}."
+      case Some(day) if day.isBefore(yesterday) =>
+        s"Signals, labels and recall data: no newer change is recorded since $day. The update of that day found:"
+      case Some(day) =>
+        s"Signals, labels and recall data: the data update of $day found" +
+          before.fold(":")(b => s", compared with $b:")
+    val kinds = List("new_signal", "signal_labeled", "label_updated", "recall_opened", "recall_closed")
+    val grouped = shown.groupBy(_.kind)
+    DataChanges(
+      true,
+      checked.map(_.toString),
+      since.map(_.toString),
+      kinds.flatMap(k => grouped.get(k).map(es => KindCount(k, es.size))),
+      kinds.flatMap(k => grouped.getOrElse(k, Nil).take(ChangesShown)).map { e =>
+        val term = Option.when(e.kind == "new_signal" || e.kind == "signal_labeled")(
+          e.objectKey.split('|').lift(1)
+        )
+        ChangeLine(
+          e.kind,
+          e.objectKey,
+          e.rxcui,
+          e.rxcui.flatMap(names.get),
+          term.flatten.map(reaction),
+          e.before,
+          e.after
+        )
+      },
+      line
+    )
+
+  val NoChangeRecord: DataChanges = DataChanges(
+    false,
+    None,
+    None,
+    Nil,
+    Nil,
+    "No change record of signals and labels is published on this installation."
+  )
+
+  /** What the alert says happened. The words of the decisions and of the class change are kept as stored. */
+  def what(objectKey: String, detail: String): String =
+    val words = List(Decisions.NewStock, Decisions.NewStockSeen, Decisions.Changed, Decisions.Reopened)
+    if objectKey.contains(":new:") then
+      val told = words.filter(detail.contains)
+      if told.isEmpty then "Open again" else told.mkString(". ")
+    else if objectKey.contains(":class") then "Changed: higher class or now affected"
+    else words.find(detail.startsWith(_)).getOrElse("First seen")
+
+  /** One line for what changed since yesterday. It says "nothing changed" only when every part was read and
+    * new recalls were in fact checked.
+    */
+  def changesAnswer(
+      yesterday: LocalDateTime,
+      data: Option[DataChanges],
+      news: Option[RecallNews],
+      notices: Option[NoticeFigures],
+      stale: Boolean
+  ): String =
+    val day = yesterday.toLocalDate
+    val unread = data.isEmpty || news.isEmpty || notices.isEmpty
+    val fresh = data.toList
+      .filter(_.checked.exists(c => !LocalDate.parse(c).isBefore(day)))
+      .flatMap(_.counts)
+      .map(_.count)
+      .sum
+    // said by source: one recall can be in the data update and raise an alert, so they are not added up
+    val found = List(
+      (fresh, "change in the data update", "changes in the data update"),
+      (news.fold(0)(_.count), "recall alert", "recall alerts"),
+      (notices.fold(0)(_.count), "early notice", "early notices")
+    ).collect { case (n, one, many) if n > 0 => count(n, one, many) }
+    // without a successful matching run since yesterday, no new recall alert means nothing
+    val unchecked = news.exists(n => !n.checked.exists(c => LocalDateTime.parse(c).isAfter(yesterday)))
+    val late =
+      if unchecked then
+        Some(
+          "new recalls have not been checked since " +
+            news.flatMap(_.checked).fold("this installation started")(_.take(10))
+        )
+      else Option.when(stale)("the recall list has not been updated in the last 24 hours")
+    if found.nonEmpty then
+      found.mkString(s"Since $day: ", ", ", ".") +
+        (if unread then " Part of this could not be read."
+         else late.fold("")(why => s" But $why."))
+    else if unread then "Part of this could not be read, so it is not known whether anything changed."
+    else late.fold(s"Nothing changed since $day.")(why => s"Not known: $why.")
 
   /** At most 140 characters, cut between words and marked as cut. */
   def shortened(text: String): String =
