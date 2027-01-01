@@ -432,7 +432,7 @@ class HomeQuestionsSpec extends SignInSpecBase with OneInstancePerTest:
       .map(id => html.indexOf(s"id=\"$id\""))
     at.foreach(_ should be > 0)
     at shouldBe at.sorted
-    html should include("Reported, but not on the label")
+    html should include("Reported, but not found on the label")
     html should include("Active recalls")
     html should include("What changed since yesterday")
   }

@@ -1,6 +1,6 @@
-// Two of the three questions of the home page, drawn from /api/home: the reactions reported but not on the
-// label, with the marks of js/ai.js, and what changed since yesterday. js/home.js draws the recalls and calls
-// `Morning`.
+// Two of the three questions of the home page, drawn from /api/home: the reactions reported but not found on
+// the label, with the marks of js/ai.js, and what changed since yesterday. js/home.js draws the recalls and
+// calls `Morning`.
 "use strict";
 
 const Morning = (() => {
@@ -17,7 +17,7 @@ const Morning = (() => {
   const count = (n, one, many) => `${M.int(n)} ${n === 1 ? one : many || `${one}s`}`;
   const answer = text => el("p", { class: "q-answer", text });
 
-  // ---------- reported, but not on the label ----------
+  // ---------- reported, but not found on the label ----------
 
   function signalRow(s) {
     const numbers = [count(s.reports, "report"), s.serious === undefined || s.serious === null ? null : `${M.int(s.serious)} serious`]
