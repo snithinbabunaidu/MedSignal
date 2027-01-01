@@ -6,6 +6,7 @@
 <title>Signals · MedSignal</title>
 <link rel="icon" type="image/png" href="icons/medsignal.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/ai.css">
 </head>
 <body data-page="signals.html">
 <main>
@@ -43,8 +44,10 @@
     <option value="dismiss">Dismissed</option>
     <option value="reopened">Reopened</option>
     <option value="">Any</option></select></label>
+  <label for="f-ai" class="check ai-check" id="f-ai-box" hidden><input type="checkbox" id="f-ai">AI needs a check <span id="ai-count"></span></label>
   <span class="count" id="count" aria-live="polite"></span>
 </form>
+<p class="muted small" id="ai-note" role="status" hidden></p>
 <p class="muted small" id="scope-note" hidden></p>
 <div class="table-wrap"><table id="signals">
   <caption>PRR: proportional reporting ratio. ROR low: lower 95% bound of the reporting odds ratio. Serious: share of the reports with a serious outcome. Growth: change over four quarters.</caption>
