@@ -1,0 +1,8 @@
+# HTTPS in front of MedSignal with Caddy installed on the same server. Phone cameras need HTTPS.
+# Use your own name. `tls internal` makes Caddy its own certificate authority: every phone and PC must
+# then trust its root certificate. With a certificate from your hospital use:
+#   tls /etc/caddy/medsignal.crt /etc/caddy/medsignal.key
+medsignal.hospital.example {
+    tls internal
+    reverse_proxy 127.0.0.1:8080
+}
