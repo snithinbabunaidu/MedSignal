@@ -149,6 +149,19 @@ object AiRules:
   def needsCheck(finding: Finding, history: List[ReviewDecision]): Boolean =
     disagrees(finding.comparison) && standing(finding, history).isEmpty
 
+  /** The mark of a signal nobody has decided. */
+  val Waiting: String = "waiting"
+
+  /** What a list says beside a signal: none where the two agree, else `waiting` or the decision in force. */
+  def mark(finding: Finding, history: List[ReviewDecision]): Option[String] =
+    Option.when(disagrees(finding.comparison))(standing(finding, history).fold(Waiting)(_.decision))
+
+  /** True when the AI says the label does state the reaction. A denial is not that, and neither is a passage
+    * only the rules found.
+    */
+  def saysOnLabel(finding: Finding): Boolean =
+    finding.comparison != "rules_only" && !finding.negated.contains(true)
+
   /** Names the label version and quote of a finding. */
   def key(finding: Finding): String =
     val parts = List(

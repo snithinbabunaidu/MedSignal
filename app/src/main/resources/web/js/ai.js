@@ -1,4 +1,5 @@
-// The AI reader's findings beside what the rules found, and the pharmacist's answer. Used by drug.js.
+// The AI reader's findings beside what the rules found, and the pharmacist's answer (drug.js), and the mark
+// that the lists of signals show (signals.js, today.js).
 // The AI changes nothing by itself: a pharmacist's answer is recorded, and the signal stays as it is.
 "use strict";
 
@@ -185,5 +186,20 @@ const AiReader = (() => {
     return container.querySelector(".ai-standing");
   }
 
-  return { render };
+  const MARKS = {
+    waiting: { kind: "waiting", text: "AI: needs a check" },
+    confirm: { kind: "on-label", text: "Pharmacist: on the label" },
+    reject: { kind: "off-label", text: "Pharmacist: not on the label" },
+  };
+
+  /** The mark of a listed signal, a link to its evidence. `state` is `waiting` or the decision; null for none. */
+  function mark(state, drug, rxcui, term) {
+    const known = MARKS[state];
+    if (!known) return null;
+    const link = M.drugLink(rxcui, term, known.text);
+    link.setAttribute("aria-label", `${known.text}: ${drug}, ${term}`);
+    return el("span", { class: `ai-mark ${known.kind}` }, link);
+  }
+
+  return { render, mark };
 })();

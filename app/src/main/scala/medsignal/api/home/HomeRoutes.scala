@@ -12,6 +12,7 @@ import doobie.*
 import doobie.implicits.*
 import doobie.implicits.javatimedrivernative.*
 import medsignal.api.{Database, Respond, RouteGroup, SignalRow}
+import medsignal.api.ai.{AiRules, AiStore}
 import medsignal.api.alerts.{AlertJob, Decisions}
 import medsignal.api.changes.ChangesRoutes
 import medsignal.api.feed.{RecallFeedJob, Staleness}
@@ -114,8 +115,16 @@ object HomeRoutes extends RouteGroup:
   /** The signal figures last read, with what they were read from. */
   private type Kept = Ref[IO, Option[(String, SignalFigures)]]
 
-  /** What the signal figures depend on: the publishes, and the decisions made since. None where publishes are
-    * not recorded, and then nothing is kept.
+  /** The answers recorded about the AI's findings; they only grow, so the count tells a new one. */
+  private val aiAnswers: ConnectionIO[(Int, Option[Timestamp])] =
+    Database.tablesExist("ai_review_event").flatMap {
+      case false => (0, Option.empty[Timestamp]).pure[ConnectionIO]
+      case true  =>
+        sql"SELECT COUNT(*), MAX(decided_at) FROM ai_review_event".query[(Int, Option[Timestamp])].unique
+    }
+
+  /** What the signal figures depend on: the publishes, and the decisions made since, on signals and on the
+    * AI's findings. None where publishes are not recorded, and then nothing is kept.
     */
   private val signalsVersion: ConnectionIO[Option[String]] =
     Database.tablesExist("publish_state", "triage_event").flatMap {
@@ -125,8 +134,9 @@ object HomeRoutes extends RouteGroup:
           sql"SELECT table_name, published_at FROM publish_state ORDER BY table_name"
             .query[(String, Option[Timestamp])]
             .to[List],
-          sql"SELECT COUNT(*), MAX(decided_at) FROM triage_event".query[(Int, Option[Timestamp])].unique
-        ).mapN((publishes, decisions) => Some(s"$publishes $decisions"))
+          sql"SELECT COUNT(*), MAX(decided_at) FROM triage_event".query[(Int, Option[Timestamp])].unique,
+          aiAnswers
+        ).mapN((publishes, decisions, answers) => Some(s"$publishes $decisions $answers"))
     }
 
   /** Counting the queue reads every signal, so the figures are kept until a publish or a decision. */
@@ -137,12 +147,55 @@ object HomeRoutes extends RouteGroup:
         kept.get.flatMap {
           case Some((`version`, figures)) => IO.pure(Some(figures))
           case _                          =>
-            signals(xa).flatTap(_.traverse_(figures => kept.set(Some(version -> figures))))
+            // figures with an unread AI reading are not kept, so that the next request tries again
+            signals(xa).flatTap(
+              _.filter(_.ai.forall(_.read)).traverse_(figures => kept.set(Some(version -> figures)))
+            )
         }
     }
 
+  /** What the AI reading says of the review queue: the mark of each signal where it differs from the rules,
+    * how many of the queue's reactions not on the label it found there and nobody has checked, and whether it
+    * has read every label in full.
+    */
+  private final case class AiQueue(
+      marks: Map[(String, String), String],
+      unchecked: Long,
+      everyLabel: Boolean
+  )
+
+  private val aiQueue: ConnectionIO[AiQueue] =
+    (
+      AiStore.differingFindings,
+      AiStore.allDecisions,
+      SignalsRoutes.pairs(Some("unlabeled"), AiStore.differsOnSignal),
+      AiStore.labelReads
+    ).mapN { (findings, decisions, queue, reads) =>
+      val history = decisions.groupBy(d => (d.rxcui, d.term))
+      val marked = findings.flatMap { f =>
+        val pair = (f.rxcui, f.term)
+        AiRules.mark(f, history.getOrElse(pair, Nil)).map(mark => (pair, mark, AiRules.saysOnLabel(f)))
+      }
+      val onLabel = marked.collect { case (pair, AiRules.Waiting, true) => pair }.toSet
+      val summary = AiRules.summary(reads)
+      AiQueue(
+        marked.map((pair, mark, _) => pair -> mark).toMap,
+        queue.count(onLabel).toLong,
+        summary.full == summary.labels
+      )
+    }
+
+  /** None while no AI reading is published, `Some(None)` when it cannot be read. */
+  private def ai(xa: Transactor[IO]): IO[Option[Option[AiQueue]]] =
+    section(xa)(AiStore.published).flatMap {
+      case None        => IO.pure(Some(None))
+      case Some(false) => IO.pure(None)
+      case Some(true)  => section(xa)(aiQueue).map(Some(_))
+    }
+
   /** The top of the review queue as `GET /api/signals` lists it, limited to reactions not on the label. The
-    * queries are read side by side: each takes a connection, and none waits for another.
+    * queries are read side by side: each takes a connection, and none waits for another. The AI reading adds
+    * marks and a line; it moves and hides nothing.
     */
   private def signals(xa: Transactor[IO]): IO[Option[SignalFigures]] =
     val unlabeled = Some("unlabeled")
@@ -167,22 +220,28 @@ object HomeRoutes extends RouteGroup:
           ),
           section(xa)(
             sql"SELECT 1 FROM signal WHERE labeled_status <> 'no_label' LIMIT 1".query[Int].option
-          )
-        ).parMapN { (total, rows, unread, published, compared) =>
+          ),
+          ai(xa)
+        ).parMapN { (total, rows, unread, published, compared, reading) =>
           (total, rows, unread, compared).mapN { (n, top, without, read) =>
+            val marks = reading.flatten.fold(Map.empty[(String, String), String])(_.marks)
             SignalFigures(
               true,
               n,
-              top.map(head),
+              top.map(row => head(row, marks.get((row.signal.rxcui, row.signal.term)))),
               read.isDefined,
               without,
-              published.flatten.map(_.toLocalDateTime.toLocalDate.toString)
+              published.flatten.map(_.toLocalDateTime.toLocalDate.toString),
+              // with nothing counted there is nothing for the AI to add to
+              reading
+                .filter(_ => n > 0 && read.isDefined)
+                .map(queue => HomeRules.aiDoubts(queue.map(q => (q.unchecked, q.everyLabel))))
             )
           }
         }
     }
 
-  private def head(row: SignalRow): SignalHead =
+  private def head(row: SignalRow, mark: Option[String]): SignalHead =
     val s = row.signal
     SignalHead(
       s.rxcui,
@@ -193,7 +252,8 @@ object HomeRoutes extends RouteGroup:
       s.seriousShare.map(share => math.round(share * s.a)),
       s.tier,
       HomeRules.why(s.tier),
-      s.triageStatus
+      s.triageStatus,
+      mark
     )
 
   /** The days of the change stage's newest runs; a run id starts with its day. */

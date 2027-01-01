@@ -77,6 +77,13 @@ object AiStore:
 
   def findings(rxcui: String): ConnectionIO[List[Finding]] = findingsWhere(fr"WHERE af.rxcui = $rxcui")
 
+  /** Every finding where the AI and the rules differ, without the signals' rows. */
+  val differingFindings: ConnectionIO[List[Finding]] = findingsWhere(fr"WHERE af.comparison <> 'both'")
+
+  /** Holds for a row `s` of `signal` where the AI and the rules differ. */
+  val differsOnSignal: Fragment = fr"""EXISTS (SELECT 1 FROM ai_finding af
+    WHERE af.rxcui = s.rxcui AND af.term = s.term AND af.comparison <> 'both')"""
+
   def finding(rxcui: String, term: String): ConnectionIO[Option[Finding]] =
     findingsWhere(fr"WHERE af.rxcui = $rxcui AND af.term = $term").map(_.headOption)
 

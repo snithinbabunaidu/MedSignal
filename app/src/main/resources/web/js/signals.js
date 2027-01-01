@@ -43,14 +43,7 @@
       s.copyShare ? el("span", { class: "flag", title: `${M.percent(s.copyShare)} of the cases carry nearly the same list of reactions`, text: "copied reports" }) : null];
   }
 
-  function aiMark(r) {
-    const s = r.signal;
-    const mark = marks.get(keyOf(s));
-    if (!mark) return null;
-    const link = M.drugLink(s.rxcui, s.term, mark.text);
-    link.setAttribute("aria-label", `${mark.text}: ${r.drugName}, ${s.term}`);
-    return el("span", { class: `ai-mark ${mark.kind}` }, link);
-  }
+  const aiMark = r => AiReader.mark(marks.get(keyOf(r.signal)), r.drugName, r.signal.rxcui, r.signal.term);
 
   /** The AI reading of the list, or null when it could not be loaded. It never removes a signal. */
   async function loadAi() {
@@ -58,10 +51,8 @@
     try { ai = await M.getJson("/api/ai/signals"); } catch (e) { ai = null; }
     marks = new Map();
     if (ai && ai.available) {
-      for (const w of ai.waiting) marks.set(keyOf(w.row.signal), { kind: "waiting", text: "AI: needs a check" });
-      for (const d of ai.decided) marks.set(keyOf(d), d.decision === "confirm"
-        ? { kind: "on-label", text: "Pharmacist: on the label" }
-        : { kind: "off-label", text: "Pharmacist: not on the label" });
+      for (const w of ai.waiting) marks.set(keyOf(w.row.signal), "waiting");
+      for (const d of ai.decided) marks.set(keyOf(d), d.decision);
     }
     return ai;
   }

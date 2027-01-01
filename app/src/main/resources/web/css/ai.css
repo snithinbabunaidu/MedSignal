@@ -1,4 +1,4 @@
-/* ---------- the AI reader's findings (drug, signals and data health pages) ---------- */
+/* ---------- the AI reader's findings (home, drug, signals and data health pages) ---------- */
 
 .ai-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--s-4); }
 .ai-side { min-width: 0; padding: var(--s-3) var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); overflow-wrap: anywhere; }
@@ -15,7 +15,7 @@
 .ai-decision details { margin-top: var(--s-3); }
 .ai-decision summary { cursor: pointer; line-height: 44px; }
 
-/* signals table and filter */
+/* marks in the lists of signals, and the filter */
 .ai-mark { display: block; margin-top: var(--s-1); font-size: var(--fs-xs); }
 .ai-mark a { display: inline-block; padding: 0.15rem 0.5rem; border-radius: var(--pill); border: 1px solid var(--line-strong); font-weight: 600; white-space: nowrap; }
 .ai-mark.waiting a { background: var(--warn-bg); border-color: var(--warn-fill); color: var(--warn); }

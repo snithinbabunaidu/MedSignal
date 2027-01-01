@@ -119,13 +119,28 @@ class HomeRulesSpec extends AnyFlatSpec with Matchers:
     List(quiet, both, unsure, None).foreach(r => answer(r).toLowerCase should not include "safe")
   }
 
-  it should "say how many reactions are not on the label, and for which drugs it cannot be told" in {
+  it should "say how many reactions were not found on the label, and for which drugs it cannot be told" in {
     def answer(count: Long, without: Int) =
       HomeRules.signalsAnswer(Some(SignalFigures(true, count, Nil, true, without, None)))
-    answer(1600, 0) shouldBe "1,600 reactions in the review queue are not on the drug's label."
+    answer(1600, 0) shouldBe "1,600 reactions in the review queue were not found on the drug's label."
     answer(1, 1) shouldBe
-      "1 reaction in the review queue is not on the drug's label. 1 drug has no label to compare with."
+      "1 reaction in the review queue was not found on the drug's label. 1 drug has no label to compare with."
     answer(0, 0) shouldBe "The review queue holds no reaction that is missing from its drug's label."
+  }
+
+  it should "say what the AI found of them, and never let an unread label pass for agreement" in {
+    def line(found: Long, everyLabel: Boolean) = HomeRules.aiDoubts(Some((found, everyLabel))).line
+    line(1, true) shouldBe
+      "The AI did find 1 of those reactions on the label. Nobody has checked it yet."
+    line(1234, false) shouldBe "The AI did find 1,234 of those reactions on the label. " +
+      "Nobody has checked them yet. The AI has not read every label in full."
+    line(
+      0,
+      false
+    ) shouldBe "No reaction counted here that the AI found on the label is waiting for a check." +
+      " The AI has not read every label in full."
+    HomeRules.aiDoubts(None) shouldBe
+      AiDoubts(false, 0, "The AI reading could not be read, so it is not known what the AI found.")
   }
 
   it should "compare the newest update with the one before it" in {

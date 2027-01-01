@@ -1,5 +1,6 @@
 // Two of the three questions of the home page, drawn from /api/home: the reactions reported but not on the
-// label, and what changed since yesterday. js/home.js draws the recalls and calls `Morning`.
+// label, with the marks of js/ai.js, and what changed since yesterday. js/home.js draws the recalls and calls
+// `Morning`.
 "use strict";
 
 const Morning = (() => {
@@ -27,6 +28,7 @@ const Morning = (() => {
         el("span", { class: "muted", text: `${numbers}.${s.why ? ` ${s.why}.` : ""}` }),
         // a decision somebody made is said, so that the same row is not worked twice
         s.status === "open" ? null : el("span", { class: "marks" }, M.badge(s.status)),
+        AiReader.mark(s.ai, s.drug, s.rxcui, s.term),
       ]),
       el("a", {
         class: "button", href: `drug.html?${new URLSearchParams({ rxcui: s.rxcui, term: s.term })}`,
@@ -53,9 +55,19 @@ const Morning = (() => {
     ];
   }
 
+  /** What the AI reading says about the reactions the answer counts, so that the rules are not read alone. */
+  function aiLine(figures) {
+    const ai = figures && figures.ai;
+    if (!ai) return null;
+    return el("p", { class: ai.read && !ai.unchecked ? null : "ai-warning" }, [
+      ai.line,
+      ai.read ? [" ", el("a", { href: "signals.html?ai=check", text: "See every signal that needs a check" })] : null,
+    ]);
+  }
+
   function signals(box, page) {
     const figures = page.signals;
-    M.clear(box).append(...[answer(page.answers.signals), ...signalBody(figures)].filter(Boolean));
+    M.clear(box).append(...[answer(page.answers.signals), aiLine(figures), ...signalBody(figures)].filter(Boolean));
     document.getElementById("all-signals").hidden = !(figures && figures.published);
   }
 

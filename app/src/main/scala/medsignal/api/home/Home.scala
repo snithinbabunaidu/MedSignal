@@ -66,11 +66,18 @@ final case class SignalHead(
     serious: Option[Long],
     tier: Option[Int],
     why: Option[String],
-    status: String
+    status: String,
+    ai: Option[String] = None // where the AI and the rules differ: `waiting`, `confirm` or `reject`
 ) derives Codec.AsObject
 
-/** The review queue, limited to reactions that are not on the label. `published` is false until the signals
-  * are loaded; `compared` is false when no signal was compared with a label, so that no count means anything.
+/** What the AI reading says about the reactions the answer counts. `unchecked` of them it found on the label
+  * and nobody has checked. `read` is false when the reading is published but could not be read.
+  */
+final case class AiDoubts(read: Boolean, unchecked: Long, line: String) derives Codec.AsObject
+
+/** The review queue, limited to reactions that the rules did not find on the label. `published` is false
+  * until the signals are loaded; `compared` is false when no signal was compared with a label, so that no
+  * count means anything. `ai` is absent while no AI reading is published.
   */
 final case class SignalFigures(
     published: Boolean,
@@ -78,7 +85,8 @@ final case class SignalFigures(
     top: List[SignalHead],
     compared: Boolean,
     drugsWithoutLabel: Int,
-    dataDate: Option[String]
+    dataDate: Option[String],
+    ai: Option[AiDoubts] = None
 ) derives Codec.AsObject
 
 final case class KindCount(kind: String, count: Int) derives Codec.AsObject
@@ -250,11 +258,27 @@ object HomeRules:
       val found =
         if s.count == 0 then "The review queue holds no reaction that is missing from its drug's label."
         else
-          count(s.count, "reaction in the review queue is", "reactions in the review queue are") +
-            " not on the drug's label."
+          count(s.count, "reaction in the review queue was", "reactions in the review queue were") +
+            " not found on the drug's label."
       val unread = s.drugsWithoutLabel
       if unread == 0 then found
       else found + " " + count(unread, "drug has", "drugs have") + " no label to compare with."
+
+  /** What the AI adds to the answer about signals. `found` is how many of the reactions counted there it
+    * found on the label and nobody has checked, and whether it has read every label in full; none when its
+    * reading could not be read.
+    */
+  def aiDoubts(found: Option[(Long, Boolean)]): AiDoubts = found match
+    case None =>
+      AiDoubts(false, 0, "The AI reading could not be read, so it is not known what the AI found.")
+    case Some((n, everyLabel)) =>
+      val said =
+        if n == 0 then "No reaction counted here that the AI found on the label is waiting for a check."
+        else
+          "The AI did find " + count(n, "of those reactions", "of those reactions") + " on the label. " +
+            s"Nobody has checked ${if n == 1 then "it" else "them"} yet."
+      val gap = if everyLabel then "" else " The AI has not read every label in full."
+      AiDoubts(true, n, said + gap)
 
   /** Never says that nothing is wrong: only what was matched, and when it could not be. */
   def recallsAnswer(
