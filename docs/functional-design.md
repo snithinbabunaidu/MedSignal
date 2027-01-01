@@ -127,7 +127,7 @@ val quarterly: Step[StageResult] = for {
 ```
 
 - The for-comprehension shows the shape of a run. The orchestrator (task C1) builds the same composition from the registered stages, in dependency order.
-- A failed quality check short-circuits. Publishing bad numbers is not prevented by a flag someone must remember to test; it cannot be reached.
+- A failed quality check short-circuits. Publishing bad numbers is not prevented by a flag someone must remember to test; it cannot be reached. A check that only warns (the AI reader's) does not stop the run.
 - `Step` gets a lawful `Monad` instance and is checked with the monad laws, so regrouping the steps of a run cannot change its result.
 
 Drug-name resolution is the same shape with `Option`: try the override file, then the active-ingredient column, then the exact match, then the stripped match. That is `orElse` over four functions, and each function is tested alone.
@@ -143,7 +143,7 @@ case object NegatedOnly extends Evidence(1)
 case object Listed      extends Evidence(2)
 ```
 
-Combining by "higher rank wins" is associative, commutative and **idempotent** (a bounded semilattice). So the decision is the same whichever section is read first, however Spark partitions the sentences, and however many times the same sentence is seen. Re-running extraction can never flip a result.
+Combining by "higher rank wins" is associative, commutative and **idempotent** (a bounded semilattice). So the decision is the same whichever section is read first, however Spark partitions the sentences, and however many times the same sentence is seen. Re-running extraction can never flip a result. The AI reader's findings are not part of this evidence and never change a status.
 
 ## 5. Type classes: one definition per behaviour
 

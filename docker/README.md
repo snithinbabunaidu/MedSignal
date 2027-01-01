@@ -18,11 +18,13 @@ From the repository root:
 docker compose up --build
 ```
 
-Then open `http://localhost:8080`, or check every page and endpoint with:
+Then open `http://localhost:8080`, or check it with:
 
 ```sh
 docker/smoke.sh
 ```
+
+Data needs a sign-in. Without an account the script checks only the pages and that data is refused. To check the published data too, create the first administrator in the browser and set `MEDSIGNAL_SMOKE_USER` and `MEDSIGNAL_SMOKE_PASSWORD`.
 
 Stop with Ctrl-C or `docker compose down`. `docker compose down -v` also deletes the serving database, triage decisions included.
 

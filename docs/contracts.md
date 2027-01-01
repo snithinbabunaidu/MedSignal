@@ -21,7 +21,8 @@ Status: proposed. Spikes F4 and F5 may adjust the parsing parts; nothing here ha
 |---|---|
 | `data/raw/<source>/` | Downloaded files, never committed |
 | `data/raw/<table>`, `data/clean/<table>`, `data/results/<table>` | Delta tables |
-| `data/ops/<table>` | `run_manifest`, `run_metrics`, `rejects`, `extraction_score` |
+| `data/ops/<table>` | `run_manifest`, `run_metrics`, `rejects`, `check_result`, `extraction_score`, `ai_section_read`, `ai_score` |
+| `data/second_reader/` | The AI reader's saved answers and spend ledger (`medsignal.secondreader.dir`) |
 | `data/reference/` | Small committed files |
 | `data/interchange/labels/` | JSON Lines and `label_section.ddl` written by `labels`, read by `pipeline` |
 
@@ -131,6 +132,9 @@ FAERS raw tables are partitioned by `quarter`. `recall_raw` is upserted by `reca
 | `RecallText` | `RecallText` | recallNumber | recallNumber: String, codeText: String (the code text and its second field) |
 | `ChangeEvent` | `ChangeEvent` | runDate, kind, objectKey | runDate: Date, kind: String (new_signal, signal_labeled, label_updated, recall_opened, recall_closed), objectKey: String, rxcui: Option[String], before: Option[String], after: Option[String] |
 | `TriageDecision` | `TriageDecision` | eventId | eventId: String, rxcui, term, decision: String, note: Option[String], user: String, decidedAt: Timestamp |
+| `AiFinding` | `AiFinding` | setId, version, loinc, term | setId: String, version: Int, loinc: String, term: String, negated: Boolean, passage: String, startOffset: Int, endOffset: Int, model: String, effort: String, promptVersion: Int, readAt: Timestamp |
+
+The AI reader's operational tables are `ai_section_read` (`AiSectionRead`: one row per searched section, with status `read`, `failed` or `unread`) and `ai_score` (`AiScore`: unique on model, promptVersion, checkedSet). A quality check result has status `pass`, `fail`, `warn` or `skipped`; only `fail` stops the run.
 
 Phase 6 adds `SignalHistory` (Signal columns plus asOfQuarter), `BacktestResult`, `ClassSignal`, `InteractionSignal`, `TrialEvidence`, `Exposure`; each is defined in the brief of the task that creates it.
 
@@ -151,7 +155,9 @@ object Disproportionality {
 
 ## Serving database (written by A1, read by `app`)
 
-Tables mirror results, lower-snake-case: `drug`, `signal`, `adverse_event_stat`, `labeled_reaction`, `recall`, `change_event`, `run_metrics`, `extraction_score`. One table written by the app: `triage_event(event_id, rxcui, term, decision, note, user_name, decided_at)`.
+Tables mirror results, lower-snake-case: `drug`, `signal`, `adverse_event_stat`, `labeled_reaction`, `recall`, `change_event`, `run_metrics`, `extraction_score`. The app writes its own tables, among them `triage_event(event_id, rxcui, term, decision, note, user_name, decided_at)` and `ai_review_event(event_no, rxcui, term, decision, note, user_name, decided_at, set_id, version, loinc, passage, start_offset, end_offset, comparison, model, prompt_version)`. Both only grow.
+
+The AI reader's published tables: `ai_finding` (unique on rxcui, term; `comparison` is `ai_only`, `both`, `rules_only` or `negation_differs`), `ai_label_read` (one row per formulary drug with a reference label) and `ai_score`.
 
 Connection from config: `medsignal.serving.url`, `.user`, `.password` (H2 file by default).
 
@@ -166,7 +172,12 @@ For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` hol
 | `GET /api/drugs/{rxcui}` | Drug, its signals, counts by quarter, labeled reactions with passages |
 | `GET /api/recalls?status=open` | Recalls for formulary drugs |
 | `GET /api/health` | Latest run metrics per stage, check results, extraction scores |
-| `POST /api/triage` | Body `{rxcui, term, decision, note, user}`; inserts a triage event |
+| `POST /api/triage` | Body `{rxcui, term, decision, note, user}`; inserts a triage event under the signed-in name |
+| `GET /api/home` | What the home page shows |
+| `GET /api/ai/drugs/{rxcui}` | How much of the drug's label the AI read, what it found, and the decisions |
+| `GET /api/ai/signals` | Signals where the AI and the rules differ, waiting and decided |
+| `GET /api/ai/health` | How far the reading got, and its scores |
+| `POST /api/ai/decisions` | Body `{rxcui, term, decision, note, key}`; `decision` is `confirm` or `reject`; appends to `ai_review_event` and changes no signal |
 | `GET /api/site`, `GET /api/site/formulary` | The formulary upload in use, and its lines |
 | `POST /api/site/formulary` | Body `{user, fileName, csv}`; replaces the list, or answers 400 with the refused lines ([R3](results/R3.md)) |
 | `GET /api/export/recalls?status=open\|all&format=json\|csv` | Every published recall with its NDCs, lots and texts, for an inventory system ([R7](results/R7.md)) |
@@ -175,6 +186,8 @@ For the recalls of a site's formulary ([R3](results/R3.md)): `recall_notice` hol
 | `GET /api/watched` | Open recalls of the drugs on the site's formulary, each with why it is listed |
 
 JSON field names are the camelCase case-class field names.
+
+Every `/api` route needs a session, except `/api/ready` and the sign-in and first-setup routes. The sign-in and hospital routes are listed in [hospital-edition.md](hospital-edition.md).
 
 ## Repository rules every task follows
 
@@ -235,7 +248,7 @@ class MonoidAggregator[A: Encoder](implicit m: cats.kernel.Monoid[A]) extends Ag
 
 ### Stage names
 
-`raw.formulary`, `raw.fda_warning`, `raw.fda_safety_communication`, `raw.faers`, `raw.rxnorm`, `raw.labels`, `raw.recalls`, `raw.trials`, `raw.partd`, `identity.drug_xref`, `clean.case`, `clean.case_drug`, `clean.case_reaction`, `clean.case_outcome`, `clean.case_indication`, `clean.label_version`, `clean.recall`, `signals.counts`, `signals.signal`, `labeltext.extract`, `labeltext.status`, `labeltext.eval`, `triage.merge`, `triage.status`, `changes.events`, `quality.checks`, `publish.serving`. Phase 6 stages are named by their tasks under `backtest.*` and `advanced.*`.
+`raw.formulary`, `raw.fda_warning`, `raw.fda_safety_communication`, `raw.faers`, `raw.rxnorm`, `raw.labels`, `raw.recalls`, `raw.trials`, `raw.partd`, `identity.drug_xref`, `clean.case`, `clean.case_drug`, `clean.case_reaction`, `clean.case_outcome`, `clean.case_indication`, `clean.label_version`, `clean.recall`, `signals.counts`, `signals.signal`, `labeltext.extract`, `labeltext.status`, `labeltext.eval`, `labeltext.second_read`, `triage.merge`, `triage.status`, `changes.events`, `quality.checks`, `publish.serving`. Phase 6 stages are named by their tasks under `backtest.*` and `advanced.*`.
 
 There is no monthly cadence; RxNorm (`raw.rxnorm`) runs under Quarterly and Full.
 

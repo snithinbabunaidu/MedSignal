@@ -102,11 +102,12 @@ Everything the pipeline reads and writes is under one folder, `data/` in the rep
 | `data/reference/` | Small hand-kept files: `formulary.csv`, `fda_warnings.csv`, checked labels | **Yes** |
 | `data/raw/<source>/` | Downloaded files (`faers`, `dailymed`, ...) | No |
 | `data/raw/<table>`, `data/clean/<table>`, `data/results/<table>` | Delta tables | No |
-| `data/ops/<table>` | `run_manifest`, `run_metrics`, `rejects`, `check_result`, `extraction_score` | No |
+| `data/ops/<table>` | `run_manifest`, `run_metrics`, `rejects`, `check_result`, `extraction_score`, `ai_section_read`, `ai_score` | No |
+| `data/second_reader/` | The AI reader's saved answers and spend ledger | No |
 | `data/interchange/labels/` | JSON Lines written by the `labels` module, read by `pipeline` | No |
 | `data/serving/` | The database the web application reads | No |
 
-`.gitignore` ignores all of `data/` except `data/reference/`, so downloaded and derived data cannot be committed by accident. Deleting `data/` except `data/reference/` resets the pipeline; everything else can be rebuilt.
+`.gitignore` ignores all of `data/` except `data/reference/`, so downloaded and derived data cannot be committed by accident. Deleting `data/` except `data/reference/` resets the pipeline; the tables can be rebuilt. Two things cannot: `data/second_reader/` holds paid answers and the spend ledger that enforces the budget, and `data/serving/` holds what people recorded in the app. Keep both.
 
 Disk: all FAERS quarters since 2014Q3 are an estimated 2 GB zipped and 12 GB unpacked (from the two quarters measured in F4). The Delta tables built from them come on top; allow a few times that.
 
@@ -119,8 +120,8 @@ Three ways to change a value, without editing a committed file:
 | How | Example |
 |---|---|
 | Environment variable, for the keys that have one | `export MEDSIGNAL_DATA_DIR=/big/disk/medsignal` |
-| System property, for any key | `sbt -Dmedsignal.dataDir=/big/disk/medsignal "pipeline/runMain ..."` |
-| A private file | `sbt -Dconfig.file=/home/me/medsignal-local.conf ...`; the file starts with `include classpath("application.conf")` and then sets its own values |
+| System property, for any key | `JAVA_TOOL_OPTIONS=-Dmedsignal.dataDir=/big/disk/medsignal sbt "pipeline/runMain ..."`; `sbt -D...` does not reach the run, which has its own process |
+| A private file | `JAVA_TOOL_OPTIONS=-Dconfig.file=/home/me/medsignal-local.conf sbt ...`; the file starts with `include classpath("application.conf")` and then sets its own values |
 
 Environment variables read by the configuration:
 
@@ -129,6 +130,9 @@ Environment variables read by the configuration:
 | `MEDSIGNAL_DATA_DIR` | `medsignal.dataDir` | Only to move the data folder |
 | `MEDSIGNAL_SERVING_PASSWORD` | `medsignal.serving.password` | Only with PostgreSQL; the default H2 file database has none |
 | `OPENFDA_API_KEY` | `medsignal.openfda.apiKey` | Optional; raises openFDA's daily request limit |
+| `MEDSIGNAL_SECONDREADER_ENABLED` | `medsignal.secondreader.enabled` | Only to let the AI reader send paid requests; `false` by default |
+| `MEDSIGNAL_SECONDREADER_DIR` | `medsignal.secondreader.dir` | Only to move the AI reader's answers and ledger from `<data folder>/second_reader` |
+| `ANTHROPIC_API_KEY` | read by the Anthropic SDK | Only with paid requests turned on |
 | `MEDSIGNAL_SERVING_URL`, `MEDSIGNAL_SERVING_USER` | the app's serving database | Only to move the serving database. The pipeline does not read them: see [the runbook](runbook.md#publishing-from-another-folder) |
 | `MEDSIGNAL_APP_PORT` | the app's port | Only if 8080 is taken |
 | `MEDSIGNAL_PERF_URL` | the URL `ApiLatencySpec` measures, for example `http://localhost:8080` | Only to measure latency; without it that one test is canceled |

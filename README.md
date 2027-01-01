@@ -8,15 +8,19 @@ CSYE 7200 Big-Data Systems Engineering Using Scala, Fall 2026 (Professor Robin H
 
 ## What it does
 
-A pharmacy safety officer watches a formulary of 152 drugs. MedSignal gives them one page that answers three questions each morning:
+A pharmacy safety officer watches a formulary of 152 drugs. MedSignal gives them one page, **This morning**, that answers three questions in this order:
 
-1. Which drugs have adverse events being reported that the label does not mention?
-2. Which drugs have an active recall?
+1. What is reported, but not found on the label? A line says how many of those reactions an AI reader did find on the label.
+2. Which recalls are active?
 3. What has changed since yesterday?
 
-Every flag links to the report counts and the exact label passage behind it. Reports are not proof of cause: a signal is a prompt for review.
+Every flag links to the report counts and the label passage behind it, or to the label sections searched. Reports are not proof of cause: a signal is a prompt for review.
 
-![The Today page](docs/images/today.png)
+The rules decide whether a reaction is on a label. An AI reader can also read the label, and where the two differ the app says so and a pharmacist answers. The AI never changes a signal. Its paid calls are off until somebody turns them on ([E11](docs/results/E11.md)).
+
+The app also has a hospital recall workflow: sign-in and roles, purchase files, alerts, recall cases, pulls from units, shortages and reports. It can be installed without the pipeline: [hospital edition](docs/hospital-edition.md), [install](docs/hospital/install.md), [security](docs/hospital/security.md). No pharmacist has validated the tool.
+
+![The home page, now called This morning, shown in an earlier version](docs/images/today.png)
 
 ![The Signals page](docs/images/signals.png)
 
@@ -50,7 +54,7 @@ scripts/run-labels.sh
 sbt "pipeline/runMain medsignal.run.Main run full"
 ```
 
-Start the app and open `http://localhost:8080`:
+Start the app and open `http://localhost:8080`. The app asks you to sign in; on the first visit you create the first administrator:
 
 ```sh
 sbt app/run
@@ -60,7 +64,7 @@ The app reads the serving database that the last stage of every run, `publish.se
 
 ## How it works
 
-FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, so every result stores the sentence it came from. An optional LLM second reader is run by hand and is not part of the pipeline ([E11](docs/results/E11.md)). A publish step copies the formulary's results into a small database that an http4s API and six web pages read.
+FAERS, RxNorm, DailyMed labels and openFDA recalls are parsed into Delta Lake tables in three layers: raw (as received), clean (one row per real thing, every drug resolved once to an RxNorm `rxcui`) and results (the ontology: `Drug`, `Label`, `LabeledReaction`, `AdverseEventStat`, `Signal`, `Recall`, `ChangeEvent`, `TriageDecision`). Signals are ranked by disproportionality statistics. Labels are read by a rule-based dictionary matcher with negation rules, so every result stores the sentence it came from. An AI second reader is a pipeline stage, `labeltext.second_read`; it changes no signal and sends nothing unless turned on ([E11](docs/results/E11.md)). A publish step copies the formulary's results into a small database that an http4s API and the web pages read.
 
 ```mermaid
 flowchart LR
@@ -123,6 +127,7 @@ Every acceptance criterion, its number and whether it is met: [docs/acceptance-r
 | Document | Contents |
 |---|---|
 | [Setup](docs/setup.md) | Prerequisites, data folder, configuration |
+| [Hospital edition](docs/hospital-edition.md) | The recall workflow; [install](docs/hospital/install.md), [operations](docs/hospital/operations.md), [security](docs/hospital/security.md), [demo](docs/hospital/demo-script.md), [pilot plan](docs/hospital/pilot-plan.md) |
 | [Runbook](docs/runbook.md) | Every run, every routine problem |
 | [Architecture note](docs/architecture-note.md) | One page: data flow, ontology, the four decisions |
 | [Architecture](docs/architecture.md) | Layers, modules, the decisions that matter |
