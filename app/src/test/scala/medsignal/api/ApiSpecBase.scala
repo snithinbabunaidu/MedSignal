@@ -52,3 +52,13 @@ abstract class ApiSpecBase extends AnyFlatSpec with should.Matchers:
   def as[A: Decoder](json: Json): A = json.as[A].fold(e => fail(s"cannot decode $json: $e"), identity)
 
   def sql(statement: String): Unit = runScript(statement + ";\n")
+
+  /** The published recall tables, empty. */
+  def publishRecalls(): Unit =
+    sql("""CREATE TABLE IF NOT EXISTS recall_notice (recall_number VARCHAR PRIMARY KEY, rxcui VARCHAR,
+          classification VARCHAR NOT NULL, status VARCHAR NOT NULL, reason VARCHAR, product_text VARCHAR,
+          code_text VARCHAR, firm VARCHAR, report_date DATE NOT NULL, source_url VARCHAR, ndcs INT NOT NULL,
+          lots INT NOT NULL, all_lots BOOLEAN NOT NULL, lot_range BOOLEAN NOT NULL)""")
+    sql("""CREATE TABLE IF NOT EXISTS recall_code (recall_number VARCHAR NOT NULL, kind VARCHAR NOT NULL,
+          code VARCHAR NOT NULL, product VARCHAR, field VARCHAR NOT NULL, found VARCHAR NOT NULL,
+          found_at INT NOT NULL)""")
