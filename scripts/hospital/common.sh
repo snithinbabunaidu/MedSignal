@@ -2,7 +2,7 @@
 # shellcheck shell=bash
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-EVENT_TABLES="triage_event recall_case_event audit_event alert_event alert_evidence recall_seen pull_event pull_task unit_event check_event site_upload purchase_upload"
+EVENT_TABLES="triage_event recall_case_event audit_event alert_event alert_evidence recall_seen pull_event pull_task unit_event check_event site_upload purchase_upload ai_review_event"
 
 die() {
   echo "$(basename "$0"): $*" >&2

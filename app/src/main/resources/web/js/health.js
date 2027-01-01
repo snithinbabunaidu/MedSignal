@@ -49,6 +49,38 @@
 
   try { await showFeed(); } catch (e) { M.showError(e); }
 
+  /** How far the AI reader got with the labels. Hidden while nothing is published; a failure says so. */
+  async function showAiReading() {
+    const box = document.getElementById("ai-reading");
+    let health;
+    try { health = await M.getJson("/api/ai/health"); } catch (e) {
+      box.hidden = false;
+      M.clear(document.getElementById("ai-scores")).append(M.empty("The AI reading could not be loaded.", M.errorText(e)));
+      return;
+    }
+    if (!health.available) return;
+    const s = health.summary;
+    box.hidden = false;
+    M.clear(document.getElementById("ai-tiles")).append(
+      M.tile("layers", "", "Labels read in full", `${M.int(s.full)} of ${M.int(s.labels)}`, `${M.int(s.partly)} read in part, ${M.int(s.unread)} not read`),
+      M.tile("alert", "orange", "Sections failed", M.int(s.sectionsFailed), `${M.int(s.sectionsRead)} of ${M.int(s.sectionsTotal)} sections read`),
+      M.tile("search", "yellow", "Quotes not found in the label", M.int(s.quotesMissing), `the check for made-up quotes, on ${M.int(s.claims)} claims`),
+      M.tile("info", "slate", "Model", s.models.join("; ") || "–", s.lastReadAt ? `last read ${M.when(s.lastReadAt)} (UTC)` : "nothing read yet"));
+    const scores = M.clear(document.getElementById("ai-scores"));
+    if (health.scores.length === 0) {
+      scores.append(M.empty("No scores published.", "The AI reader has not been scored on a checked set, so how often it is right is not known."));
+    } else scores.append(table(
+      [["Checked set"], ["Labels", true], ["Precision", true], ["Recall", true], ["Quotes not found", true], ["Model"], ["Scored"]],
+      health.scores.map(x => el("tr", {}, [
+        el("td", { text: x.checkedSet.replace(/_/g, " ") }), el("td", { class: "num", text: num(x.labels) }),
+        el("td", { class: "num", text: M.percent(x.precision) }), el("td", { class: "num", text: M.percent(x.recall) }),
+        el("td", { class: "num", text: num(x.quotesMissing) }),
+        el("td", { text: `${x.model}, prompt version ${x.promptVersion}` }),
+        el("td", { class: "num nowrap", text: M.when(x.scoredAt) }),
+      ]))));
+  }
+  await showAiReading();
+
   try {
     const health = await M.getJson("/api/health");
     const ran = health.metrics.length + health.checks.length + health.extractionScores.length > 0;
@@ -57,6 +89,8 @@
     if (!ran) return;
     const failed = health.checks.filter(c => c.status === "fail").length;
     const passed = health.checks.filter(c => c.status === "pass").length;
+    // a warning never stops a run, but it is not a pass
+    const warned = health.checks.filter(c => c.status === "warn").length;
     const lastRun = health.metrics.map(m => m.recordedAt).filter(Boolean).sort().pop();
     const rejected = health.metrics.reduce((sum, m) => sum + (m.rowsRejected ?? 0), 0);
     M.clear(document.getElementById("tiles")).append(
@@ -65,7 +99,7 @@
       health.checks.length === 0
         ? M.tile("check", "slate", "Checks passed", "–", "No check results are published")
         : M.tile("check", failed > 0 ? "magenta" : "green", "Checks passed", `${M.int(passed)} of ${M.int(health.checks.length)}`,
-          failed > 0 ? `${M.int(failed)} failed` : "none failed"),
+          [failed > 0 ? `${M.int(failed)} failed` : "none failed", warned > 0 ? `${M.int(warned)} with a warning` : null].filter(Boolean).join(", ")),
       M.tile("alert", "orange", "Rows rejected", M.int(rejected), "across the newest run of every stage"));
 
     const metrics = M.clear(document.getElementById("metrics"));
@@ -86,7 +120,7 @@
       checks.append(el("p", { class: "small", text: `${health.checks.length} checks in the last run, ${failed} failed.` }));
       checks.append(table([["Check"], ["Target"], ["Result"], ["Observed", true], ["Message"]], health.checks.map(c => el("tr", {}, [
         el("td", { text: c.check }), el("td", { text: c.target }),
-        el("td", {}, M.badge(c.status, tone(c.status))),
+        el("td", {}, M.badge(c.status === "warn" ? "warning" : c.status, tone(c.status))),
         el("td", { class: "num", text: c.observed === null ? "–" : num(c.observed) }), el("td", { text: c.message ?? "" }),
       ]))));
     }

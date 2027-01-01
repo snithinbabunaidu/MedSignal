@@ -1,6 +1,7 @@
 package medsignal.api.home
 
 import java.nio.charset.StandardCharsets.UTF_8
+import java.sql.Timestamp
 import java.time.{Clock, Instant, ZoneOffset}
 
 import cats.effect.IO
@@ -8,8 +9,10 @@ import cats.effect.unsafe.implicits.global
 import cats.syntax.all.*
 import doobie.ConnectionIO
 import doobie.implicits.*
+import doobie.implicits.javatimedrivernative.*
 import io.circe.parser.decode
 import medsignal.api.{Routes, SignalRow}
+import medsignal.api.ai.{AiStore, AiTables}
 import medsignal.api.auth.SignInSpecBase
 import medsignal.api.impact.Answer
 import medsignal.api.purchases.Concern
@@ -60,7 +63,7 @@ class HomeQuestionsSpec extends SignInSpecBase with OneInstancePerTest:
       "open"
     )
     page().signalsPublished shouldBe true
-    page().answers.signals shouldBe "3 reactions in the review queue are not on the drug's label."
+    page().answers.signals shouldBe "3 reactions in the review queue were not found on the drug's label."
     figures.dataDate shouldBe None
     sql("CREATE TABLE publish_state (table_name VARCHAR, published_at TIMESTAMP)")
     sql("INSERT INTO publish_state VALUES ('signal', TIMESTAMP '2026-12-12 14:17:02')")
@@ -145,6 +148,136 @@ class HomeQuestionsSpec extends SignInSpecBase with OneInstancePerTest:
     figures.count shouldBe 4L
     sql("UPDATE publish_state SET published_at = TIMESTAMP '2026-12-31 00:00:00'")
     (figures.count, figures.top.head.term) shouldBe (5L, "BRAVO")
+  }
+
+  behavior of "the AI reading on the home page"
+
+  private def aiOnly(term: String, negated: Boolean = false): String =
+    AiTables.finding("6809", term, "set", 1, "ai_only", Some(s"A sentence about $term."), negated)
+
+  /** Publishes a reading of one label, `sections` of three, with these findings. */
+  private def publishAi(sections: Int, findings: String*): Unit =
+    AiStore.ensureTables.transact(xa).unsafeRunSync()
+    AiTables.run(xa, AiTables.create ++ findings :+ AiTables.read("6809", "set", 1, 3, sections))
+
+  private def decide(term: String, decision: String): Unit =
+    AiStore
+      .finding("6809", term)
+      .flatMap(
+        _.traverse_(AiStore.insert(_, decision, None, "priya", Timestamp.valueOf("2026-12-30 09:00:00")))
+      )
+      .transact(xa)
+      .unsafeRunSync()
+
+  /** The figures as one running app answers them, with what it kept from the request before. */
+  private def running(): () => SignalFigures =
+    val app = HomeRoutes.routes(xa, clock, doobie.FC.pure(Nil)).orNotFound
+    () =>
+      val request = Request[IO](Method.GET, Uri.unsafeFromString("/api/home"))
+      val text = app.run(request).flatMap(_.as[String]).unsafeRunSync()
+      decode[HomePage](text).toOption.flatMap(_.signals).getOrElse(fail(text))
+
+  private def marks(figures: SignalFigures): List[(String, Option[String])] =
+    figures.top.map(s => s.term -> s.ai)
+
+  it should "mark the listed signals, and count what the AI found of them without moving any" in {
+    List("ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO").zipWithIndex.foreach { (term, i) =>
+      unlabeled("6809", term, 90.0 - i)
+    }
+    // kept out of the queue by its category, so not one of the reactions the answer counts
+    unlabeled("6809", "FOXTROT", 80.0)
+    sql("INSERT INTO term_category VALUES ('FOXTROT', 'efficacy')")
+    val before = page().signals.getOrElse(fail("no signals"))
+    before.ai shouldBe None
+
+    publishAi(
+      3,
+      aiOnly("ALPHA"),
+      aiOnly("BRAVO", negated = true),
+      aiOnly("CHARLIE"),
+      aiOnly("DELTA"),
+      AiTables.finding("6809", "ECHO", "set", 1, "negation_differs", Some("Echo occurred.")),
+      aiOnly("FOXTROT"),
+      // on a signal the rules found on the label, so not counted either
+      AiTables.finding("6809", "LACTIC ACIDOSIS", "set", 1, "rules_only")
+    )
+    decide("CHARLIE", "confirm")
+    decide("DELTA", "reject")
+
+    val after = page().signals.getOrElse(fail("no signals"))
+    marks(after) shouldBe List(
+      "ALPHA" -> Some("waiting"),
+      "BRAVO" -> Some("waiting"),
+      "CHARLIE" -> Some("confirm"),
+      "DELTA" -> Some("reject"),
+      "ECHO" -> Some("waiting")
+    )
+    // ALPHA and ECHO: a denial is not "on the label", and what a pharmacist answered is checked
+    after.ai shouldBe Some(
+      AiDoubts(true, 2, "The AI did find 2 of those reactions on the label. Nobody has checked them yet.")
+    )
+    (after.count, after.top.map(_.copy(ai = None))) shouldBe (before.count, before.top)
+    page().answers.signals should startWith(s"${after.count} reactions")
+  }
+
+  it should "say nothing about the AI while no reading is published, and no mark where the two agree" in {
+    page().signals.map(s => (s.ai, s.top.flatMap(_.ai))) shouldBe Some((None, Nil))
+    AiStore.ensureTables.transact(xa).unsafeRunSync()
+    AiTables.run(xa, AiTables.create)
+    // tables with no label read yet are not a reading
+    page().signals.flatMap(_.ai) shouldBe None
+    AiTables.run(
+      xa,
+      List(
+        AiTables.finding("1373458", "KETOACIDOSIS", "set", 1, "both", Some("Ketoacidosis has occurred.")),
+        AiTables.read("1373458", "set", 1, 3, 2)
+      )
+    )
+    val read = page().signals.getOrElse(fail("no signals"))
+    read.top.flatMap(_.ai) shouldBe Nil
+    // a label read in part: finding nothing is not agreement
+    read.ai.map(_.line) shouldBe Some(
+      "No reaction counted here that the AI found on the label is waiting for a check. " +
+        "The AI has not read every label in full."
+    )
+  }
+
+  it should "say the AI reading cannot be read, keep the signals, and try again" in {
+    sql("CREATE TABLE publish_state (table_name VARCHAR, published_at TIMESTAMP)")
+    unlabeled("6809", "ALPHA", 90.0)
+    publishAi(3, aiOnly("ALPHA"))
+    sql("ALTER TABLE ai_finding DROP COLUMN negated")
+    val figures = running()
+
+    val broken = figures()
+    broken.ai.map(a => (a.read, a.line)) shouldBe Some(
+      (false, "The AI reading could not be read, so it is not known what the AI found.")
+    )
+    (broken.count, broken.top.map(_.term).head, broken.top.flatMap(_.ai)) shouldBe (4L, "ALPHA", Nil)
+
+    sql("ALTER TABLE ai_finding ADD negated BOOLEAN")
+    figures().ai.map(a => (a.read, a.unchecked)) shouldBe Some((true, 1L))
+  }
+
+  it should "read the figures again after an answer about the AI's finding" in {
+    sql("CREATE TABLE publish_state (table_name VARCHAR, published_at TIMESTAMP)")
+    unlabeled("6809", "ALPHA", 90.0)
+    publishAi(3, aiOnly("ALPHA"))
+    val figures = running()
+    figures().ai.map(_.unchecked) shouldBe Some(1L)
+    decide("ALPHA", "confirm")
+    val answered = figures()
+    (answered.ai.map(_.unchecked), answered.top.head.ai) shouldBe (Some(0L), Some("confirm"))
+  }
+
+  it should "load the marks on the page and link to the signals that need a check" in {
+    def web(name: String): String =
+      new String(getClass.getResourceAsStream(s"/web/$name").readAllBytes(), UTF_8)
+    val html = web("index.html")
+    html should include("css/ai.css")
+    html.indexOf("js/ai.js") should (be > 0 and be < html.indexOf("js/today.js"))
+    web("signals.html").indexOf("js/ai.js") should be > 0
+    web("js/today.js") should include("signals.html?ai=check")
   }
 
   behavior of "what changed since yesterday"
@@ -299,7 +432,7 @@ class HomeQuestionsSpec extends SignInSpecBase with OneInstancePerTest:
       .map(id => html.indexOf(s"id=\"$id\""))
     at.foreach(_ should be > 0)
     at shouldBe at.sorted
-    html should include("Reported, but not on the label")
+    html should include("Reported, but not found on the label")
     html should include("Active recalls")
     html should include("What changed since yesterday")
   }

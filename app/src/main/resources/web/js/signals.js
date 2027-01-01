@@ -11,6 +11,14 @@
   const clusterSelect = document.getElementById("f-clusters");
   const queueSelect = document.getElementById("f-queue");
   const count = document.getElementById("count");
+  const aiBox = document.getElementById("f-ai-box");
+  const aiOnly = document.getElementById("f-ai");
+  const aiCount = document.getElementById("ai-count");
+  const aiNote = document.getElementById("ai-note");
+  // the other filters say nothing while the list is the signals waiting for an AI check
+  const otherFilters = [labeledSelect, categorySelect, clusterSelect, queueSelect, statusSelect];
+  aiOnly.checked = new URLSearchParams(location.search).get("ai") === "check";
+  let marks = new Map(); // what the AI reading says about a row: waiting for an answer, or answered
   const knownClasses = new Set();
   const rateHead = document.getElementById("rate-head");
   const rateSort = document.getElementById("rate-sort");
@@ -33,6 +41,34 @@
       s.tier === 1 ? el("span", { class: "flag", title: "On the list of important medical events", text: "important event" }) : null,
       s.singleSender ? el("span", { class: "flag", title: `Nearly every case was sent by ${s.singleSender}`, text: "one sender" }) : null,
       s.copyShare ? el("span", { class: "flag", title: `${M.percent(s.copyShare)} of the cases carry nearly the same list of reactions`, text: "copied reports" }) : null];
+  }
+
+  const aiMark = r => AiReader.mark(marks.get(keyOf(r.signal)), r.drugName, r.signal.rxcui, r.signal.term);
+
+  /** The AI reading of the list, or null when it could not be loaded. It never removes a signal. */
+  async function loadAi() {
+    let ai = null;
+    try { ai = await M.getJson("/api/ai/signals"); } catch (e) { ai = null; }
+    marks = new Map();
+    if (ai && ai.available) {
+      for (const w of ai.waiting) marks.set(keyOf(w.row.signal), "waiting");
+      for (const d of ai.decided) marks.set(keyOf(d), d.decision);
+    }
+    return ai;
+  }
+
+  function showAi(ai) {
+    const available = Boolean(ai && ai.available);
+    aiBox.hidden = !available;
+    // with nothing to filter on, the ranked list is shown again
+    if (!available) aiOnly.checked = false;
+    aiCount.textContent = available ? `(${M.int(ai.waiting.length)})` : "";
+    const filtering = available && aiOnly.checked;
+    for (const select of otherFilters) select.disabled = filtering;
+    aiNote.hidden = Boolean(ai) && !filtering;
+    aiNote.textContent = !ai
+      ? "The AI findings could not be loaded, so no row is marked. This does not mean the AI agrees."
+      : "Showing every signal where the AI and the rules differ and nobody has decided. The drug class filter still works; the others are off.";
   }
 
   function row(r) {
@@ -66,7 +102,7 @@
       el("td", { class: "num", text: M.fmt(s.growth4q, 2) }),
       el("td", { class: "num", text: M.fmt(s.score, 2) }),
       rateCell,
-      el("td", {}, M.badge(s.labeledStatus)),
+      el("td", {}, [M.badge(s.labeledStatus), aiMark(r)]),
       status,
       el("td", {}, flags(s)),
       el("td", {}, el("div", { class: "triage" }, buttons)),
@@ -119,6 +155,11 @@
 
   /** Why the list is empty. When no signal was ever compared with a label, the label filters can match nothing. */
   async function explainEmpty(load) {
+    if (aiOnly.checked) {
+      body.append(el("tr", {}, el("td", { colspan: columns() }, M.empty(classSelect.value ? "Nothing in this drug class is waiting for an AI check." : "Nothing is waiting for an AI check.",
+        "This covers only the labels the AI has read. Data health says how many that is."))));
+      return;
+    }
     const cell = el("td", { colspan: columns() }, M.empty("No signals match these filters.", "Widen a filter above to see more."));
     body.append(el("tr", {}, cell));
     if (!["unlabeled", "labeled", "negated_only"].includes(labeledSelect.value)) return;
@@ -144,7 +185,11 @@
     M.clear(body).append(el("tr", {}, el("td", { colspan: columns(), class: "muted", text: "Loading…" })));
     items = [];
     try {
-      const rows = await M.getJson(`/api/signals?${query}`);
+      const ai = await loadAi();
+      if (current !== loads) return;
+      showAi(ai);
+      const filtering = aiOnly.checked;
+      let rows = filtering ? ai.waiting.map(w => w.row) : await M.getJson(`/api/signals?${query}`);
       if (current !== loads) return;
       for (const r of rows) if (r.drugClass && !knownClasses.has(r.drugClass)) {
         knownClasses.add(r.drugClass);
@@ -152,20 +197,23 @@
       const chosen = classSelect.value;
       M.clear(classSelect).append(el("option", { value: "", text: "All classes" }),
         ...[...knownClasses].sort().map(c => el("option", { value: c, selected: c === chosen, text: c })));
+      if (filtering && chosen) rows = rows.filter(r => r.drugClass === chosen);
       M.clear(body);
       if (rows.length === 0) explainEmpty(current);
       else {
         items = rows.map(row);
         body.append(...items.map(item => item.tr));
       }
-      count.textContent = `${M.int(rows.length)} signal${rows.length === 1 ? "" : "s"}${rows.length === 500 ? " (first 500)" : ""}`;
+      count.textContent = `${M.int(rows.length)} signal${rows.length === 1 ? "" : "s"}${!filtering && rows.length === 500 ? " (first 500)" : ""}`;
     } catch (e) {
       if (current !== loads) return;
       M.clear(body);
       M.showError(e);
       return;
     }
-    if (items.length > 0) await loadRates(query, current);
+    // the rates are asked for with the filters of the ranked list, so the waiting list is shown without them
+    if (aiOnly.checked) { if (rateShown) { showRateColumn(false); applyOrder(); } }
+    else if (items.length > 0) await loadRates(query, current);
   }
 
   M.getJson("/api/signals/scope").then(scope => {
@@ -192,5 +240,5 @@
       .then(rows => rows.forEach(r => r.drugClass && knownClasses.add(r.drugClass)))
       .catch(() => {}))
     .finally(load_);
-  [classSelect, labeledSelect, statusSelect, categorySelect, clusterSelect, queueSelect].forEach(s => s.addEventListener("change", load_));
+  [classSelect, labeledSelect, statusSelect, categorySelect, clusterSelect, queueSelect, aiOnly].forEach(s => s.addEventListener("change", load_));
 })();

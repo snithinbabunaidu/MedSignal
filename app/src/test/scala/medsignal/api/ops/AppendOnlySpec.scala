@@ -25,7 +25,8 @@ class AppendOnlySpec extends AnyFlatSpec with should.Matchers:
       "unit_event",
       "check_event",
       "site_upload",
-      "purchase_upload"
+      "purchase_upload",
+      "ai_review_event"
     )
   }
 

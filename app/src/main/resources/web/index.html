@@ -6,6 +6,7 @@
 <title>This morning · MedSignal</title>
 <link rel="icon" type="image/png" href="icons/medsignal.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/ai.css">
 </head>
 <body data-page="index.html">
 <main>
@@ -18,7 +19,7 @@
 <div id="stale" class="banner error" role="alert" hidden></div>
 <div id="overdue" class="banner error overdue" role="alert" hidden></div>
 <section class="panel question" aria-labelledby="signals-h">
-  <div class="panel-head"><h2 id="signals-h">Reported, but not on the label</h2><a class="panel-link" id="all-signals" href="signals.html" hidden>All signals</a></div>
+  <div class="panel-head"><h2 id="signals-h">Reported, but not found on the label</h2><a class="panel-link" id="all-signals" href="signals.html" hidden>All signals</a></div>
   <div id="signals"><p class="muted">Loading…</p></div>
 </section>
 <section class="panel question" aria-labelledby="recalls-h">
@@ -54,6 +55,7 @@
 </section>
 </main>
 <script src="js/common.js"></script>
+<script src="js/ai.js"></script>
 <script src="js/today.js"></script>
 <script src="js/home.js"></script>
 </body>

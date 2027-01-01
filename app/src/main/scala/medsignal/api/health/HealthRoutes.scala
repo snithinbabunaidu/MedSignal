@@ -44,7 +44,8 @@ object HealthRoutes extends RouteGroup:
       case true  =>
         sql"""SELECT "check", target, status, observed, threshold, message, checked_at FROM check_result
               WHERE run_id = (SELECT run_id FROM check_result ORDER BY checked_at DESC LIMIT 1)
-              ORDER BY CASE status WHEN 'fail' THEN 0 WHEN 'skipped' THEN 1 ELSE 2 END, "check", target"""
+              ORDER BY CASE status WHEN 'fail' THEN 0 WHEN 'warn' THEN 1 WHEN 'skipped' THEN 2 ELSE 3 END,
+                "check", target"""
           .query[(String, String, String, Option[Double], Option[Double], Option[String], Option[Timestamp])]
           .map(r => CheckResult(r._1, r._2, r._3, r._4, r._5, r._6, r._7.map(Columns.text)))
           .to[List]

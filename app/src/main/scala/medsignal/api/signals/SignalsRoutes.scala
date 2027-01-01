@@ -52,7 +52,8 @@ object SignalsRoutes extends RouteGroup:
       labeled: Option[String],
       category: Option[String],
       clusters: Option[String],
-      queue: Option[String]
+      queue: Option[String],
+      also: Option[Fragment] = None
   ): Fragment =
     val where = Fragments.whereAndOpt(
       // before the first ranking every signal is listed
@@ -63,7 +64,8 @@ object SignalsRoutes extends RouteGroup:
       status.map(Columns.statusIs),
       labeled.map(l => fr"s.labeled_status = $l"),
       categoryFilter(category),
-      clusterFilter(clusters)
+      clusterFilter(clusters),
+      also
     )
     fr"FROM signal s JOIN drug d ON d.rxcui = s.rxcui" ++ Columns.latestTriage ++ Columns.notes ++ where
 
@@ -98,6 +100,14 @@ object SignalsRoutes extends RouteGroup:
     (fr"SELECT COUNT(*)" ++ selection(drugClass, status, labeled, category, clusters, queue))
       .query[Long]
       .unique
+
+  /** The drug and reaction of each signal of the default list with this label status that also meets `also`,
+    * a condition on the row `s` of `signal`.
+    */
+  def pairs(labeled: Option[String], also: Fragment): ConnectionIO[List[(String, String)]] =
+    (fr"SELECT s.rxcui, s.term" ++ selection(None, None, labeled, None, None, None, Some(also)))
+      .query[(String, String)]
+      .to[List]
 
   private def clusterFilter(clusters: Option[String]): Option[Fragment] =
     clusters.filter(_.nonEmpty) match

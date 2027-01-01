@@ -6,6 +6,7 @@
 <title>Data health · MedSignal</title>
 <link rel="icon" type="image/png" href="icons/medsignal.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/ai.css">
 </head>
 <body data-page="health.html">
 <main>
@@ -29,6 +30,13 @@
   <section class="panel" aria-labelledby="c-h"><h2 id="c-h">Checks</h2><div id="checks"></div></section>
   <section class="panel" aria-labelledby="e-h"><h2 id="e-h">Extraction scores</h2><div id="scores"></div></section>
 </div>
+</div>
+<div id="ai-reading" hidden>
+<h2 class="section-gap">AI label reading</h2>
+<section class="tiles" id="ai-tiles" aria-label="AI label reading"></section>
+<section class="panel" aria-labelledby="ai-h"><h2 id="ai-h">Scores on the checked sets</h2>
+<p class="small">The answer sets were made by AI and have not yet been checked by a person. Read these scores as a first measure only.</p>
+<div id="ai-scores"></div></section>
 </div>
 </main>
 <script src="js/common.js"></script>

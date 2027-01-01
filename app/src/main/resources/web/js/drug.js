@@ -12,6 +12,7 @@
   const triageStatus = document.getElementById("triage-status");
   let detail = null;
   let selected = null;
+  let reading = null; // the AI reading of this drug; null when it could not be loaded
 
   if (!rxcui) { M.showError(new Error("No drug was given in the address (rxcui).")); return; }
 
@@ -44,29 +45,63 @@
     } catch (error) { M.showError(error); }
   }
 
-  function evidence_(s) {
-    M.clear(evidence);
-    evidence.append(el("p", {}, [el("strong", { text: s.term }), " ", M.badge(s.labeledStatus), " ", M.badge(s.triageStatus)]));
+  /** What the rules found for one signal, and the passage they judged. */
+  function rules_(s) {
+    const nodes = [];
+    let passage = null;
     if (s.labeledStatus === "labeled" || s.labeledStatus === "negated_only") {
       const reaction = detail.labeledReactions.find(r =>
         r.setId === s.decidingSetId && r.version === s.decidingVersion && r.term === s.term);
-      const passage = reaction ? reaction.passage : s.passage;
-      evidence.append(el("p", { class: "small muted", text: s.labeledStatus === "labeled"
+      passage = reaction ? reaction.passage : s.passage;
+      nodes.push(el("p", { class: "small muted", text: s.labeledStatus === "labeled"
         ? "Found on the reference label:" : "Mentioned on the reference label only in a negated sentence:" }));
-      evidence.append(highlightedPassage(passage, reaction?.startOffset, reaction?.endOffset, s.term));
-      evidence.append(el("dl", { class: "facts" }, [
+      nodes.push(highlightedPassage(passage, reaction?.startOffset, reaction?.endOffset, s.term));
+      nodes.push(el("dl", { class: "facts" }, [
         el("dt", { text: "Label set" }), el("dd", { text: s.decidingSetId ?? "–" }),
         el("dt", { text: "Version" }), el("dd", { text: s.decidingVersion ?? "–" }),
         reaction ? el("dt", { text: "Section" }) : null, reaction ? el("dd", { text: M.sectionName(reaction.loinc) }) : null,
       ]));
     } else if (s.labeledStatus === "unlabeled") {
-      evidence.append(el("p", { text: "Not found in the sections searched:" }));
-      evidence.append(el("ul", {}, s.sectionsSearched.map(code => el("li", { text: M.sectionName(code) }))));
-      if (s.decidingSetId) evidence.append(el("p", { class: "small muted", text: `Reference label ${s.decidingSetId}, version ${s.decidingVersion}` }));
+      nodes.push(el("p", { text: "Not found in the sections searched:" }));
+      nodes.push(el("ul", {}, s.sectionsSearched.map(code => el("li", { text: M.sectionName(code) }))));
+      if (s.decidingSetId) nodes.push(el("p", { class: "small muted", text: `Reference label ${s.decidingSetId}, version ${s.decidingVersion}` }));
     } else {
-      evidence.append(M.empty("No reference label was found for this drug.",
+      nodes.push(M.empty("No reference label was found for this drug.",
         "The label could not be searched, so this signal is neither on nor off the label."));
     }
+    return { nodes, passage };
+  }
+
+  function evidence_(s) {
+    M.clear(evidence);
+    evidence.append(el("p", {}, [el("strong", { text: s.term }), " ", M.badge(s.labeledStatus), " ", M.badge(s.triageStatus)]));
+    const rules = rules_(s);
+    if (reading && reading.available) {
+      return AiReader.render(evidence, rules.nodes, reading, s, rules.passage, decide_);
+    }
+    evidence.append(...rules.nodes);
+    if (!reading) evidence.append(el("p", { class: "small muted", text: "The AI reader's findings could not be loaded. This does not mean it agrees." }));
+    return null;
+  }
+
+  const loadReading = () => M.getJson(`/api/ai/drugs/${encodeURIComponent(rxcui)}`).catch(() => null);
+
+  /** Records the pharmacist's answer on the quote shown, then shows what is stored. */
+  async function decide_(view, decision, note) {
+    const s = selected;
+    let stored = null;
+    try {
+      stored = await M.postJson("/api/ai/decisions",
+        { rxcui, term: view.finding.term, decision, note: note || null, key: view.key });
+    } catch (e) {
+      M.toast(M.errorText(e), "error");
+      if (e.status !== 409 && e.status !== 404) return;
+    }
+    reading = await loadReading();
+    if (selected !== s) return;
+    const status = evidence_(s);
+    status?.focus();
+    if (stored) M.toast(`Recorded by ${stored.user}. The signal is not changed.`);
   }
 
   function chart_(s) {
@@ -128,7 +163,11 @@
   }
 
   try {
-    detail = await M.getJson(`/api/drugs/${encodeURIComponent(rxcui)}`);
+    [detail, reading] = await Promise.all([
+      M.getJson(`/api/drugs/${encodeURIComponent(rxcui)}`),
+      loadReading(),
+      M.me().catch(() => null), // the answer buttons depend on the role
+    ]);
   } catch (e) { M.clear(list); M.showError(e); return; }
 
   document.title = `${detail.drug.name} · MedSignal`;
