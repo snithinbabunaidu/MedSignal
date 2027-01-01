@@ -1,0 +1,228 @@
+{
+ "meta": {
+  "results": {
+   "skip": 0,
+   "limit": 1000,
+   "total": 7
+  }
+ },
+ "results": [
+  {
+   "product_ndc": "55150-471",
+   "generic_name": "Vancomycin hydrochloride",
+   "labeler_name": "Eugia US LLC",
+   "brand_name": "Vancomycin hydrochloride",
+   "active_ingredients": [
+    {
+     "name": "VANCOMYCIN HYDROCHLORIDE",
+     "strength": "1.25 g/25mL"
+    }
+   ],
+   "finished": true,
+   "packaging": [
+    {
+     "package_ndc": "55150-471-10",
+     "description": "10 VIAL, SINGLE-DOSE in 1 CARTON (55150-471-10)  / 25 mL in 1 VIAL, SINGLE-DOSE",
+     "marketing_start_date": "20230804",
+     "sample": false
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "marketing_category": "ANDA",
+   "dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+   "product_type": "HUMAN PRESCRIPTION DRUG",
+   "route": [
+    "INTRAVENOUS"
+   ],
+   "marketing_start_date": "20230804",
+   "application_number": "ANDA217401",
+   "brand_name_base": "Vancomycin hydrochloride"
+  },
+  {
+   "product_ndc": "25021-148",
+   "generic_name": "Vancomycin Hydrochloride",
+   "labeler_name": "Sagent Pharmaceuticals",
+   "brand_name": "Vancomycin Hydrochloride",
+   "active_ingredients": [
+    {
+     "name": "VANCOMYCIN HYDROCHLORIDE",
+     "strength": "1.25 g/25mL"
+    }
+   ],
+   "finished": true,
+   "packaging": [
+    {
+     "package_ndc": "25021-148-30",
+     "description": "10 VIAL in 1 CARTON (25021-148-30)  / 25 mL in 1 VIAL",
+     "marketing_start_date": "20250601",
+     "sample": false
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "marketing_category": "ANDA",
+   "dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+   "product_type": "HUMAN PRESCRIPTION DRUG",
+   "route": [
+    "INTRAVENOUS"
+   ],
+   "marketing_start_date": "20250601",
+   "application_number": "ANDA218140",
+   "brand_name_base": "Vancomycin Hydrochloride"
+  },
+  {
+   "product_ndc": "68083-596",
+   "generic_name": "Vancomycin Hydrochloride",
+   "labeler_name": "Gland Pharma Limited",
+   "brand_name": "Vancomycin Hydrochloride",
+   "active_ingredients": [
+    {
+     "name": "VANCOMYCIN HYDROCHLORIDE",
+     "strength": "1.25 g/1"
+    }
+   ],
+   "finished": true,
+   "packaging": [
+    {
+     "package_ndc": "68083-596-10",
+     "description": "10 VIAL, SINGLE-DOSE in 1 CARTON (68083-596-10)  / 1 INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION in 1 VIAL, SINGLE-DOSE (68083-596-01)",
+     "marketing_start_date": "20250321",
+     "sample": false
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "marketing_category": "ANDA",
+   "dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+   "product_type": "HUMAN PRESCRIPTION DRUG",
+   "route": [
+    "INTRAVENOUS"
+   ],
+   "marketing_start_date": "20250321",
+   "application_number": "ANDA218140",
+   "brand_name_base": "Vancomycin Hydrochloride"
+  },
+  {
+   "product_ndc": "68462-955",
+   "generic_name": "Vancomycin Hydrochloride",
+   "labeler_name": "GLENMARK PHARMACEUTICALS INC., USA",
+   "brand_name": "Vancomycin Hydrochloride",
+   "active_ingredients": [
+    {
+     "name": "VANCOMYCIN HYDROCHLORIDE",
+     "strength": "500 mg/10mL"
+    }
+   ],
+   "finished": true,
+   "packaging": [
+    {
+     "package_ndc": "68462-955-51",
+     "description": "10 VIAL in 1 CARTON (68462-955-51)  / 10 mL in 1 VIAL",
+     "marketing_start_date": "20260412",
+     "sample": false
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "marketing_category": "ANDA",
+   "dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+   "product_type": "HUMAN PRESCRIPTION DRUG",
+   "route": [
+    "INTRAVENOUS"
+   ],
+   "marketing_start_date": "20260412",
+   "application_number": "ANDA205694",
+   "brand_name_base": "Vancomycin Hydrochloride"
+  },
+  {
+   "product_ndc": "68462-956",
+   "generic_name": "Vancomycin Hydrochloride",
+   "labeler_name": "GLENMARK PHARMACEUTICALS INC., USA",
+   "brand_name": "Vancomycin Hydrochloride",
+   "active_ingredients": [
+    {
+     "name": "VANCOMYCIN HYDROCHLORIDE",
+     "strength": "1 g/20mL"
+    }
+   ],
+   "finished": true,
+   "packaging": [
+    {
+     "package_ndc": "68462-956-11",
+     "description": "10 VIAL in 1 CARTON (68462-956-11)  / 20 mL in 1 VIAL",
+     "marketing_start_date": "20260412",
+     "sample": false
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "marketing_category": "ANDA",
+   "dosage_form": "INJECTION, POWDER, LYOPHILIZED, FOR SOLUTION",
+   "product_type": "HUMAN PRESCRIPTION DRUG",
+   "route": [
+    "INTRAVENOUS"
+   ],
+   "marketing_start_date": "20260412",
+   "application_number": "ANDA205694",
+   "brand_name_base": "Vancomycin Hydrochloride"
+  },
+  {
+   "product_ndc": "0121-1033",
+   "generic_name": "VANCOMYCIN HYDROCHLORIDE",
+   "labeler_name": "PAI Holdings, LLC dba PAI Pharma",
+   "brand_name": "VANCOMYCIN HYDROCHLORIDE",
+   "active_ingredients": [
+    {
+     "name": "VANCOMYCIN HYDROCHLORIDE",
+     "strength": "250 mg/1"
+    }
+   ],
+   "finished": true,
+   "packaging": [
+    {
+     "package_ndc": "0121-1033-20",
+     "description": "2 BLISTER PACK in 1 CARTON (0121-1033-20)  / 10 CAPSULE in 1 BLISTER PACK",
+     "marketing_start_date": "20260501",
+     "sample": false
+    },
+    {
+     "package_ndc": "0121-1033-50",
+     "description": "50 CAPSULE in 1 BOTTLE (0121-1033-50)",
+     "marketing_start_date": "20260501",
+     "sample": false
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "marketing_category": "ANDA",
+   "dosage_form": "CAPSULE",
+   "product_type": "HUMAN PRESCRIPTION DRUG",
+   "route": [
+    "ORAL"
+   ],
+   "marketing_start_date": "20260501",
+   "application_number": "ANDA065478",
+   "brand_name_base": "VANCOMYCIN HYDROCHLORIDE"
+  },
+  {
+   "product_ndc": "49452-8094",
+   "generic_name": "Vancomycin Hydrochloride",
+   "labeler_name": "Spectrum Laboratory Products, Inc.",
+   "active_ingredients": [
+    {
+     "name": "VANCOMYCIN HYDROCHLORIDE",
+     "strength": "1000 g/1000g"
+    }
+   ],
+   "finished": false,
+   "packaging": [
+    {
+     "package_ndc": "49452-8094-5",
+     "description": "1000 g in 1 BOTTLE (49452-8094-5)",
+     "marketing_start_date": "01-JAN-01"
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "marketing_category": "BULK INGREDIENT",
+   "dosage_form": "POWDER",
+   "product_type": "BULK INGREDIENT",
+   "marketing_start_date": "20010101",
+   "brand_name_base": null
+  }
+ ]
+}
