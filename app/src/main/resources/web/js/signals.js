@@ -102,7 +102,7 @@
       el("td", { class: "num", text: M.fmt(s.growth4q, 2) }),
       el("td", { class: "num", text: M.fmt(s.score, 2) }),
       rateCell,
-      el("td", {}, [M.badge(s.labeledStatus), aiMark(r)]),
+      el("td", {}, [M.badge(s.labeledStatus), M.closeNote(s.closeOnLabel), aiMark(r)]),
       status,
       el("td", {}, flags(s)),
       el("td", {}, el("div", { class: "triage" }, buttons)),

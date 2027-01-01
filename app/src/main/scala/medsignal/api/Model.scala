@@ -36,7 +36,8 @@ final case class Signal(
     singleSender: Option[String] = None,
     copyShare: Option[Double] = None,
     groupedTerms: Option[String] = None,
-    tier: Option[Int] = None
+    tier: Option[Int] = None,
+    closeOnLabel: List[String] = Nil // close reactions the label does state, as a sentence writes them
 ) derives Codec.AsObject
 
 final case class AdverseEventStat(

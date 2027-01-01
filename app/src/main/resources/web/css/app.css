@@ -805,6 +805,7 @@ dialog::backdrop { background: rgba(55, 47, 54, 0.5); }
 .overdue .what { color: var(--ink); }
 .question { margin-bottom: var(--s-4); overflow-wrap: anywhere; }
 .signal-rows .what { flex-basis: 11rem; }
+.close-note { display: block; margin-top: var(--s-1); font-size: var(--fs-xs); font-weight: 600; }
 .q-answer { font-size: var(--fs-lg); font-weight: 600; margin: 0 0 var(--s-2); }
 .question h3 { margin: var(--s-4) 0 var(--s-1); font-size: var(--fs-md); }
 .change-kind { margin: var(--s-2) 0 0; font-weight: 600; font-size: var(--fs-sm); }
