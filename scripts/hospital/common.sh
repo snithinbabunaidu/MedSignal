@@ -41,6 +41,18 @@ verify_checksum() {
     die "checksum does not match, do not use this file: $1"
 }
 
+# waits for the database: the first start of a new server takes a while. Over TCP, because the server that
+# only prepares the new folder answers on the socket.
+wait_for_db() {
+  local tries
+  for tries in $(seq 60); do
+    if in_db pg_isready -q -h 127.0.0.1 -U postgres -d medsignal </dev/null 2>/dev/null; then return 0; fi
+    [ "$tries" -ne 1 ] || echo "waiting for the database ..."
+    sleep 1
+  done
+  die "the database does not answer; start it with: docker compose -f docker-compose.hospital.yml up -d db"
+}
+
 # a new database owned by the app's user, filled from the dump file
 restore_into() {
   query postgres "CREATE DATABASE $1 OWNER medsignal" >/dev/null || return 1

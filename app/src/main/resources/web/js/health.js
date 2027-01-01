@@ -82,7 +82,11 @@
   await showAiReading();
 
   try {
-    const health = await M.getJson("/api/health");
+    // an install without the pipeline has none of its tables, which is not a fault
+    const health = await M.getJson("/api/health").catch(e => {
+      if (e.status === 503) return { metrics: [], checks: [], extractionScores: [] };
+      throw e;
+    });
     const ran = health.metrics.length + health.checks.length + health.extractionScores.length > 0;
     document.getElementById("no-pipeline").hidden = ran;
     document.getElementById("pipeline").hidden = !ran;

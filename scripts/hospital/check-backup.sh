@@ -13,6 +13,7 @@ if [ -z "$file" ]; then
   [ -n "$file" ] || die "no backup found in $dir"
 fi
 verify_checksum "$file"
+wait_for_db
 
 scratch="medsignal_check_$(date -u +%Y%m%d%H%M%S)_$$"
 trap 'query postgres "DROP DATABASE IF EXISTS $scratch" >/dev/null || echo "could not drop $scratch" >&2' EXIT

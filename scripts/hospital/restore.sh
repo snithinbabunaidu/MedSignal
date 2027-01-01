@@ -8,6 +8,7 @@ set -euo pipefail
 [ $# -eq 1 ] || die "usage: restore.sh <file.dump>"
 file="$1"
 verify_checksum "$file"
+wait_for_db
 
 stamp="$(date -u +%Y%m%d%H%M%S)"
 new="medsignal_restore_$stamp"
