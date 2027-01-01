@@ -5,6 +5,7 @@ import java.sql.Timestamp
 import cats.syntax.all.*
 import doobie.*
 import doobie.implicits.*
+import medsignal.api.signals.CloseWordings
 import medsignal.api.{Columns, Database, SignalRow}
 
 /** The SQL of the AI reading. The pipeline's `ai_*` tables are only read; `ai_review_event` is the app's and
@@ -166,6 +167,7 @@ object AiStore:
       .query[(Columns.SignalColumns, String, Option[String], FindingColumns)]
       .map((s, name, drugClass, f) => (SignalRow(Columns.toSignal(s), name, drugClass), toFinding(f)))
       .to[List]
+      .flatMap(found => CloseWordings.noteRows(found.map(_._1)).map(_.zip(found.map(_._2))))
 
   /** Appends one decision, with the finding as it was shown. */
   def insert(

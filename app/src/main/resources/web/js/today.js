@@ -26,6 +26,7 @@ const Morning = (() => {
       el("div", { class: "what" }, [
         el("strong", {}, [s.drug, ": ", s.reaction]),
         el("span", { class: "muted", text: `${numbers}.${s.why ? ` ${s.why}.` : ""}` }),
+        M.closeNote(s.closeOnLabel),
         // a decision somebody made is said, so that the same row is not worked twice
         s.status === "open" ? null : el("span", { class: "marks" }, M.badge(s.status)),
         AiReader.mark(s.ai, s.drug, s.rxcui, s.term),

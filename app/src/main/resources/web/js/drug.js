@@ -46,6 +46,29 @@
   }
 
   /** What the rules found for one signal, and the passage they judged. */
+  /** The close reactions this label does state, each with its words, so that the two can be compared. */
+  function close_(s) {
+    if (!s.closeOnLabel?.length) return [];
+    const quotes = new Map(); // one sentence can name several, and is shown once
+    for (const name of s.closeOnLabel) {
+      const r = detail.labeledReactions.find(x => !x.negated
+        && x.setId === s.decidingSetId && x.version === s.decidingVersion && x.term === name.toUpperCase());
+      const key = r ? JSON.stringify([r.loinc, r.passage]) : name;
+      if (quotes.has(key)) quotes.get(key).names.push(name);
+      else quotes.set(key, { names: [name], r });
+    }
+    return [
+      el("p", {}, el("strong", { text: "The label names something close. Close is not the same: read it before you decide." })),
+      ...[...quotes.values()].flatMap(({ names, r }) => {
+        const text = names.join(", ");
+        return [
+          el("p", { class: "small", text: `${text[0].toUpperCase()}${text.slice(1)}${r ? `, in ${M.sectionName(r.loinc)}:` : ""}` }),
+          r ? highlightedPassage(r.passage, r.startOffset, r.endOffset, r.term) : null,
+        ].filter(Boolean);
+      }),
+    ];
+  }
+
   function rules_(s) {
     const nodes = [];
     let passage = null;
@@ -64,6 +87,7 @@
     } else if (s.labeledStatus === "unlabeled") {
       nodes.push(el("p", { text: "Not found in the sections searched:" }));
       nodes.push(el("ul", {}, s.sectionsSearched.map(code => el("li", { text: M.sectionName(code) }))));
+      nodes.push(...close_(s));
       if (s.decidingSetId) nodes.push(el("p", { class: "small muted", text: `Reference label ${s.decidingSetId}, version ${s.decidingVersion}` }));
     } else {
       nodes.push(M.empty("No reference label was found for this drug.",

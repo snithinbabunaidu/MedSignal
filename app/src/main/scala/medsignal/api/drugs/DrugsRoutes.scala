@@ -5,6 +5,7 @@ import cats.syntax.all.*
 import doobie.*
 import doobie.implicits.*
 import medsignal.api.{AdverseEventStat, Columns, Drug, DrugDetail, LabeledReaction, Respond, RouteGroup}
+import medsignal.api.signals.CloseWordings
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.dsl.io.*
 
@@ -24,6 +25,7 @@ object DrugsRoutes extends RouteGroup:
             .query[Columns.SignalColumns]
             .map(Columns.toSignal)
             .to[List]
+            .flatMap(CloseWordings.note)
         val stats = sql"""SELECT rxcui, term, quarter, cases, serious_cases, death_cases, cumulative_cases
                           FROM adverse_event_stat WHERE rxcui = $rxcui ORDER BY term, quarter"""
           .query[AdverseEventStat]

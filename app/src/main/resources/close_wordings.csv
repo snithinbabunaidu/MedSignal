@@ -1,0 +1,96 @@
+group,term
+anaphylaxis,ANAPHYLACTIC REACTION
+anaphylaxis,ANAPHYLACTOID REACTION
+anaphylaxis,ANAPHYLACTIC SHOCK
+anaphylaxis,ANAPHYLACTOID SHOCK
+anaphylaxis,TYPE I HYPERSENSITIVITY
+kidney failure,RENAL FAILURE
+kidney failure,ACUTE KIDNEY INJURY
+kidney failure,RENAL FAILURE ACUTE
+kidney failure,RENAL IMPAIRMENT
+kidney failure,RENAL INJURY
+kidney failure,AZOTAEMIA
+chronic kidney disease,CHRONIC KIDNEY DISEASE
+chronic kidney disease,RENAL FAILURE CHRONIC
+chronic kidney disease,END STAGE RENAL DISEASE
+liver failure,HEPATIC FAILURE
+liver failure,ACUTE HEPATIC FAILURE
+liver failure,HEPATITIS FULMINANT
+liver failure,HEPATIC NECROSIS
+liver injury,DRUG-INDUCED LIVER INJURY
+liver injury,LIVER INJURY
+liver injury,HEPATOTOXICITY
+liver injury,HEPATOCELLULAR INJURY
+liver injury,CHOLESTATIC LIVER INJURY
+liver injury,MIXED LIVER INJURY
+liver injury,HEPATITIS TOXIC
+hepatitis,HEPATITIS
+hepatitis,AUTOIMMUNE HEPATITIS
+hepatitis,HEPATITIS CHRONIC ACTIVE
+hepatitis,CHRONIC HEPATITIS
+hepatitis,HEPATITIS ACUTE
+exfoliative dermatitis,DERMATITIS EXFOLIATIVE
+exfoliative dermatitis,DERMATITIS EXFOLIATIVE GENERALISED
+exfoliative dermatitis,EXFOLIATIVE RASH
+severe skin reaction,STEVENS-JOHNSON SYNDROME
+severe skin reaction,TOXIC EPIDERMAL NECROLYSIS
+pancreatitis,PANCREATITIS
+pancreatitis,PANCREATITIS ACUTE
+pancreatitis,OEDEMATOUS PANCREATITIS
+pancreatitis,AUTOIMMUNE PANCREATITIS
+pancreatitis,ISCHAEMIC PANCREATITIS
+clostridium colitis,CLOSTRIDIUM DIFFICILE INFECTION
+clostridium colitis,CLOSTRIDIUM DIFFICILE COLITIS
+clostridium colitis,PSEUDOMEMBRANOUS COLITIS
+clostridium colitis,ANTIBIOTIC ASSOCIATED COLITIS
+haemolysis,HAEMOLYTIC ANAEMIA
+haemolysis,HAEMOLYSIS
+haemolysis,AUTOIMMUNE HAEMOLYTIC ANAEMIA
+haemolysis,INTRAVASCULAR HAEMOLYSIS
+low white cells,AGRANULOCYTOSIS
+low white cells,GRANULOCYTOPENIA
+low white cells,NEUTROPENIA
+low white cells,FEBRILE NEUTROPENIA
+bone marrow failure,BONE MARROW FAILURE
+bone marrow failure,APLASTIC ANAEMIA
+bone marrow failure,PANCYTOPENIA
+bone marrow failure,BONE MARROW TOXICITY
+thrombotic microangiopathy,THROMBOTIC MICROANGIOPATHY
+thrombotic microangiopathy,THROMBOTIC THROMBOCYTOPENIC PURPURA
+immune thrombocytopenia,IMMUNE THROMBOCYTOPENIA
+immune thrombocytopenia,THROMBOCYTOPENIC PURPURA
+hearing loss,DEAFNESS
+hearing loss,HYPOACUSIS
+hearing loss,DEAFNESS NEUROSENSORY
+hearing loss,DEAFNESS TRANSITORY
+hearing loss,DEAFNESS PERMANENT
+hearing loss,SUDDEN HEARING LOSS
+loss of vision,BLINDNESS
+loss of vision,BLINDNESS TRANSIENT
+loss of vision,SUDDEN VISUAL LOSS
+optic neuropathy,OPTIC NEUROPATHY
+optic neuropathy,OPTIC ISCHAEMIC NEUROPATHY
+optic neuropathy,TOXIC OPTIC NEUROPATHY
+pulmonary hypertension,PULMONARY HYPERTENSION
+pulmonary hypertension,PULMONARY ARTERIAL HYPERTENSION
+lung scarring,PULMONARY FIBROSIS
+lung scarring,INTERSTITIAL LUNG DISEASE
+ventricular tachycardia,VENTRICULAR TACHYCARDIA
+ventricular tachycardia,TORSADE DE POINTES
+ventricular tachycardia,VENTRICULAR ARRHYTHMIA
+bowel perforation,INTESTINAL PERFORATION
+bowel perforation,GASTROINTESTINAL PERFORATION
+sudden death,SUDDEN DEATH
+sudden death,SUDDEN CARDIAC DEATH
+withdrawal,DRUG WITHDRAWAL SYNDROME
+withdrawal,WITHDRAWAL SYNDROME
+withdrawal,DRUG WITHDRAWAL SYNDROME NEONATAL
+dependence,DRUG DEPENDENCE
+dependence,SUBSTANCE DEPENDENCE
+status epilepticus,STATUS EPILEPTICUS
+status epilepticus,NEW ONSET REFRACTORY STATUS EPILEPTICUS
+myositis,MYOSITIS
+myositis,IMMUNE-MEDIATED MYOSITIS
+myositis,NECROTISING MYOSITIS
+chronic urticaria,IDIOPATHIC URTICARIA
+chronic urticaria,CHRONIC SPONTANEOUS URTICARIA
