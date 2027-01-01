@@ -21,8 +21,8 @@ import org.apache.spark.sql.SparkSession
   * sample of 100 they do) and `assumed.csv` (the other agreed rows, not to be edited).
   *
   * `ReviewSheet import fresh_labels <filled.csv> <letter> [assumed.csv]` turns a filled sheet into checked
-  * files under `<referenceDir>/fresh_labels_checked/`, which `SecondReaderEval` then scores. The filled short
-  * sheet needs `assumed.csv` with it.
+  * files under `<referenceDir>/fresh_labels_checked/` (a person, letter A or B) or `fresh_labels_ai_review/`,
+  * which `SecondReaderEval` then scores. The filled short sheet needs `assumed.csv` with it.
   */
 object ReviewSheet {
 
@@ -104,7 +104,9 @@ object ReviewSheet {
               errors.take(20).foreach(println)
               println(s"review ${errors.size} problems, nothing written")
             case Right(answers) =>
-              val out = Paths.get(Settings.referenceDir, s"${args(1)}_checked")
+              // only a person's letter, A or B, makes a set "checked"
+              val kind = if (Set("A", "B")(args(3))) "checked" else "ai_review"
+              val out = Paths.get(Settings.referenceDir, s"${args(1)}_$kind")
               Files.createDirectories(out)
               val sections = labels.map(l => (l.setId, l.version) -> l.sectionsAnnotated).toMap
               Review.checkedFiles(answers, sections, args(3)).foreach { case (name, body) =>
