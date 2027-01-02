@@ -70,7 +70,7 @@ Yes. FDA's enforcement reports are published after a firm starts a recall, somet
 Not validated. No regulatory assessment has been made. The pilot includes a pharmacist validation checklist; your quality and legal teams decide on use.
 
 **Who may use the adverse reaction terms?**
-The signal pages use FDA adverse event reports coded in MedDRA, which is licensed by its maintenance organisation (MSSO). The hospital edition does not load them, and the pages appear only when signals are published. Before using or sharing signal data, check what licence your organisation holds.
+The signal pages use FDA adverse event reports coded in MedDRA, which is licensed by its maintenance organisation (MSSO). They appear only after a signals file is loaded. Before using or sharing signal data, check what licence your organisation holds.
 
 **Where does our data go?**
 Your records stay on your server. The app asks FDA for recalls and shortages, and calls no AI. The AI label reader is part of the data pipeline, which this install does not run; where it is turned on, it sends only public label text. See [security.md](security.md#what-leaves-the-building).

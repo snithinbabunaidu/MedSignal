@@ -56,6 +56,10 @@ Answer `yes`; the app is built and started. If the script stops halfway through 
 
 These steps were tested on PostgreSQL 17 on 1 January 2027. Run the drill before you need it.
 
+## Load new signals
+
+FDA publishes new reports every quarter. Load the new file with `scripts/hospital/load-signals.sh <file.zip>` while the app runs. The file is checked first. If it is refused, the signals in use stay. Decisions, cases and uploads are kept. With signals loaded, each backup is about 40 MB.
+
 ## The recall data is stale
 
 Screens and answers are only as new as the last load. **A stale feed can miss a recall.**
