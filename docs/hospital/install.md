@@ -2,7 +2,7 @@
 
 Two containers: the app and PostgreSQL 17. No Spark, no pipeline. The app loads FDA data itself.
 
-Signals and AI findings appear only where a data pipeline has published into this database; this install runs none. The app calls no AI and needs no AI key.
+This install runs no pipeline. Signals and AI findings come from a signals file: `scripts/hospital/load-signals.sh <file.zip>`. Without one, Home says signals are not published; recalls work all the same. The app calls no AI and needs no AI key.
 
 **Status, read first.** Tested with Docker Desktop on 1 January 2027: install, restart, upgrade, backup and restore. Not yet tested on a separate Linux server. Do one trial install and one restore drill before relying on it. A first build took about 3 minutes.
 
