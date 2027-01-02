@@ -13,6 +13,7 @@ if [ -z "$file" ]; then
   [ -n "$file" ] || die "no backup found in $dir"
 fi
 verify_checksum "$file"
+wait_for_db
 
 scratch="medsignal_check_$(date -u +%Y%m%d%H%M%S)_$$"
 trap 'query postgres "DROP DATABASE IF EXISTS $scratch" >/dev/null || echo "could not drop $scratch" >&2' EXIT
@@ -25,8 +26,10 @@ for t in $EVENT_TABLES; do
   live="$(rows_of medsignal "$t")" || die "could not count $t in the live database"
   if [ "$back" = - ] && [ "$live" = - ]; then
     result="not in this install"
+  elif [ "$back" = - ] && [ "$live" = 0 ]; then
+    result="ok, empty table of a newer version"
   elif [ "$back" = - ]; then
-    result="FAIL: table is not in the backup"
+    result="FAIL: table is not in the backup, make a new one"
     failed=1
   elif [ "$live" = - ]; then
     result="FAIL: table is gone from the live database"
