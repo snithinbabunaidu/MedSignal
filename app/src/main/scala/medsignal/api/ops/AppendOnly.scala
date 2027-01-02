@@ -25,7 +25,8 @@ object AppendOnly:
     "check_event",
     "site_upload",
     "purchase_upload",
-    "ai_review_event"
+    "ai_review_event",
+    "signal_file_load"
   )
 
   val refuseFunction: String =

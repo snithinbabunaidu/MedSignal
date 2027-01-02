@@ -9,6 +9,8 @@ import medsignal.api.alerts.{Decisions, Fresh}
 import medsignal.api.impact.Answer
 import medsignal.api.purchases.{Concern, SiteRecall}
 import medsignal.api.recall.{CaseEvent, CaseRules}
+import medsignal.api.signalfile.LastLoad
+import medsignal.api.signals.OurDrugs
 
 /** One recall that concerns the site and is not finished: what the home page asks the reader to act on. */
 final case class UrgentRecall(
@@ -76,9 +78,17 @@ final case class SignalHead(
   */
 final case class AiDoubts(read: Boolean, unchecked: Long, line: String) derives Codec.AsObject
 
+/** What of the site's drug list the signals cover: `covered` drugs, and up to `HomeRules.MissingShown` names
+  * of the `missing` ones. `ndcOnly` lines give no name to match by.
+  */
+final case class ListFigures(covered: Int, missing: Int, missingNames: List[String], ndcOnly: Int)
+    derives Codec.AsObject
+
 /** The review queue, limited to reactions that the rules did not find on the label. `published` is false
   * until the signals are loaded; `compared` is false when no signal was compared with a label, so that no
-  * count means anything. `ai` is absent while no AI reading is published.
+  * count means anything. `ai` is absent while no AI reading is published. `newestQuarter` is the newest
+  * quarter of FDA reports in the signals, and `outdated` says that FDA should have published a newer one.
+  * `list` is there when the site has uploaded its drugs: only those are counted then.
   */
 final case class SignalFigures(
     published: Boolean,
@@ -87,7 +97,10 @@ final case class SignalFigures(
     compared: Boolean,
     drugsWithoutLabel: Int,
     dataDate: Option[String],
-    ai: Option[AiDoubts] = None
+    ai: Option[AiDoubts] = None,
+    newestQuarter: Option[String] = None,
+    outdated: Boolean = false,
+    list: Option[ListFigures] = None
 ) derives Codec.AsObject
 
 final case class KindCount(kind: String, count: Int) derives Codec.AsObject
@@ -258,15 +271,48 @@ object HomeRules:
     case Some(s) if !s.published => "Signals are not published on this installation."
     case Some(s) if !s.compared  =>
       "Not known: no signal has been compared with a drug label yet."
+    case Some(s) if s.list.exists(_.covered == 0) =>
+      "Not known: the signals cover none of the drugs on your list."
     case Some(s) =>
       val found =
         if s.count == 0 then "The review queue holds no reaction that is missing from its drug's label."
         else
           count(s.count, "reaction in the review queue was", "reactions in the review queue were") +
             " not found on the drug's label."
+      val scope = s.list.fold("")(l =>
+        s" This counts the ${count(l.covered, "drug", "drugs")} of your list that the signals cover."
+      )
       val unread = s.drugsWithoutLabel
-      if unread == 0 then found
-      else found + " " + count(unread, "drug has", "drugs have") + " no label to compare with."
+      if unread == 0 then found + scope
+      else found + scope + " " + count(unread, "drug has", "drugs have") + " no label to compare with."
+
+  val MissingShown: Int = 8
+
+  def listed(ours: OurDrugs): ListFigures =
+    ListFigures(ours.drugs.size, ours.missing.size, ours.missing.take(MissingShown), ours.ndcOnly)
+
+  /** Days after the end of a quarter by which FDA has published the next one: a quarter of 92 days, and more
+    * than three months to publish it.
+    */
+  val QuarterDue: Int = 200
+
+  /** Whether FDA should have published reports newer than `quarter`, such as `2026Q3`. */
+  def outdated(quarter: Option[String], today: LocalDate): Boolean = quarter.exists {
+    case s"${year}Q${number}"
+        if year.toIntOption.nonEmpty && number.toIntOption.exists(n => n >= 1 && n <= 4) =>
+      val end = LocalDate.of(year.toInt, 1, 1).plusMonths(number.toInt * 3L).minusDays(1)
+      today.isAfter(end.plusDays(QuarterDue.toLong))
+    case _ => false
+  }
+
+  /** Where signals come from a file there is no change record, only the day a file was loaded. */
+  def withFile(data: DataChanges, load: Option[LastLoad]): DataChanges = load match
+    case Some(l) if !data.published =>
+      data.copy(line =
+        s"The signals file in use was made on ${l.madeAt.toLocalDate} and loaded on ${l.loadedAt.toLocalDate}. " +
+          "What changed from the file before it is not listed."
+      )
+    case _ => data
 
   /** What the AI adds to the answer about signals. `found` is how many of the reactions counted there it
     * found on the label and nobody has checked, and whether it has read every label in full; none when its
@@ -379,7 +425,8 @@ object HomeRules:
       data: Option[DataChanges],
       news: Option[RecallNews],
       notices: Option[NoticeFigures],
-      stale: Boolean
+      stale: Boolean,
+      newFile: Boolean = false
   ): String =
     val day = yesterday.toLocalDate
     val unread = data.isEmpty || news.isEmpty || notices.isEmpty
@@ -390,6 +437,7 @@ object HomeRules:
       .sum
     // said by source: one recall can be in the data update and raise an alert, so they are not added up
     val found = List(
+      (if newFile then 1 else 0, "signals file loaded", "signals files loaded"),
       (fresh, "change in the data update", "changes in the data update"),
       (news.fold(0)(_.count), "recall alert", "recall alerts"),
       (notices.fold(0)(_.count), "early notice", "early notices")

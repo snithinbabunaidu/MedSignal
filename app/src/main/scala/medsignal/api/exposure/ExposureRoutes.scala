@@ -35,18 +35,21 @@ object ExposureRoutes extends RouteGroup:
   private object ClassQ extends OptionalQueryParamDecoderMatcher[String]("class")
   private object StatusQ extends OptionalQueryParamDecoderMatcher[String]("status")
   private object LabeledQ extends OptionalQueryParamDecoderMatcher[String]("labeled")
+  private object DrugsQ extends OptionalQueryParamDecoderMatcher[String]("drugs")
   private object LimitQ extends OptionalQueryParamDecoderMatcher[String]("limit")
 
   def query(
       drugClass: Option[String],
       status: Option[String],
       labeled: Option[String],
-      limit: Int
+      limit: Int,
+      drugs: Option[List[String]] = None
   ): ConnectionIO[List[SignalExposure]] =
     val where = Fragments.whereAndOpt(
       drugClass.map(c => fr"d.drug_class = $c"),
       status.map(Columns.statusIs),
-      labeled.map(l => fr"s.labeled_status = $l")
+      labeled.map(l => fr"s.labeled_status = $l"),
+      drugs.map(SignalsRoutes.drugIn)
     )
     (fr"SELECT e.rxcui, e.term, e.data_year, e.reports_per_100k_claims FROM signal_exposure e" ++
       fr"JOIN signal s ON s.rxcui = e.rxcui AND s.term = e.term JOIN drug d ON d.rxcui = s.rxcui" ++
@@ -68,10 +71,12 @@ object ExposureRoutes extends RouteGroup:
       }
 
   def routes(xa: Transactor[IO]): HttpRoutes[IO] = HttpRoutes.of[IO] {
-    case GET -> Root / "api" / "exposure" :? ClassQ(c) +& StatusQ(s) +& LabeledQ(l) +& LimitQ(n) =>
+    case GET -> Root / "api" / "exposure" :? ClassQ(c) +& StatusQ(s) +& LabeledQ(l) +& DrugsQ(o) +& LimitQ(
+          n
+        ) =>
       n.map(t => Try(t.toInt).toOption) match
         case Some(None) => Respond.error(Status.BadRequest, "limit must be a whole number")
         case parsed     =>
           val limit = parsed.flatten.getOrElse(SignalsRoutes.DefaultLimit).min(SignalsRoutes.MaxLimit).max(1)
-          answer(xa, query(c, s, l, limit))
+          answer(xa, SignalsRoutes.ours(o).flatMap(query(c, s, l, limit, _)))
   }

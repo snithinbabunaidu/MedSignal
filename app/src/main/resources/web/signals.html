@@ -20,6 +20,9 @@
 <div id="disclaimer"></div>
 <form class="filters" id="filters" onsubmit="return false">
   <label for="f-class">Drug class<select id="f-class"><option value="">All classes</option></select></label>
+  <label for="f-drugs" id="f-drugs-box" hidden>Drugs<select id="f-drugs">
+    <option value="ours" selected>On your list</option>
+    <option value="">All drugs</option></select></label>
   <label for="f-labeled">On the label<select id="f-labeled">
     <option value="unlabeled" selected>Not on the label</option>
     <option value="labeled">On the label</option>

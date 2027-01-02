@@ -50,7 +50,8 @@ object Routes:
       scan.ScanRoutes.ensureTables *> purchases.PurchaseRoutes.ensureTables *>
       alerts.AlertRoutes.ensureTables *> pulls.PullRoutes.ensureTables *>
       reports.ReportRoutes.ensureTables *> shortages.ShortageRoutes.ensureTables *>
-      home.HomeRoutes.ensureTables *> ai.AiRoutes.ensureTables
+      home.HomeRoutes.ensureTables *> ai.AiRoutes.ensureTables *>
+      signalfile.SignalFileLoads.ensureTable
 
   /** Every route, without sign-in. What the app serves is `Auth.protect(xa)(api(xa))`. */
   def api(xa: Transactor[IO]): HttpRoutes[IO] = groups.map(_.routes(xa)).reduce(_ <+> _)

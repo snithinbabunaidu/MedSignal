@@ -2,6 +2,7 @@ package medsignal.api.signals
 
 import scala.util.Try
 
+import cats.data.NonEmptyList
 import cats.effect.IO
 import doobie.*
 import doobie.implicits.*
@@ -9,8 +10,9 @@ import medsignal.api.{Columns, CountScope, Respond, RouteGroup, SignalRow}
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.dsl.io.*
 
-/** `GET /api/signals?class=&status=&labeled=&category=&limit=`: ranked signals with the drug's name and
-  * class.
+/** `GET /api/signals?class=&status=&labeled=&category=&drugs=&limit=`: ranked signals with the drug's name
+  * and class. `drugs=ours` keeps to the site's own drug list, and `GET /api/signals/drugs` says what of that
+  * list the signals cover.
   *
   * The ranked list holds clinical reactions only. `category` shows the terms that are kept out of it:
   * `nonclinical`, one category such as `efficacy`, or `all`. A signal whose cases look like one source is not
@@ -27,6 +29,7 @@ object SignalsRoutes extends RouteGroup:
   private object CategoryQ extends OptionalQueryParamDecoderMatcher[String]("category")
   private object ClustersQ extends OptionalQueryParamDecoderMatcher[String]("clusters")
   private object QueueQ extends OptionalQueryParamDecoderMatcher[String]("queue")
+  private object DrugsQ extends OptionalQueryParamDecoderMatcher[String]("drugs")
   private object LimitQ extends OptionalQueryParamDecoderMatcher[String]("limit")
 
   /** The published tables the list reads. */
@@ -45,7 +48,19 @@ object SignalsRoutes extends RouteGroup:
     !queue.contains("all") && !status.contains("dismiss") &&
       category.forall(c => c.isEmpty || c == "clinical") && clusters.forall(_.isEmpty)
 
-  /** What the list and the count of it both read: the signals and everything said about them, filtered. */
+  /** The drugs of `OurDrugs`; no drug at all when none of the list is covered. */
+  def drugIn(drugs: List[String]): Fragment =
+    NonEmptyList.fromList(drugs).fold(fr"1 = 0")(Fragments.in(fr"s.rxcui", _))
+
+  /** The drugs that `drugs=ours` keeps to; every drug without it, or where the site has no drug list. */
+  def ours(drugs: Option[String]): ConnectionIO[Option[List[String]]] =
+    if drugs.contains("ours") then OurDrugs.read.map(_.map(_.drugs)) else doobie.FC.pure(None)
+
+  /** What the list and the count of it both read: the signals and everything said about them, filtered.
+    *
+    * @param drugs
+    *   only these drugs, by rxcui; none means every drug
+    */
   private def selection(
       drugClass: Option[String],
       status: Option[String],
@@ -53,6 +68,7 @@ object SignalsRoutes extends RouteGroup:
       category: Option[String],
       clusters: Option[String],
       queue: Option[String],
+      drugs: Option[List[String]],
       also: Option[Fragment] = None
   ): Fragment =
     val where = Fragments.whereAndOpt(
@@ -60,6 +76,11 @@ object SignalsRoutes extends RouteGroup:
       Option.when(queued(status, category, clusters, queue))(
         fr"(p.queued OR NOT EXISTS (SELECT 1 FROM signal_priority))"
       ),
+      // the pipeline takes a dismissed signal off the queue when it next runs, which may be never
+      Option.when(queued(status, category, clusters, queue) && status.forall(_ == "open"))(
+        Columns.currentStatus ++ fr"<> 'dismiss'"
+      ),
+      drugs.map(drugIn),
       drugClass.map(c => fr"d.drug_class = $c"),
       status.map(Columns.statusIs),
       labeled.map(l => fr"s.labeled_status = $l"),
@@ -76,14 +97,15 @@ object SignalsRoutes extends RouteGroup:
       limit: Int,
       category: Option[String] = None,
       clusters: Option[String] = None,
-      queue: Option[String] = None
+      queue: Option[String] = None,
+      drugs: Option[List[String]] = None
   ): ConnectionIO[List[SignalRow]] =
     val order =
       if queued(status, category, clusters, queue) then
         fr"ORDER BY p.tier NULLS LAST, s.score DESC NULLS LAST, s.rxcui, s.term"
       else fr"ORDER BY s.score DESC NULLS LAST, s.rxcui, s.term"
     (fr"SELECT" ++ Columns.signal ++ fr"," ++ Columns.currentStatus ++ fr"," ++ Columns.noteColumns ++ fr", d.name, d.drug_class" ++
-      selection(drugClass, status, labeled, category, clusters, queue) ++ order ++ fr"LIMIT $limit")
+      selection(drugClass, status, labeled, category, clusters, queue, drugs) ++ order ++ fr"LIMIT $limit")
       .query[(Columns.SignalColumns, String, Option[String])]
       .map((s, name, drugClass) => SignalRow(Columns.toSignal(s), name, drugClass))
       .to[List]
@@ -96,17 +118,22 @@ object SignalsRoutes extends RouteGroup:
       labeled: Option[String],
       category: Option[String] = None,
       clusters: Option[String] = None,
-      queue: Option[String] = None
+      queue: Option[String] = None,
+      drugs: Option[List[String]] = None
   ): ConnectionIO[Long] =
-    (fr"SELECT COUNT(*)" ++ selection(drugClass, status, labeled, category, clusters, queue))
+    (fr"SELECT COUNT(*)" ++ selection(drugClass, status, labeled, category, clusters, queue, drugs))
       .query[Long]
       .unique
 
   /** The drug and reaction of each signal of the default list with this label status that also meets `also`,
     * a condition on the row `s` of `signal`.
     */
-  def pairs(labeled: Option[String], also: Fragment): ConnectionIO[List[(String, String)]] =
-    (fr"SELECT s.rxcui, s.term" ++ selection(None, None, labeled, None, None, None, Some(also)))
+  def pairs(
+      labeled: Option[String],
+      also: Fragment,
+      drugs: Option[List[String]] = None
+  ): ConnectionIO[List[(String, String)]] =
+    (fr"SELECT s.rxcui, s.term" ++ selection(None, None, labeled, None, None, None, drugs, Some(also)))
       .query[(String, String)]
       .to[List]
 
@@ -132,16 +159,18 @@ object SignalsRoutes extends RouteGroup:
   def routes(xa: Transactor[IO]): HttpRoutes[IO] = HttpRoutes.of[IO] {
     case GET -> Root / "api" / "signals" / "scope" =>
       Respond.published(xa, "set_aside_total")(scope.map(Respond.json(Status.Ok, _)))
+    case GET -> Root / "api" / "signals" / "drugs" =>
+      Respond.published(xa, "signal", "drug")(OurDrugs.read.map(Respond.json(Status.Ok, _)))
     case GET -> Root / "api" / "signals" :? ClassQ(c) +& StatusQ(s) +& LabeledQ(l) +& CategoryQ(
           k
-        ) +& ClustersQ(f) +& QueueQ(u) +& LimitQ(
-          n
-        ) =>
+        ) +& ClustersQ(f) +& QueueQ(u) +& DrugsQ(o) +& LimitQ(n) =>
       n.map(t => Try(t.toInt).toOption) match
         case Some(None) => Respond.error(Status.BadRequest, "limit must be a whole number")
         case parsed     =>
           val limit = parsed.flatten.getOrElse(DefaultLimit).min(MaxLimit).max(1)
           Respond.published(xa, Tables*)(
-            query(c, s, l, limit, k, f, u).map(Respond.json(Status.Ok, _))
+            ours(o)
+              .flatMap(query(c, s, l, limit, k, f, u, _))
+              .map(Respond.json(Status.Ok, _))
           )
   }

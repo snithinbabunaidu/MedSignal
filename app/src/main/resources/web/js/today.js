@@ -38,20 +38,49 @@ const Morning = (() => {
     ]);
   }
 
+  /** How old the reports are. An old set is said as loud as a warning: it cannot show what is new. */
+  function ageLine(figures) {
+    const end = quarterEnd(figures.newestQuarter);
+    const updated = figures.dataDate ? `Worked out on ${figures.dataDate}` : "Worked out";
+    const text = end ? `${updated} from FDA reports received up to ${end}.`
+      : figures.dataDate ? `From the data update of ${figures.dataDate}.` : null;
+    if (!figures.outdated) return text ? el("p", { class: "muted small", text }) : null;
+    return el("p", { class: "ai-warning", text: `${text} FDA should have published newer reports since. Ask your administrator for newer signals.` });
+  }
+
+  /** "2026Q3" as "September 2026". */
+  function quarterEnd(quarter) {
+    const parts = /^(\d{4})Q([1-4])$/.exec(quarter || "");
+    return parts ? `${["March", "June", "September", "December"][parts[2] - 1]} ${parts[1]}` : null;
+  }
+
+  /** What of the site's own drug list the signals say nothing about. */
+  function listLine(list) {
+    if (!list || (!list.missing && !list.ndcOnly)) return null;
+    const more = list.missing - list.missingNames.length;
+    return el("p", { class: "muted small" }, [
+      list.missing ? `Not covered by the signals, so nothing is known about them: ${list.missingNames.join(", ")}${more > 0 ? ` and ${M.int(more)} more` : ""}. ` : null,
+      list.ndcOnly ? `${count(list.ndcOnly, "line")} of your list ${list.ndcOnly === 1 ? "gives" : "give"} only an NDC and could not be matched.` : null,
+    ]);
+  }
+
   /** The list under the answer, or what to do when there is none. */
   function signalBody(figures) {
     if (!figures) return [el("p", { class: "muted", text: "Reload the page. If it happens again, tell your administrator." })];
     if (!figures.published)
       return [M.empty("This question cannot be answered yet.",
-        "Ask your administrator to run the data pipeline and publish the signals, then reload this page. Recalls do not depend on it.",
+        "Ask your administrator to load a signals file, or to run the data pipeline, then reload this page. Recalls do not depend on it.",
         el("a", { class: "button", href: "health.html", text: "Data health" }))];
     if (!figures.compared)
       return [M.empty("No reaction could be compared with a label.",
         "Ask your administrator to publish the results of the label-reading step, then reload this page.",
         el("a", { class: "button", href: "health.html", text: "Data health" }))];
+    if (figures.list && !figures.list.covered)
+      return [listLine(figures.list), ageLine(figures)];
     return [
       figures.top.length ? el("ul", { class: "todo signal-rows" }, figures.top.map(signalRow)) : null,
-      figures.dataDate ? el("p", { class: "muted small", text: `From the data update of ${figures.dataDate}.` }) : null,
+      ageLine(figures),
+      listLine(figures.list),
       M.disclaimer(),
     ];
   }

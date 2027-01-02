@@ -5,6 +5,8 @@
   document.getElementById("disclaimer").append(M.disclaimer());
   const body = document.querySelector("#signals tbody");
   const classSelect = document.getElementById("f-class");
+  const drugsSelect = document.getElementById("f-drugs");
+  let ours = null; // the drugs of the site's own list, once it has one
   const labeledSelect = document.getElementById("f-labeled");
   const statusSelect = document.getElementById("f-status");
   const categorySelect = document.getElementById("f-category");
@@ -57,18 +59,20 @@
     return ai;
   }
 
+  const onList = r => !ours || !drugsSelect.value || ours.has(r.signal.rxcui);
+
   function showAi(ai) {
     const available = Boolean(ai && ai.available);
     aiBox.hidden = !available;
     // with nothing to filter on, the ranked list is shown again
     if (!available) aiOnly.checked = false;
-    aiCount.textContent = available ? `(${M.int(ai.waiting.length)})` : "";
+    aiCount.textContent = available ? `(${M.int(ai.waiting.filter(w => onList(w.row)).length)})` : "";
     const filtering = available && aiOnly.checked;
     for (const select of otherFilters) select.disabled = filtering;
     aiNote.hidden = Boolean(ai) && !filtering;
     aiNote.textContent = !ai
       ? "The AI findings could not be loaded, so no row is marked. This does not mean the AI agrees."
-      : "Showing every signal where the AI and the rules differ and nobody has decided. The drug class filter still works; the others are off.";
+      : "Showing every signal where the AI and the rules differ and nobody has decided. The drug filters still work; the others are off.";
   }
 
   function row(r) {
@@ -156,7 +160,7 @@
   /** Why the list is empty. When no signal was ever compared with a label, the label filters can match nothing. */
   async function explainEmpty(load) {
     if (aiOnly.checked) {
-      body.append(el("tr", {}, el("td", { colspan: columns() }, M.empty(classSelect.value ? "Nothing in this drug class is waiting for an AI check." : "Nothing is waiting for an AI check.",
+      body.append(el("tr", {}, el("td", { colspan: columns() }, M.empty(classSelect.value ? "Nothing in this drug class is waiting for an AI check." : ours && drugsSelect.value ? "Nothing on your drug list is waiting for an AI check." : "Nothing is waiting for an AI check.",
         "This covers only the labels the AI has read. Data health says how many that is."))));
       return;
     }
@@ -179,6 +183,7 @@
     if (classSelect.value) query.set("class", classSelect.value);
     if (labeledSelect.value) query.set("labeled", labeledSelect.value);
     if (statusSelect.value) query.set("status", statusSelect.value);
+    if (ours && drugsSelect.value) query.set("drugs", drugsSelect.value);
     query.set("category", categorySelect.value);
     if (clusterSelect.value) query.set("clusters", clusterSelect.value);
     if (queueSelect.value) query.set("queue", queueSelect.value);
@@ -198,6 +203,7 @@
       M.clear(classSelect).append(el("option", { value: "", text: "All classes" }),
         ...[...knownClasses].sort().map(c => el("option", { value: c, selected: c === chosen, text: c })));
       if (filtering && chosen) rows = rows.filter(r => r.drugClass === chosen);
+      if (filtering) rows = rows.filter(onList);
       M.clear(body);
       if (rows.length === 0) explainEmpty(current);
       else {
@@ -233,12 +239,23 @@
     rateSort.focus();
   });
 
+  /** The site's own drug list, when it has one. Without an answer every drug is listed, as the page then says. */
+  async function loadOurs() {
+    try {
+      const list = await M.getJson("/api/signals/drugs");
+      if (!list) return;
+      ours = new Set(list.drugs);
+      document.getElementById("f-drugs-box").hidden = false;
+    } catch (e) { ours = null; }
+  }
+
   // the class filter lists every class of the formulary; if that call fails, the classes of one wide request
   M.getJson("/api/insights/classes")
     .then(classes => classes.forEach(c => c.drugClass && knownClasses.add(c.drugClass)))
     .catch(() => M.getJson("/api/signals?limit=1000")
       .then(rows => rows.forEach(r => r.drugClass && knownClasses.add(r.drugClass)))
       .catch(() => {}))
+    .then(loadOurs)
     .finally(load_);
-  [classSelect, labeledSelect, statusSelect, categorySelect, clusterSelect, queueSelect, aiOnly].forEach(s => s.addEventListener("change", load_));
+  [classSelect, drugsSelect, labeledSelect, statusSelect, categorySelect, clusterSelect, queueSelect, aiOnly].forEach(s => s.addEventListener("change", load_));
 })();
