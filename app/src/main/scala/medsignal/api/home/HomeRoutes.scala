@@ -18,7 +18,8 @@ import medsignal.api.changes.ChangesRoutes
 import medsignal.api.feed.{RecallFeedJob, Staleness}
 import medsignal.api.purchases.{Concern, SiteImpact}
 import medsignal.api.recall.{CaseEvent, CaseRules}
-import medsignal.api.signals.SignalsRoutes
+import medsignal.api.signalfile.SignalFileLoads
+import medsignal.api.signals.{OurDrugs, SignalsRoutes}
 import org.http4s.{HttpRoutes, Status}
 import org.http4s.dsl.io.*
 import org.slf4j.LoggerFactory
@@ -123,8 +124,15 @@ object HomeRoutes extends RouteGroup:
         sql"SELECT COUNT(*), MAX(decided_at) FROM ai_review_event".query[(Int, Option[Timestamp])].unique
     }
 
-  /** What the signal figures depend on: the publishes, and the decisions made since, on signals and on the
-    * AI's findings. None where publishes are not recorded, and then nothing is kept.
+  /** The uploads of the site's drug list, which only grow in number. */
+  private val formularyVersion: ConnectionIO[Int] =
+    Database.tablesExist("site_upload").flatMap {
+      case false => 0.pure[ConnectionIO]
+      case true  => count(fr"SELECT COUNT(*) FROM site_upload")
+    }
+
+  /** What the signal figures depend on: the publishes, the site's drug list, and the decisions made since, on
+    * signals and on the AI's findings. None where publishes are not recorded, and then nothing is kept.
     */
   private val signalsVersion: ConnectionIO[Option[String]] =
     Database.tablesExist("publish_state", "triage_event").flatMap {
@@ -135,8 +143,9 @@ object HomeRoutes extends RouteGroup:
             .query[(String, Option[Timestamp])]
             .to[List],
           sql"SELECT COUNT(*), MAX(decided_at) FROM triage_event".query[(Int, Option[Timestamp])].unique,
-          aiAnswers
-        ).mapN((publishes, decisions, answers) => Some(s"$publishes $decisions $answers"))
+          aiAnswers,
+          formularyVersion
+        ).mapN((publishes, decisions, answers, list) => Some(s"$publishes $decisions $answers $list"))
     }
 
   /** Counting the queue reads every signal, so the figures are kept until a publish or a decision. */
@@ -164,11 +173,11 @@ object HomeRoutes extends RouteGroup:
       everyLabel: Boolean
   )
 
-  private val aiQueue: ConnectionIO[AiQueue] =
+  private def aiQueue(ours: Option[List[String]]): ConnectionIO[AiQueue] =
     (
       AiStore.differingFindings,
       AiStore.allDecisions,
-      SignalsRoutes.pairs(Some("unlabeled"), AiStore.differsOnSignal),
+      SignalsRoutes.pairs(Some("unlabeled"), AiStore.differsOnSignal, ours),
       AiStore.labelReads
     ).mapN { (findings, decisions, queue, reads) =>
       val history = decisions.groupBy(d => (d.rxcui, d.term))
@@ -186,11 +195,11 @@ object HomeRoutes extends RouteGroup:
     }
 
   /** None while no AI reading is published, `Some(None)` when it cannot be read. */
-  private def ai(xa: Transactor[IO]): IO[Option[Option[AiQueue]]] =
+  private def ai(xa: Transactor[IO], ours: Option[List[String]]): IO[Option[Option[AiQueue]]] =
     section(xa)(AiStore.published).flatMap {
       case None        => IO.pure(Some(None))
       case Some(false) => IO.pure(None)
-      case Some(true)  => section(xa)(aiQueue).map(Some(_))
+      case Some(true)  => section(xa)(aiQueue(ours)).map(Some(_))
     }
 
   /** The top of the review queue as `GET /api/signals` lists it, limited to reactions not on the label. The
@@ -198,7 +207,6 @@ object HomeRoutes extends RouteGroup:
     * marks and a line; it moves and hides nothing.
     */
   private def signals(xa: Transactor[IO]): IO[Option[SignalFigures]] =
-    val unlabeled = Some("unlabeled")
     val notPublished = SignalFigures(false, 0, Nil, false, 0, None)
     val loaded = Database
       .tablesExist(SignalsRoutes.Tables*)
@@ -206,39 +214,53 @@ object HomeRoutes extends RouteGroup:
     section(xa)(loaded).flatMap {
       case None        => IO.pure(None)
       case Some(false) => IO.pure(Some(notPublished))
-      case Some(true)  =>
-        (
-          section(xa)(SignalsRoutes.count(None, None, unlabeled)),
-          section(xa)(SignalsRoutes.query(None, None, unlabeled, HomeRules.Shown)),
-          section(xa)(
-            count(sql"SELECT COUNT(DISTINCT rxcui) FROM signal WHERE labeled_status = 'no_label'")
-          ),
-          section(xa, "publish_state")(
-            sql"SELECT MAX(published_at) FROM publish_state WHERE table_name = 'signal'"
-              .query[Option[Timestamp]]
-              .unique
-          ),
-          section(xa)(
-            sql"SELECT 1 FROM signal WHERE labeled_status <> 'no_label' LIMIT 1".query[Int].option
-          ),
-          ai(xa)
-        ).parMapN { (total, rows, unread, published, compared, reading) =>
-          (total, rows, unread, compared).mapN { (n, top, without, read) =>
-            val marks = reading.flatten.fold(Map.empty[(String, String), String])(_.marks)
-            SignalFigures(
-              true,
-              n,
-              top.map(row => head(row, marks.get((row.signal.rxcui, row.signal.term)))),
-              read.isDefined,
-              without,
-              published.flatten.map(_.toLocalDateTime.toLocalDate.toString),
-              // with nothing counted there is nothing for the AI to add to
-              reading
-                .filter(_ => n > 0 && read.isDefined)
-                .map(queue => HomeRules.aiDoubts(queue.map(q => (q.unchecked, q.everyLabel))))
-            )
-          }
-        }
+      case Some(true)  => section(xa)(OurDrugs.read).flatMap(_.flatTraverse(figures(xa, _)))
+    }
+
+  /** The figures of the site's own drugs; of every drug where the site has uploaded no list. */
+  private def figures(xa: Transactor[IO], list: Option[OurDrugs]): IO[Option[SignalFigures]] =
+    val unlabeled = Some("unlabeled")
+    val ours = list.map(_.drugs)
+    (
+      section(xa)(SignalsRoutes.count(None, None, unlabeled, drugs = ours)),
+      section(xa)(SignalsRoutes.query(None, None, unlabeled, HomeRules.Shown, drugs = ours)),
+      section(xa)(
+        sql"SELECT DISTINCT rxcui FROM signal WHERE labeled_status = 'no_label'"
+          .query[String]
+          .to[List]
+          .map(_.count(d => ours.forall(_.contains(d))))
+      ),
+      section(xa, "publish_state")(
+        sql"SELECT MAX(published_at) FROM publish_state WHERE table_name = 'signal'"
+          .query[Option[Timestamp]]
+          .unique
+      ),
+      section(xa)(
+        sql"SELECT 1 FROM signal WHERE labeled_status <> 'no_label' LIMIT 1".query[Int].option
+      ),
+      ai(xa, ours),
+      section(xa, "adverse_event_stat")(
+        sql"SELECT MAX(quarter) FROM adverse_event_stat".query[Option[String]].unique
+      )
+    ).parMapN { (total, rows, unread, published, compared, reading, quarter) =>
+      (total, rows, unread, compared).mapN { (n, top, without, read) =>
+        val marks = reading.flatten.fold(Map.empty[(String, String), String])(_.marks)
+        SignalFigures(
+          true,
+          n,
+          top.map(row => head(row, marks.get((row.signal.rxcui, row.signal.term)))),
+          read.isDefined,
+          without,
+          published.flatten.map(_.toLocalDateTime.toLocalDate.toString),
+          // with nothing counted there is nothing for the AI to add to
+          reading
+            .filter(_ => n > 0 && read.isDefined)
+            .map(queue => HomeRules.aiDoubts(queue.map(q => (q.unchecked, q.everyLabel)))),
+          quarter.flatten,
+          false,
+          list.map(HomeRules.listed)
+        )
+      }
     }
 
   private def head(row: SignalRow, mark: Option[String]): SignalHead =
@@ -313,7 +335,9 @@ object HomeRoutes extends RouteGroup:
       kept: Kept
   ): IO[HomePage] =
     // the signals are read while the rest is, so that the page is no slower for them
-    (rest(xa, clock, impact), keptSignals(xa, kept)).parMapN { (page, figures) =>
+    (rest(xa, clock, impact), keptSignals(xa, kept)).parMapN { (page, read) =>
+      val today = LocalDate.now(clock)
+      val figures = read.map(f => f.copy(outdated = HomeRules.outdated(f.newestQuarter, today)))
       page.copy(
         signals = figures,
         signalsPublished = figures.exists(_.published),
@@ -340,7 +364,8 @@ object HomeRoutes extends RouteGroup:
       early <- section(xa, "early_notice")(notices(Timestamp.valueOf(now.minusDays(7))))
       short <- section(xa, "shortage", "shortage_load", "site_formulary")(shortages)
       since = now.minusHours(24)
-      data <- section(xa)(changes(since.toLocalDate))
+      load <- section(xa)(SignalFileLoads.last)
+      data <- section(xa)(changes(since.toLocalDate)).map(_.map(HomeRules.withFile(_, load.flatten)))
       news <- section(xa, "alert")(recallNews(Timestamp.valueOf(since)))
       newNotices <- section(xa, "early_notice")(notices(Timestamp.valueOf(since), seen = true))
       users <- section(xa, "app_user")(count(sql"SELECT COUNT(*) FROM app_user").map(_ > 1))
@@ -376,7 +401,14 @@ object HomeRoutes extends RouteGroup:
             newest,
             current.stale
           ),
-          HomeRules.changesAnswer(since, data, news, newNotices, current.stale)
+          HomeRules.changesAnswer(
+            since,
+            data,
+            news,
+            newNotices,
+            current.stale,
+            load.flatten.exists(!_.loadedAt.isBefore(since))
+          )
         )
       )
 
